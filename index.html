@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leçon du jour</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f3fbf">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Nunito:wght@400;600;700;800&family=Playwrite+FR+Moderne&display=swap" rel="stylesheet" crossorigin>
+<style>
+/* VOICE everyday learning: warm, calm, very clear, for two adult beginners
+   IDEA "Cahier 2.0": the French school notebook (Seyès paper) matured: red margin, lilac ruling, blue ink,
+        red-pen ticks, a round stamp «Très bien !», "bons points"
+   COLOUR warm white paper, blue-black ink, Bic blue for all French text, Seyès lilac support, margin red accent,
+          warm amber (never red) for "almost"
+   TYPE Nunito for everything to read (Latin + Cyrillic), Playwrite FR Moderne for French decoration only,
+        Caveat for short handwritten notes in Russian (22 px and more)
+   LAYOUT one centred column up to 680px, one primary action per screen at thumb height, big touch targets
+   READABILITY body 18px, French 28-32px, answers 64px high, main text >= 7:1 contrast */
+:root{color-scheme:light;--bg:#fffdf7;--paper:#ffffff;--ink:#16204a;--mut:#454e78;--blue:#1f3fbf;--onblue:#ffffff;--line:#d3ccf0;--edge:#7f78ad;--minor:#ece8fa;--panel:#f6f4fc;--red:#c8282f;--ok:#136f3e;--okbg:#e3f4ea;--amber:#8a5300;--amberbg:#fff1d6;--gold:#e3b448;--shadow:0 10px 30px rgba(22,32,74,.14)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1530;--paper:#141c40;--ink:#eef1ff;--mut:#b0b8e0;--blue:#9db1ff;--onblue:#0e1530;--line:#33407a;--edge:#6876bd;--minor:#1c2554;--panel:#172048;--red:#ff7a82;--ok:#66db9c;--okbg:#12351f;--amber:#ffc46b;--amberbg:#3a2a0e;--gold:#e3b448;--shadow:0 10px 30px rgba(0,0,0,.45)}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1530;--paper:#141c40;--ink:#eef1ff;--mut:#b0b8e0;--blue:#9db1ff;--onblue:#0e1530;--line:#33407a;--edge:#6876bd;--minor:#1c2554;--panel:#172048;--red:#ff7a82;--ok:#66db9c;--okbg:#12351f;--amber:#ffc46b;--amberbg:#3a2a0e;--gold:#e3b448;--shadow:0 10px 30px rgba(0,0,0,.45)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 1.125rem/1.5 Nunito,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px 64px}
+.wrap.has-sheet{padding-bottom:360px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .in{max-width:680px;margin:0 auto;padding:8px 12px;display:flex;align-items:center;gap:8px;min-height:60px}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--blue);font-weight:800;font-size:1.0625rem;padding:8px 6px;min-height:48px;cursor:pointer;white-space:nowrap}
+.back svg{width:20px;height:20px}
+.ttl,.mid{flex:1}
+.ttl{font-weight:800;font-size:1rem;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.who{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-weight:800;font-size:1rem;min-height:44px;cursor:pointer}
+.path{display:flex;align-items:center;gap:0;max-width:220px}
+.path i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--blue);background:var(--bg);flex:none}
+.path i+i{margin-left:0}
+.path i.done{background:var(--blue)}
+.path i.now{background:var(--gold);border-color:var(--blue)}
+.path b{flex:1;height:2.5px;background:var(--line);display:block}
+.path b.done{background:var(--blue)}
+.pname{font-weight:800;font-size:1rem;margin-top:2px}
+.stopbar{height:4px;background:var(--minor)}
+.stopbar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.sync{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;color:var(--ok);display:grid;place-items:center;cursor:pointer;padding:0}
+.sync svg{width:26px;height:26px}
+.sync .i-ok,.sync .i-sync,.sync .i-off{display:none}
+.sync[data-s=ok] .i-ok{display:inline}
+.sync[data-s=sync]{color:var(--mut)}.sync[data-s=sync] .i-sync,.sync[data-s=old] .i-sync{display:inline}
+.sync[data-s=off],.sync[data-s=key],.sync[data-s=err],.sync[data-s=old]{color:var(--red)}
+.sync[data-s=off] .i-off,.sync[data-s=key] .i-off,.sync[data-s=err] .i-off{display:inline}
+.toast{position:fixed;left:16px;right:16px;top:72px;z-index:8;max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:1rem;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:16px;background:var(--blue);color:var(--onblue);font-weight:800;font-size:1.1875rem;min-height:60px;padding:12px 18px;cursor:pointer;width:100%;text-align:center}
+.btn.go{min-height:64px;font-size:1.25rem;margin-top:18px}
+.btn svg{width:22px;height:22px;flex:none}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.wait,.step.wait{opacity:.6;cursor:progress}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.row>*{flex:1 1 200px;width:auto}
+.links{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px}
+.links .btn{min-height:56px;font-size:1.0625rem}
+.lnk{border:0;background:none;color:var(--blue);font-weight:800;text-decoration:underline;text-underline-offset:4px;min-height:48px;padding:0 6px;cursor:pointer;font-size:1.0625rem}
+.lnk.center{display:block;margin:14px auto 0}
+:is(.btn,.opt,.step,.tile,.sbtn,.tab,.whob,.wrow,.repb,.lnk,.who,.back,.sync,.pbtn,.wd):focus-visible{outline:3px solid var(--red);outline-offset:2px}
+
+/* text */
+.lead{margin:16px 0 0;font-size:1.0625rem;color:var(--mut)}
+.h1{font-size:clamp(1.75rem,7vw,2.5rem);line-height:1.15;margin:18px 0 6px}
+.h2{font-size:1.375rem;line-height:1.2;margin:26px 0 4px}
+.h2 span{color:var(--mut);font-weight:600}
+.h3{font-size:1.25rem;line-height:1.25;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.q{font-size:1.125rem;font-weight:700;color:var(--mut);margin:18px 0 10px}
+.fr{font-size:clamp(1.75rem,8vw,2rem);font-weight:800;line-height:1.2;color:var(--blue)}
+.fr.xl{font-size:clamp(1.75rem,8vw,2.25rem)}
+.frc{color:var(--blue)}
+.ph{font-size:1.125rem;color:var(--mut);margin-top:4px}
+.ru{font-size:1.1875rem;margin-top:4px}
+.note{font-size:1rem;color:var(--mut);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.tip{font-size:1rem;color:var(--mut);margin:10px 0 0}
+.foot{color:var(--mut);font-size:1rem;margin-top:18px}
+.mutetxt{color:var(--mut);font-weight:600;font-size:1.0625rem}
+.donemsg{color:var(--ok);font-weight:800}
+.notice{background:var(--amberbg);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:1rem;margin:12px 0 0}
+
+/* notebook */
+.hero{position:relative;margin-top:16px;border:1px solid var(--line);border-radius:20px;overflow:hidden;padding:6px 16px 14px 64px;line-height:32px;background:linear-gradient(90deg,transparent 48px,var(--red) 48px,var(--red) 50px,transparent 50px),repeating-linear-gradient(180deg,transparent 0,transparent 31px,var(--line) 31px,var(--line) 32px),repeating-linear-gradient(180deg,transparent 0,transparent 7px,var(--minor) 7px,var(--minor) 8px),var(--paper)}
+.hero.center{display:flex;align-items:center;justify-content:center;gap:16px;min-height:170px;padding-left:64px}
+.date{text-align:right;font:1rem/32px "Playwrite FR Moderne",cursive;color:var(--blue)}
+.herorow{display:flex;align-items:center;gap:14px}
+.hw{font:clamp(1.25rem,5.6vw,1.6rem)/34px "Playwrite FR Moderne",cursive;color:var(--blue)}
+.note-ru{font:1.5rem/1.25 Caveat,Nunito,cursive;color:var(--red)}
+.face{width:84px;height:84px;flex:none;color:var(--blue)}
+.face.sm{width:52px;height:52px}
+.face.clip{transform:rotate(-4deg)}
+.bubble{display:grid;gap:2px}
+.bubble .bru{font:1.375rem/1.25 Caveat,Nunito,cursive;color:var(--ink)}
+.status{margin:14px 2px 0;font-size:1.125rem;color:var(--mut)}
+.stamp{width:96px;height:96px;flex:none;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;transform:rotate(-12deg);font:1.5rem/1 Caveat,cursive;text-align:center}
+
+/* weekly rhythm */
+.week{margin-top:18px}
+.wds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd{display:grid;justify-items:center;gap:2px}
+.wd i{width:34px;height:34px;border-radius:10px;border:2px solid var(--line);display:grid;place-items:center;color:var(--onblue);background:var(--paper)}
+.wd.on i{background:var(--blue);border-color:var(--blue)}
+.wd.td i{border-color:var(--blue);border-width:3px}
+.wd i svg{width:20px;height:20px}
+.wd small{font-size:1rem;color:var(--mut);font-weight:700}
+.wtxt{margin:8px 0 0;font-weight:700;text-align:center}
+.partner{display:flex;align-items:center;gap:8px;margin:10px 0 0;color:var(--ok);font-weight:700}
+.partner svg{width:22px;height:22px;flex:none}
+.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
+.month i{aspect-ratio:1;border-radius:8px;background:var(--minor);display:block}
+.month i.on{background:var(--blue)}
+
+/* cards */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:12px}
+.card p{margin:6px 0}
+.pod{background:var(--paper);border:2px dashed var(--red);border-radius:16px;padding:12px 16px;margin-top:18px}
+.podh{font-size:1rem;color:var(--mut);font-weight:700}
+.podr{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.say{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.sbtn{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--blue);background:var(--paper);color:var(--blue);border-radius:999px;padding:6px 18px;min-height:52px;font-weight:800;font-size:1.0625rem;cursor:pointer}
+.sbtn svg{width:22px;height:22px;flex:none}
+.sbtn.mini{width:52px;height:52px;padding:0;justify-content:center;flex:none}
+.sbtn.round{width:64px;height:64px;padding:0;justify-content:center;flex:none;background:var(--blue);color:var(--onblue)}
+.sbtn.round svg{width:30px;height:30px}
+.sbtn.chip{font-size:1rem;padding:4px 12px;min-height:44px}
+.later{margin:10px 0 0;color:var(--mut);font-weight:700}
+
+/* exercises */
+.big{font-size:clamp(1.5rem,6.4vw,1.9rem);font-weight:800;line-height:1.25}
+.hintru{color:var(--mut);margin-top:6px}
+.speak{width:112px;height:112px;border-radius:50%;border:0;background:var(--blue);color:var(--onblue);display:grid;place-items:center;cursor:pointer;margin:6px auto 0}
+.speak svg{width:52px;height:52px}
+.slow{display:flex;justify-content:center;margin-top:10px}
+.opts{display:grid;gap:12px;margin-top:18px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:16px;padding:12px 18px;min-height:64px;font-size:1.25rem;font-weight:700;cursor:pointer;width:100%}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.miss{border-color:var(--amber);background:var(--amberbg);text-decoration:line-through;text-decoration-thickness:2px}
+.opt:disabled{cursor:default;color:var(--ink)}
+.gap{display:inline-block;width:3.2em;height:1em;border-bottom:3px solid var(--red);vertical-align:-.12em}
+.gapf{color:var(--ok)}
+.scen{background:var(--panel);border-radius:14px;padding:14px 16px;font-size:1.1875rem;font-weight:700}
+.line{display:flex;gap:12px;align-items:center;margin-top:12px;font-size:1.25rem}
+.slots{min-height:72px;border:2px dashed var(--line);border-radius:16px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;align-items:center}
+.ph0{color:var(--mut);font-size:1rem;padding:0 6px}
+.pool{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.tile{border:2px solid var(--blue);background:var(--paper);color:var(--blue);border-radius:12px;padding:8px 16px;min-height:52px;font-size:1.25rem;font-weight:800;cursor:pointer}
+.tile.used{visibility:hidden}
+.ty{display:block;width:100%;font:inherit;font-size:1.375rem;font-weight:800;color:var(--blue);padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--paper);min-height:60px;margin-top:16px}
+.ty:focus{outline:3px solid var(--blue);outline-offset:1px}
+.ty.url{font-size:1rem;font-weight:600}
+.hint{letter-spacing:.18em;color:var(--mut);font-weight:800;margin:8px 0 12px;font-size:1.25rem;white-space:pre-wrap}
+.lbl{display:block;margin-top:18px;font-weight:700}
+
+/* feedback sheet */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:6;max-height:72vh;overflow:auto;background:var(--paper);border-top:3px solid var(--ok);border-radius:22px 22px 0 0;box-shadow:var(--shadow);animation:up .22s ease-out}
+.sheet.almost{border-top-color:var(--amber);background:var(--amberbg)}
+.sheet.ok{background:var(--okbg)}
+.sheet-in{max-width:680px;margin:0 auto;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.sheet-h{display:flex;align-items:center;gap:12px}
+.sheet-h h3{margin:0;font-size:1.375rem;line-height:1.2}
+.sheet .btn.go{margin-top:14px;position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));z-index:1;box-shadow:0 0 0 8px var(--sbg)}
+.sheet.ok{--sbg:var(--okbg)}.sheet.almost{--sbg:var(--amberbg)}
+.sheet .say{gap:8px;margin-top:10px}.sheet .sbtn{padding:6px 12px}
+.was{margin:6px 0 0;font-size:1rem;color:var(--mut)}.was s{text-decoration-thickness:2px}
+.btn.dock{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 0 0 10px var(--bg)}
+.opt[lang=fr],.opt[lang=fr]:disabled{color:var(--blue)}
+.opt,.pbtn,.tab,.whob,.ty{border-color:var(--edge)}
+.month i.fut{background:none;border:2px dashed var(--line)}
+@keyframes up{from{transform:translateY(24px);opacity:.3}to{transform:none;opacity:1}}
+
+/* game: pairs */
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.pcol{display:grid;gap:10px;align-content:start}
+.pbtn{min-height:68px;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:8px 12px;font-weight:700;font-size:1.125rem;text-align:left;cursor:pointer;line-height:1.25}
+.pbtn[lang=fr]{color:var(--blue);font-weight:800;font-size:1.25rem}
+.pbtn.ok::after{content:" ✓";color:var(--ok);font-weight:800}
+.pbtn.sel{border-color:var(--blue);border-width:3px;background:var(--panel)}
+.pbtn.ok{border-color:var(--ok);background:var(--okbg);cursor:default}
+.pbtn.miss{border-color:var(--amber);background:var(--amberbg)}
+
+/* end of session */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.fact{background:var(--panel);border-radius:16px;padding:12px 8px;text-align:center;display:grid;gap:2px}
+.fact b{font-size:1.875rem;color:var(--blue);line-height:1.1}
+.fact span{font-size:1rem;color:var(--mut);font-weight:700}
+.confetti{position:fixed;left:0;right:0;top:0;height:0;pointer-events:none;z-index:7}
+.confetti i{position:absolute;top:-16px;width:9px;height:15px;border-radius:2px;opacity:0;animation:fall 1.2s ease-in forwards}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(75vh) rotate(220deg)}}
+
+/* lists and old screens */
+.steps,.blist{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
+.step{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer;min-height:72px}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:2px solid var(--blue);color:var(--blue);font-weight:800;font-size:1rem}
+.done .num{background:var(--blue);color:var(--onblue)}
+.step b{display:block;font-size:1.125rem;line-height:1.25}
+.step small{display:block;color:var(--mut);font-size:1rem}
+.st{font-size:1rem;color:var(--mut);white-space:nowrap;font-weight:700}
+.bar{height:14px;border-radius:99px;background:var(--minor);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 0 4px;scroll-snap-type:x mandatory}
+.tab{flex:none;scroll-snap-align:start;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:8px 14px;min-height:48px;font-weight:700;font-size:1rem;cursor:pointer;white-space:nowrap}
+.tab[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.dots{display:inline-flex;gap:4px;flex:none}
+.dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--blue)}
+.dots i.on{background:var(--blue)}
+.wl{display:grid;gap:8px;margin-top:8px}
+.wrow,.repb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:60px;cursor:pointer}
+.wrow b,.repb b{display:block;color:var(--blue);font-size:1.125rem}
+.wrow small,.repb span{display:block;color:var(--mut);font-size:1rem}
+.repb{display:block}
+.rep{display:grid;gap:8px;margin-top:10px}
+.exl{display:flex;gap:12px;align-items:center;margin-top:10px;background:var(--panel);border-radius:12px;padding:8px 12px}
+.exl b{display:block;color:var(--blue);font-size:1.1875rem}
+.exl span{display:block;color:var(--mut);font-size:1rem}
+.rn{width:36px;height:36px;flex:none;border-radius:50%;background:var(--red);color:var(--bg);display:grid;place-items:center;font-size:1.0625rem}
+.frm{font-size:1.25rem;font-weight:700}
+.mf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:10px 0}
+.mf div{background:var(--panel);border-radius:12px;padding:10px 12px}
+.mf small{display:block;color:var(--mut);font-size:1rem}
+.mf b{font-size:1.3125rem}
+.rd{display:grid;gap:6px;margin:10px 0}
+.rdr{display:grid;grid-template-columns:5.6em 7.4em minmax(0,1fr);gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+.rdr b{font-size:1.1875rem}
+.rdr .sbtn{justify-self:start}
+.dl{display:grid;gap:8px;margin-top:12px}
+.dline{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:var(--panel);border:2px solid transparent}
+.dline.now{border-color:var(--blue)}
+.dline>b{color:var(--mut);font-size:1rem;white-space:nowrap}
+.dline .frc{font-weight:800;display:block}
+.ruline{display:block;color:var(--mut);font-size:1rem}
+.qq{font-weight:800;font-size:1.1875rem}
+.drow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.dn{width:30px;font-weight:800;color:var(--red);font-size:1.25rem}
+.dans{flex-basis:100%;background:var(--okbg);border-radius:10px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.dans b{color:var(--blue)}
+.copy{margin:8px 0 0;padding-left:1.2em}
+.copy li{color:var(--blue);font-weight:800;font-size:1.1875rem;margin:4px 0}
+.tpl,.model{background:var(--panel);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:1.1875rem;font-weight:700;line-height:1.7;color:var(--blue)}
+.model{background:var(--okbg)}
+.oq{padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.whos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.whob{border:2px solid var(--line);background:var(--panel);border-radius:18px;padding:20px 12px;display:grid;justify-items:center;gap:4px;cursor:pointer;min-height:180px}
+.ini{width:72px;height:72px;border-radius:50%;background:var(--blue);color:var(--onblue);display:grid;place-items:center;font-size:2.125rem;font-weight:800}
+.whob b{font-size:1.5rem}
+.whob small{color:var(--mut);font-size:1rem}
+.cahier{margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;padding:2px 18px 10px 64px;line-height:32px;background:linear-gradient(90deg,transparent 48px,var(--red) 48px,var(--red) 50px,transparent 50px),repeating-linear-gradient(180deg,transparent 0,transparent 31px,var(--line) 31px,var(--line) 32px),var(--paper)}
+.lec{font:21px/32px "Playwrite FR Moderne",cursive;color:var(--red);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:7px}
+.nav{margin-top:22px}
+@media (max-width:420px){.rdr{grid-template-columns:4.6em minmax(0,1fr)}.rdr .sbtn{grid-column:1/-1}.step{gap:10px}.links{grid-template-columns:1fr}.wd i{width:30px;height:30px}}
+@media (prefers-reduced-motion:reduce){.toast,.stopbar i{transition:none}.sheet{animation:none}.confetti{display:none}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* ---------- progress: local first, then the family's Google Sheet ----------
+   Every change is saved at once in localStorage (works offline), then pushed to the
+   Apps Script backend (backend/Code.gs). Each device writes only its own row; the app
+   merges the rows of every device, so no device can overwrite another one's progress.
+   mergeP is commutative, associative and idempotent: applying it in any order, any
+   number of times, gives the same result (tools/checks.js tests this).
+   Safety rules:
+   - The device id lives inside the saved state: if the state is lost, the phone gets a
+     new id and a new row, so an empty state can never overwrite the old row.
+   - Nothing is pushed before one successful pull has merged every row (st.synced).
+   - Time comes from the backend's clock (cfg.skew), so a phone with a wrong date
+     cannot write "the future".
+   - A phone running an older app version never writes data made by a newer one (v). */
+const KEY="lecon-fr-v1",CFG_KEY="lecon-fr-cfg",OLD_DEV_KEY="lecon-fr-dev",SCHEMA=2;
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+const ENDPOINT=LOCAL?"http://localhost:8766/exec":"https://script.google.com/macros/s/AKfycbzZTxTZkZkDG-YEYbbzeQsN7VNkv-L9D2oreIgBWOhsO0ZHTjhiFguVW1SESk6G0mFe/exec";
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||"null");}catch(e){return null;}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true;}catch(e){return false;}};
+const okId=k=>typeof k==="string"&&/^[A-Za-z0-9_-]{1,40}$/.test(k)&&k!=="__proto__";
+const okDev=k=>typeof k==="string"&&/^d[a-z0-9]{9,31}$/.test(k);
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const bag=()=>Object.create(null);
+const rid=n=>{const a="abcdefghijkmnopqrstuvwxyz23456789";let s="";try{const r=crypto.getRandomValues(new Uint8Array(n));for(const x of r)s+=a[x%a.length];}catch(e){for(let i=0;i<n;i++)s+=a[Math.floor(Math.random()*a.length)];}return s;};
+let cfg=lsGet(CFG_KEY);if(!cfg||typeof cfg!=="object")cfg={};cfg.pushed=cfg.pushed&&typeof cfg.pushed==="object"?cfg.pushed:{};
+/* Another tab may have received a newer family link: adopt it instead of overwriting it. */
+function adoptCfg(){const d=lsGet(CFG_KEY);if(d&&typeof d.k==="string"&&d.k!==cfg.k&&(d.kAt||0)>(cfg.kAt||0)){cfg.k=d.k;cfg.kAt=d.kAt;cfg.bad=!!d.bad;cfg.pushed=d.pushed&&typeof d.pushed==="object"?d.pushed:{};return true;}return false;}
+const saveCfg=()=>{adoptCfg();lsSet(CFG_KEY,cfg);};
+const now=()=>Date.now()+(Number.isFinite(cfg.skew)?cfg.skew:0);
+const today=()=>{const d=new Date(now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");};
+const fixDay=s=>{const m=/^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(s));return m?m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0"):null;};
+const num=(v,max)=>{v=Number(v);return Number.isFinite(v)&&v>=0?Math.min(v,max):0;};
+const KNOWN=["v","s","t","seen","days","log","updated"];
+/* One profile's progress, cleaned: tolerates old or damaged data. A timestamp without a
+   score is dropped, so a missing score never wins a merge. Unknown top-level fields
+   (written by a newer version) are kept as they are. */
+function normP(x){x=x&&typeof x==="object"&&!Array.isArray(x)?x:{};
+const o={v:Math.max(1,Math.round(num(x.v,1e3))),s:bag(),t:bag(),seen:bag(),days:[],log:bag(),updated:num(x.updated,9e15)};
+const s=x.s&&typeof x.s==="object"?x.s:{},t=x.t&&typeof x.t==="object"?x.t:{};
+for(const id of Object.keys(s))if(okId(id))o.s[id]=Math.round(num(s[id],5));
+for(const id of Object.keys(t))if(own(o.s,id)){const v=num(t[id],9e15);if(v)o.t[id]=v;}
+if(x.seen&&typeof x.seen==="object")for(const k of Object.keys(x.seen))if(okId(k)&&x.seen[k])o.seen[k]=true;
+if(Array.isArray(x.days))o.days=[...new Set(x.days.map(fixDay).filter(Boolean))].sort();
+if(x.log&&typeof x.log==="object")for(const d of Object.keys(x.log)){const dd=fixDay(d),L=x.log[d];if(!dd||!L||typeof L!=="object")continue;
+for(const dev of Object.keys(L)){if(!okId(dev))continue;const c=L[dev]||{},day=o.log[dd]=o.log[dd]||bag(),cur=day[dev]||{n:0,ok:0,sec:0};
+day[dev]={n:Math.max(cur.n,Math.round(num(c.n,1e6))),ok:Math.max(cur.ok,Math.round(num(c.ok,1e6))),sec:Math.max(cur.sec,Math.round(num(c.sec,1e7)))};}}
+for(const k of Object.keys(x))if(!KNOWN.includes(k)&&okId(k))o[k]=x[k];
+return o;}
+/* Merge two versions of one profile. Scores: the later timestamp wins (tie: higher score).
+   Steps seen: either. Study days: union. Counters (answers, right answers, active seconds):
+   per day and device, the max.
+   Unknown fields: taken from the more recent side. */
+function mergeP(a,b){a=normP(a);b=normP(b);const o={v:Math.max(a.v,b.v),s:bag(),t:bag(),seen:bag(),days:[],log:bag(),updated:Math.max(a.updated,b.updated)};
+for(const id of new Set([...Object.keys(a.s),...Object.keys(b.s)])){const ta=a.t[id]||0,tb=b.t[id]||0,sa=own(a.s,id)?a.s[id]:-1,sb=own(b.s,id)?b.s[id]:-1;
+const sv=ta>tb?sa:tb>ta?sb:Math.max(sa,sb);if(sv>=0)o.s[id]=sv;if(ta||tb)o.t[id]=Math.max(ta,tb);}
+for(const k of new Set([...Object.keys(a.seen),...Object.keys(b.seen)]))o.seen[k]=true;
+o.days=[...new Set(a.days.concat(b.days))].sort();
+for(const L of [a.log,b.log])for(const d of Object.keys(L))for(const dev of Object.keys(L[d])){const c=L[d][dev],day=o.log[d]=o.log[d]||bag(),cur=day[dev]||{n:0,ok:0,sec:0};day[dev]={n:Math.max(cur.n,c.n),ok:Math.max(cur.ok,c.ok),sec:Math.max(cur.sec,c.sec)};}
+const ex=p=>{const e={};for(const k of Object.keys(p))if(!KNOWN.includes(k))e[k]=p[k];return e;};
+const ea=ex(a),eb=ex(b),newer=a.updated!==b.updated?(a.updated>b.updated?ea:eb):(stable(ea)>=stable(eb)?ea:eb);
+Object.assign(o,newer);return o;}
+/* Stable JSON (sorted keys) so equal progress always gives the same text and hash. */
+const stable=v=>Array.isArray(v)?"["+v.map(stable).join(",")+"]":v&&typeof v==="object"?"{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+stable(v[k])).join(",")+"}":JSON.stringify(v);
+/* "Has this progress changed?" ignores `updated`, which every push bumps. */
+const hash=o=>{const c=Object.assign({},o);delete c.updated;const s=stable(c);let h=5381;for(let i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)+"."+s.length;};
+const setP=(k,v)=>{const cur=st.p[k];if(cur&&typeof cur==="object"){for(const f of Object.keys(cur))delete cur[f];Object.assign(cur,v);}else st.p[k]=v;};
+
+let st={who:null,dev:"",rev:0,synced:false,p:{}};
+{const d=lsGet(KEY);if(d&&d.p&&typeof d.p==="object"){st.who=okId(d.who)?d.who:null;st.dev=okDev(d.dev)?d.dev:"";st.rev=Math.round(num(d.rev,1e12));st.synced=d.synced===true&&!!st.dev;
+for(const k of Object.keys(d.p))if(okId(k))st.p[k]=normP(d.p[k]);}}
+if(!st.dev){st.dev="d"+rid(11);st.synced=false;}
+try{localStorage.removeItem(OLD_DEV_KEY);}catch(e){}
+const DEV=st.dev;
+/* The only way the saved state is written: merge what another tab saved, then write. */
+function fromDisk(){const d=lsGet(KEY);if(!d||!d.p||typeof d.p!=="object")return;
+for(const k of Object.keys(d.p))if(okId(k))setP(k,st.p[k]?mergeP(st.p[k],d.p[k]):normP(d.p[k]));
+if(d.dev===st.dev){st.rev=Math.max(st.rev,Math.round(num(d.rev,1e12)));if(d.synced===true)st.synced=true;}}
+function persist(){fromDisk();lsSet(KEY,st);}
+function save(){persist();schedulePush();}
+/* Mark the current profile as changed now (called after every real progress change). */
+function touch(){const p=ps();p.v=Math.max(p.v,SCHEMA);p.updated=Math.max(now(),p.updated+1);save();}
+/* A new score must beat every earlier one, even if this phone's clock is behind. */
+const stamp=(p,id)=>Math.max(now(),(p.t[id]||0)+1);
+const tooNew=()=>Object.values(st.p).some(p=>p.v>SCHEMA);
+
+/* The family link ends with #k=KEY: keep the key, then remove it from the address bar. */
+const KEY_RE=/[#&]k=([A-Za-z0-9_-]{16,128})/;
+function useKey(k){if(cfg.k!==k){cfg.k=k;cfg.pushed={};}cfg.kAt=Date.now();cfg.bad=false;lsSet(CFG_KEY,cfg);}
+function readKey(){const m=KEY_RE.exec(location.hash);if(!m)return false;useKey(m[1]);try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}return true;}
+readKey();
+
+/* Profiles (names, woman/man) come from the Sheet, so no family name is in this public code. */
+let PROF={},SET={};
+function applyCfg(){PROF={};for(const x of (Array.isArray(cfg.profiles)?cfg.profiles:[])){if(!x||!okId(x.id))continue;const str=v=>typeof v==="string"?v.slice(0,40):"";PROF[x.id]={fr:str(x.fr),ru:str(x.ru)||str(x.fr),ka:str(x.ka),f:!!x.f};}
+SET=cfg.settings&&typeof cfg.settings==="object"?cfg.settings:{};}
+applyCfg();
+const NOBODY={fr:"",ru:"",ka:"",f:false};
+const pid=()=>PROF[st.who]?st.who:(Object.keys(PROF)[0]||"_");
+const me=()=>PROF[pid()]||NOBODY;
+function ps(){const k=pid();if(!st.p[k])st.p[k]=normP(null);return st.p[k];}
+const P=t=>{const m=me();return String(t).replace(/\{name\}/g,m.fr).replace(/\{nameRu\}/g,m.ru).replace(/\{([^|{}]*)\|([^|{}]*)\}/g,(x,a,b)=>m.f?b:a);};
+const helper=()=>typeof SET.helperDative==="string"&&SET.helperDative.trim()?SET.helperDative.trim().slice(0,40):"";
+
+/* ---------- sync with the backend ----------
+   States of the cloud button: ok, sync, off (no network: retries by itself),
+   err (keeps failing: the family should tell the helper), key (no or old link),
+   old (a newer app version wrote the data: reload). */
+let SY={state:cfg.k&&!cfg.bad?"sync":"key",busy:false,timer:0,fails:0,refused:0,at:cfg.at||0,lastPull:0};
+const dirty=()=>Object.keys(st.p).filter(k=>PROF[k]&&hash(st.p[k])!==cfg.pushed[k]);
+const NET=["network","timeout","not_json","bad_reply","busy","server"];
+/* Apps Script answers every call with a redirect to a JSON page. A plain string body is
+   sent as text/plain, so the browser needs no CORS preflight (Apps Script cannot answer one).
+   An error page from Google has no CORS header: it looks like "offline" and is retried. */
+async function call(body){const ctl=typeof AbortController!=="undefined"?new AbortController():null;const to=setTimeout(()=>ctl&&ctl.abort(),30000);
+try{const r=await fetch(ENDPOINT,{method:"POST",body:JSON.stringify(body),credentials:"omit",signal:ctl?ctl.signal:undefined});
+const txt=await r.text();try{return JSON.parse(txt);}catch(e){throw Object.assign(new Error("not_json"),{code:"not_json"});}}
+catch(e){throw Object.assign(e instanceof Error?e:new Error("network"),{code:e&&e.code||(e&&e.name==="AbortError"?"timeout":"network")});}
+finally{clearTimeout(to);}}
+function setSync(s){if(s==="ok"){SY.at=Date.now();cfg.at=SY.at;saveCfg();}SY.state=s;const el=document.getElementById("sync");if(el){el.dataset.s=s;el.setAttribute("aria-label",syncText());}}
+function syncText(){const s=SY.state,h=helper();
+if(s==="key")return cfg.bad?"Эта ссылка больше не действует. Попросите новую ссылку. Прогресс сохраняется на этом телефоне.":"Прогресс сохраняется только на этом телефоне. Чтобы сохранять его и в интернете, откройте ссылку, которую вам прислали.";
+if(s==="sync")return "Сохраняю прогресс…";
+if(s==="off")return navigator.onLine===false?"Нет интернета. Прогресс сохранён на телефоне и отправится сам, когда появится интернет.":"Не получилось сохранить в интернете. Прогресс в безопасности на телефоне, попробую ещё раз.";
+if(s==="err")return "Не удаётся сохранить прогресс в интернете. Он в безопасности на этом телефоне. "+(h?`Напишите ${h}.`:"Сообщите об этом семье.");
+if(s==="old")return "Вышла новая версия приложения. Закройте его и откройте снова.";
+let t="Прогресс сохранён";if(SY.at){try{t+=" в "+new Intl.DateTimeFormat("ru-RU",{hour:"2-digit",minute:"2-digit"}).format(new Date(SY.at));}catch(e){}}return t+".";}
+const idle=()=>setSync(navigator.onLine===false?"off":"ok");
+function schedulePush(ms){if(!cfg.k||cfg.bad)return;clearTimeout(SY.timer);SY.timer=setTimeout(pushNow,ms==null?1500:ms);if(dirty().length&&SY.state==="ok")setSync("sync");}
+function failed(code,key){SY.busy=false;
+if(code==="bad_key"){if(key===cfg.k){cfg.bad=true;saveCfg();setSync("key");}return;}
+const net=NET.includes(code)||/^http_/.test(code);SY.fails++;
+setSync(!net||(SY.fails>=6&&navigator.onLine!==false)?"err":"off");
+clearTimeout(SY.timer);SY.timer=setTimeout(pushNow,net?[5e3,15e3,6e4,3e5][Math.min(SY.fails,4)-1]:3e5);}
+function pushBody(k){const p=st.p[k];p.updated=Math.max(now(),p.updated+1);st.rev++;persist();
+return {k:cfg.k,op:"push",profile:k,device:DEV,rev:st.rev,data:JSON.parse(JSON.stringify(st.p[k]))};}
+async function pushNow(){if(SY.busy||!cfg.k||cfg.bad)return;
+if(tooNew()){setSync("old");return;}
+if(!st.synced){if(!(await pull(true)))return;}
+const ids=dirty();if(!ids.length){idle();return;}
+SY.busy=true;setSync("sync");const k=ids[0],key=cfg.k;
+try{const b=pushBody(k);const r=await call(b);
+if(!r||r.ok!==true)return failed(r&&typeof r.error==="string"?r.error:"bad_reply",key);
+SY.busy=false;
+if(r.stored===false){if(Number.isFinite(r.rev)&&r.rev>st.rev){st.rev=r.rev;persist();}SY.refused++;if(SY.refused>=3)return failed("refused",key);await pull(true);return;}
+SY.refused=0;SY.fails=0;cfg.pushed[k]=hash(b.data);saveCfg();
+if(dirty().length)schedulePush(300);else setSync("ok");}
+catch(e){failed(e.code||"network",key);}}
+/* Fetch every device's rows and merge them in. Returns true when the backend answered. */
+async function pull(quiet){if(!cfg.k||cfg.bad)return false;if(!quiet)setSync("sync");const key=cfg.k,hadProf=Object.keys(PROF).length>0;
+try{const t0=Date.now(),r=await call({k:key,op:"pull"});
+if(!r||r.ok!==true){failed(r&&typeof r.error==="string"?r.error:"bad_reply",key);return false;}
+if(key!==cfg.k)return false;
+fromDisk();
+if(Number.isFinite(r.serverTime)){const sk=r.serverTime-(t0+(Date.now()-t0)/2);cfg.skew=Math.abs(sk)>6e4?Math.round(sk):0;
+/* Same rule as the backend: nothing may be dated more than one day after the server's clock. */
+const cap=r.serverTime+864e5;for(const q of Object.values(st.p)){for(const id of Object.keys(q.t))if(q.t[id]>cap)q.t[id]=cap;if(q.updated>cap)q.updated=cap;}}
+if(Array.isArray(r.profiles)&&r.profiles.length){cfg.profiles=r.profiles;cfg.settings=r.settings&&typeof r.settings==="object"?r.settings:{};applyCfg();}
+const mine=new Set();
+for(const row of (Array.isArray(r.rows)?r.rows:[])){if(!row||!PROF[row.profile]||!row.data||typeof row.data!=="object")continue;
+const k=row.profile,remote=normP(row.data);setP(k,st.p[k]?mergeP(st.p[k],remote):remote);
+if(row.device===DEV){cfg.pushed[k]=hash(remote);mine.add(k);if(Number.isFinite(row.rev))st.rev=Math.max(st.rev,row.rev);}}
+/* No row of its own yet: create one only if this phone recorded answers itself. */
+for(const k of Object.keys(st.p)){if(mine.has(k))continue;const q=st.p[k];if(Object.values(q.log).some(day=>day[DEV]))delete cfg.pushed[k];else cfg.pushed[k]=hash(q);}
+st.synced=true;SY.lastPull=Date.now();SY.fails=0;saveCfg();persist();
+if(!hadProf&&Object.keys(PROF).length){booting=false;render();}
+if(tooNew()){setSync("old");reloadOnce();return true;}
+if(dirty().length)schedulePush(300);else setSync("ok");return true;}
+catch(e){failed(e.code||"network",key);return false;}}
+function reloadOnce(){try{if(navigator.onLine!==false&&!sessionStorage.getItem("lecon-fr-reloaded")){sessionStorage.setItem("lecon-fr-reloaded","1");location.reload();}}catch(e){}}
+/* Leaving the app or switching apps: send what is not saved yet, even if the page dies.
+   A beacon's answer is never seen, so it never marks anything as saved. */
+function flush(){if(!cfg.k||cfg.bad||!st.synced||tooNew()||!navigator.sendBeacon)return;for(const k of dirty()){try{const b=pushBody(k);navigator.sendBeacon(ENDPOINT,new Blob([JSON.stringify(b)],{type:"text/plain;charset=UTF-8"}));}catch(e){}}}
+
+/* ---------- Leçon 1 : contenu ---------- */
+const BLOCKS=[
+{id:1,ru:"Здороваться и прощаться",fr:"Saluer"},
+{id:2,ru:"Вежливость",fr:"Être poli"},
+{id:3,ru:"Рассказать о себе",fr:"Se présenter"},
+{id:4,ru:"Вопросы, которые тебе зададут",fr:"Les questions"},
+{id:5,ru:"Спасательные фразы",fr:"Phrases de secours"}
+];
+const ITEMS=[
+{id:"bonjour",b:1,fr:"Bonjour !",ph:"бонжу́р",ru:"Здравствуйте! Добрый день!",note:"Говорят утром и днём. Во Франции «Bonjour» говорят всегда, когда входят в магазин, в аптеку, к врачу. Без него — невежливо.",no:["madame","monsieur"]},
+{id:"bonsoir",b:1,fr:"Bonsoir !",ph:"бонсуа́р",ru:"Добрый вечер!",note:"Вечером, примерно после 18 часов."},
+{id:"aurevoir",b:1,fr:"Au revoir !",ph:"о рёвуа́р",ru:"До свидания!",note:"Когда уходим."},
+{id:"madame",b:1,fr:"Bonjour Madame !",ph:"бонжу́р мада́м",ru:"Здравствуйте! (женщине)",note:"Так вежливо здороваться с женщиной.",no:["bonjour"]},
+{id:"monsieur",b:1,fr:"Bonjour Monsieur !",ph:"бонжу́р мёсьё",ru:"Здравствуйте! (мужчине)",note:"Так вежливо здороваться с мужчиной. Monsieur пишется странно, а читается «мёсьё».",no:["bonjour"]},
+{id:"merci",b:2,fr:"Merci !",ph:"мерси́",ru:"Спасибо!",note:"Ещё теплее: Merci beaucoup ! [мерси́ боку́] — Большое спасибо!"},
+{id:"svp",b:2,fr:"S'il vous plaît.",ph:"силь ву пле",ru:"Пожалуйста (когда просим).",note:"Например: Une baguette, s'il vous plaît. [юн баге́т, силь ву пле] — Багет, пожалуйста.",tiles:["S'il","vous","plaît."]},
+{id:"ouimerci",b:2,fr:"Oui, merci.",ph:"уи, мерси́",ru:"Да, спасибо.",note:"Когда тебе что-то предлагают и ты хочешь."},
+{id:"nonmerci",b:2,fr:"Non, merci.",ph:"нон, мерси́",ru:"Нет, спасибо.",note:"Когда тебе что-то предлагают, а ты не хочешь. Это вежливо."},
+{id:"appelle",b:3,fr:"Je m'appelle {name}.",ph:"жё мапе́ль {nameRu}",ru:"Меня зовут {nameRu}.",note:"Учим целиком, как одно слово: Je m'appelle… = Меня зовут…",tiles:["Je","m'appelle","{name}."]},
+{id:"habite",b:3,fr:"J'habite à Valence.",ph:"жаби́т а вала́нс",ru:"Я живу в Валансе.",note:"Буква h не читается: habite → «аби́т».",tiles:["J'habite","à","Valence."]},
+{id:"viens",b:3,fr:"Je viens de Géorgie.",ph:"жё вьен дё жеоржи́",ru:"Я из Грузии.",note:"de = из (откуда).",tiles:["Je","viens","de","Géorgie."]},
+{id:"parle",b:3,fr:"Je parle russe et géorgien.",ph:"жё парль рюс э жеоржье́н",ru:"Я говорю по-русски и по-грузински.",note:"et [э] = и. russe — русский, géorgien — грузинский, français [франсэ́] — французский.",tiles:["Je","parle","russe","et","géorgien."]},
+{id:"enchante",b:3,fr:"Enchant{é|ée} !",ph:"аншанте́",ru:"Очень приятно!",note:"Говорят при знакомстве. Мужчина пишет Enchanté, женщина — Enchantée. Звучит одинаково."},
+{id:"comment",b:4,fr:"Comment vous appelez-vous ?",ph:"кома́н ву запле́ ву",ru:"Как вас зовут?",note:"Этот вопрос тебе зададут в мэрии, у врача и на экзамене.",tiles:["Comment","vous","appelez-vous ?"]},
+{id:"habitez",b:4,fr:"Vous habitez où ?",ph:"ву забите́ у",ru:"Где вы живёте?",note:"où [у] = где. Ответ: J'habite à Valence.",tiles:["Vous","habitez","où ?"]},
+{id:"venez",b:4,fr:"Vous venez d'où ?",ph:"ву вёне́ ду",ru:"Откуда вы?",note:"d'où [ду] = откуда. Ответ: Je viens de Géorgie.",tiles:["Vous","venez","d'où ?"]},
+{id:"comprends",b:5,fr:"Je ne comprends pas.",ph:"жё нё компра́н па",ru:"Я не понимаю.",note:"Не бойся это говорить — французы объяснят ещё раз.",tiles:["Je","ne","comprends","pas."]},
+{id:"repeter",b:5,fr:"Vous pouvez répéter, s'il vous plaît ?",ph:"ву пуве́ репете́, силь ву пле",ru:"Повторите, пожалуйста.",note:"Это можно сказать и на экзамене — это нормально.",tiles:["Vous","pouvez","répéter,","s'il","vous","plaît ?"]},
+{id:"lentement",b:5,fr:"Lentement, s'il vous plaît.",ph:"лантма́н, силь ву пле",ru:"Медленнее, пожалуйста.",note:"Если говорят слишком быстро.",tiles:["Lentement,","s'il","vous","plaît."]}
+];
+const GAPS=[
+{item:"bonjour",t:"Bon___ !",ru:"Добрый день!",a:"jour",o:["soir","revoir"]},
+{item:"bonsoir",t:"Bon___ !",ru:"Добрый вечер!",a:"soir",o:["jour","revoir"]},
+{item:"aurevoir",t:"Au ___ !",ru:"До свидания!",a:"revoir",o:["soir","jour"]},
+{item:"madame",t:"Bonjour ___ !",ru:"Здравствуйте! (женщине)",a:"Madame",o:["Monsieur"]},
+{item:"monsieur",t:"Bonjour ___ !",ru:"Здравствуйте! (мужчине)",a:"Monsieur",o:["Madame"]},
+{item:"svp",t:"S'il vous ___.",ru:"Пожалуйста.",a:"plaît",o:["pas","où"]},
+{item:"ouimerci",t:"___, merci.",ru:"Да, спасибо.",a:"Oui",o:["Non","Où"]},
+{item:"nonmerci",t:"___, merci.",ru:"Нет, спасибо.",a:"Non",o:["Oui","Nom"]},
+{item:"appelle",t:"___ m'appelle {name}.",ru:"Меня зовут {nameRu}.",a:"Je",o:["J'","Vous"]},
+{item:"appelle",t:"Je ___ {name}.",ru:"Меня зовут {nameRu}.",a:"m'appelle",o:["habite","parle"]},
+{item:"habite",t:"J'habite ___ Valence.",ru:"Я живу в Валансе.",a:"à",o:["de","et"]},
+{item:"habite",t:"___ habite à Valence.",ru:"Я живу в Валансе.",a:"J'",o:["Je","Vous"]},
+{item:"viens",t:"Je viens ___ Géorgie.",ru:"Я из Грузии.",a:"de",o:["à","et"]},
+{item:"viens",t:"Je ___ de Géorgie.",ru:"Я из Грузии.",a:"viens",o:["parle","habite"]},
+{item:"parle",t:"Je ___ russe et géorgien.",ru:"Я говорю по-русски и по-грузински.",a:"parle",o:["viens","habite"]},
+{item:"parle",t:"Je parle russe ___ géorgien.",ru:"Я говорю по-русски и по-грузински.",a:"et",o:["de","à"]},
+{item:"enchante",t:"Monsieur : ___",ru:"Мужчина пишет «Очень приятно!»",a:"Enchanté !",o:["Enchantée !"]},
+{item:"enchante",t:"Madame : ___",ru:"Женщина пишет «Очень приятно!»",a:"Enchantée !",o:["Enchanté !"]},
+{item:"comment",t:"Comment vous ___-vous ?",ru:"Как вас зовут?",a:"appelez",o:["habitez","venez"]},
+{item:"habitez",t:"Vous habitez ___ ?",ru:"Где вы живёте?",a:"où",o:["de","et"]},
+{item:"venez",t:"Vous venez ___ ?",ru:"Откуда вы?",a:"d'où",o:["où","à"]},
+{item:"comprends",t:"Je ne comprends ___.",ru:"Я не понимаю.",a:"pas",o:["où","et"]},
+{item:"repeter",t:"Vous pouvez ___, s'il vous plaît ?",ru:"Повторите, пожалуйста.",a:"répéter",o:["habiter","venir"]},
+{item:"lentement",t:"___, s'il vous plaît.",ru:"Медленнее, пожалуйста.",a:"Lentement",o:["Merci","Bonsoir"]}
+];
+const SIT=[
+{item:"bonjour",sc:"Утро. Ты встречаешь соседа на лестнице. Что ты скажешь?",a:"Bonjour !",o:["Bonsoir !","Au revoir !"],ex:"Утром и днём — Bonjour."},
+{item:"bonsoir",sc:"Вечер, 20:00. Ты приходишь в гости к соседу. Что ты скажешь?",a:"Bonsoir !",o:["Au revoir !","Merci !"],ex:"Вечером — Bonsoir."},
+{item:"aurevoir",sc:"Ты выходишь из магазина. Что ты скажешь?",a:"Au revoir !",o:["Bonjour !","Enchant{é|ée} !"],ex:"Когда уходим — Au revoir."},
+{item:"madame",sc:"Утро. Ты входишь в булочную. Продавец — женщина. Что ты скажешь?",a:"Bonjour Madame !",o:["Bonsoir Madame !","Au revoir Madame !"],ex:"Утром — Bonjour. К женщине — Madame."},
+{item:"monsieur",sc:"Утро. В аптеке тебя встречает мужчина. Что ты скажешь?",a:"Bonjour Monsieur !",o:["Bonjour Madame !","Au revoir Monsieur !"],ex:"К мужчине — Monsieur."},
+{item:"merci",sc:"Продавщица даёт тебе хлеб. Что ты скажешь?",a:"Merci !",o:["Bonsoir !","Je ne comprends pas."],ex:"Когда тебе что-то дают — Merci."},
+{item:"svp",sc:"Ты просишь хлеб в булочной: «Une baguette, …»",a:"s'il vous plaît.",o:["au revoir.","je ne comprends pas."],ex:"Когда просим — s'il vous plaît."},
+{item:"ouimerci",sc:"Тебе предлагают кофе. Ты хочешь кофе.",line:"Un café ?",a:"Oui, merci.",o:["Non, merci.","Au revoir !"],ex:"Хочешь — Oui, merci."},
+{item:"nonmerci",sc:"В магазине тебе предлагают пакет. Тебе он не нужен.",line:"Un sac ?",a:"Non, merci.",o:["Oui, merci.","Bonsoir !"],ex:"Не хочешь — Non, merci. Это вежливо."},
+{item:"appelle",sc:"В мэрии сотрудница спрашивает тебя:",line:"Comment vous appelez-vous ?",a:"Je m'appelle {name}.",o:["J'habite à Valence.","Je viens de Géorgie."],ex:"Comment vous appelez-vous ? = Как вас зовут?"},
+{item:"habite",sc:"У врача тебя спрашивают:",line:"Vous habitez où ?",a:"J'habite à Valence.",o:["Je m'appelle {name}.","Je parle russe et géorgien."],ex:"Vous habitez où ? = Где вы живёте?"},
+{item:"viens",sc:"Новая соседка спрашивает тебя:",line:"Vous venez d'où ?",a:"Je viens de Géorgie.",o:["J'habite à Valence.","Merci !"],ex:"Vous venez d'où ? = Откуда вы?"},
+{item:"parle",sc:"Тебя спрашивают, какие языки ты знаешь:",line:"Vous parlez quelles langues ?",a:"Je parle russe et géorgien.",o:["Je viens de Géorgie.","Je m'appelle {name}."],ex:"langues [ланг] = языки."},
+{item:"enchante",sc:"Ты знакомишься с женщиной. Она говорит:",line:"Je m'appelle Sophie. Enchantée !",a:"Enchant{é|ée} !",o:["Enchant{ée|é} !","Au revoir !"],ex:"Ты — {мужчина|женщина}, поэтому пишешь Enchant{é|ée}."},
+{item:"comment",sc:"Ты хочешь узнать, как зовут человека. Что ты спросишь?",a:"Comment vous appelez-vous ?",o:["Vous habitez où ?","Vous venez d'où ?"],ex:"Comment vous appelez-vous ? = Как вас зовут?"},
+{item:"habitez",sc:"Ты хочешь узнать, где живёт человек. Что ты спросишь?",a:"Vous habitez où ?",o:["Vous venez d'où ?","Comment vous appelez-vous ?"],ex:"où = где."},
+{item:"venez",sc:"Ты хочешь узнать, откуда человек. Что ты спросишь?",a:"Vous venez d'où ?",o:["Vous habitez où ?","Je ne comprends pas."],ex:"d'où = откуда."},
+{item:"comprends",sc:"Врач говорит очень быстро, и ты ничего не {понял|поняла}. Что ты скажешь?",line:"Vous avez votre carte Vitale ?",a:"Je ne comprends pas.",o:["Enchant{é|ée} !","Bonsoir !"],ex:"Je ne comprends pas = Я не понимаю."},
+{item:"repeter",sc:"Ты не {расслышал|расслышала}. Попроси повторить:",a:"Vous pouvez répéter, s'il vous plaît ?",o:["Je m'appelle {name}.","Au revoir !"],ex:"répéter = повторить."},
+{item:"lentement",sc:"Человек говорит слишком быстро. Попроси говорить медленнее:",a:"Lentement, s'il vous plaît.",o:["Oui, merci.","Bonjour Monsieur !"],ex:"Lentement = медленно."}
+];
+const TYPE=[
+{item:"bonjour",fr:"Bonjour",ph:"бонжу́р",ru:"Здравствуйте / Добрый день"},
+{item:"bonsoir",fr:"Bonsoir",ph:"бонсуа́р",ru:"Добрый вечер"},
+{item:"aurevoir",fr:"Au revoir",ph:"о рёвуа́р",ru:"До свидания"},
+{item:"merci",fr:"Merci",ph:"мерси́",ru:"Спасибо"},
+{item:"madame",fr:"Madame",ph:"мада́м",ru:"мадам (к женщине)"},
+{item:"monsieur",fr:"Monsieur",ph:"мёсьё",ru:"месье (к мужчине)"},
+{item:"ouimerci",fr:"Oui",ph:"уи",ru:"Да"},
+{item:"nonmerci",fr:"Non",ph:"нон",ru:"Нет"},
+{item:"viens",fr:"Géorgie",ph:"жеоржи́",ru:"Грузия"},
+{item:"habite",fr:"Valence",ph:"вала́нс",ru:"Валанс"}
+];
+const READ=[["ou","у","vous","ву"],["oi","уа","bonsoir","бонсуа́р"],["au","о","au revoir","о рёвуа́р"],["an, en","«ан» в нос","lentement","лантма́н"],["on","«он» в нос","non","нон"],["é","э","répéter","репете́"],["u","ю","russe","рюс"],["ch","ш","enchanté","аншанте́"],["h","не читается","habite","аби́т"],["je, de, ne","короткое «ё»","je","жё"]];
+const DIAL=[
+{w:"L'employé",fr:"Bonjour Madame !",ru:"Здравствуйте!",p:.8},
+{w:"Nino",fr:"Bonjour Monsieur !",ru:"Здравствуйте!",p:1.25},
+{w:"L'employé",fr:"Comment vous appelez-vous ?",ru:"Как вас зовут?",p:.8},
+{w:"Nino",fr:"Je m'appelle Nino.",ru:"Меня зовут Нино.",p:1.25},
+{w:"L'employé",fr:"Vous venez d'où ?",ru:"Откуда вы?",p:.8},
+{w:"Nino",fr:"Je viens de Géorgie.",ru:"Я из Грузии.",p:1.25},
+{w:"L'employé",fr:"Et vous habitez où ?",ru:"А где вы живёте?",p:.8},
+{w:"Nino",fr:"J'habite à Valence.",ru:"Я живу в Валансе.",p:1.25},
+{w:"L'employé",fr:"Merci Madame. Au revoir !",ru:"Спасибо. До свидания!",p:.8},
+{w:"Nino",fr:"Au revoir Monsieur !",ru:"До свидания!",p:1.25}
+];
+const DQ=[
+{q:"Как зовут женщину?",a:"Нино",o:["Софи","Мари"]},
+{q:"Откуда она?",a:"Из Грузии",o:["Из России","Из Франции"]},
+{q:"Где она живёт?",a:"В Валансе",o:["В Париже","В Лионе"]},
+{q:"Что она говорит в конце?",a:"До свидания",o:["Спасибо","Добрый вечер"]}
+];
+const ABOUT=["Bonjour !","Je m'appelle {name}.","J'habite à Valence.","Je viens de Géorgie.","Je parle russe et géorgien."];
+const OQ=[
+{q:"Comment vous appelez-vous ?",ru:"Как вас зовут?",a:"Je m'appelle {name}."},
+{q:"Vous habitez où ?",ru:"Где вы живёте?",a:"J'habite à Valence."},
+{q:"Vous venez d'où ?",ru:"Откуда вы?",a:"Je viens de Géorgie."},
+{q:"Vous parlez quelles langues ?",ru:"Какие языки вы знаете?",a:"Je parle russe et géorgien."}
+];
+
+/* ---------- son ---------- */
+const hasTTS=typeof window!=="undefined"&&"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
+let frVoice=null,voicesLoaded=false;
+function pickVoice(){if(!hasTTS)return;const vs=speechSynthesis.getVoices()||[];if(vs.length)voicesLoaded=true;frVoice=vs.find(v=>/^fr[-_]FR/i.test(v.lang))||vs.find(v=>/^fr/i.test(v.lang))||null;}
+function utter(text,o){const u=new SpeechSynthesisUtterance(text);u.lang="fr-FR";if(frVoice)u.voice=frVoice;u.rate=o.slow?.6:.9;u.pitch=o.pitch||1;return u;}
+function say(text,o){if(!hasTTS||!text)return;o=o||{};try{speechSynthesis.cancel();speechSynthesis.speak(utter(text,o));}catch(e){}}
+function sayLines(lines,slow,onLine){if(!hasTTS)return;try{speechSynthesis.cancel();lines.forEach((l,i)=>{const u=utter(l.text,{slow,pitch:l.pitch});u.onstart=()=>onLine&&onLine(i);if(i===lines.length-1)u.onend=()=>onLine&&onLine(-1);speechSynthesis.speak(u);});}catch(e){}}
+const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h4l5 4.5v-14L7 9.5z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON1='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h4l5 4.5v-14L7 9.5z" fill="currentColor"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+let SAY=[];
+const reg=(text,slow)=>SAY.push({text,slow:!!slow})-1;
+function sb(text,label,slow,cls){const i=reg(text,slow);return `<button class="sbtn ${cls||""}" data-a="say" data-i="${i}"${label?"":` aria-label="${slow?"Медленно":"Слушать"}"`}>${slow?ICON1:ICON}${label?`<span>${esc(label)}</span>`:""}</button>`;}
+
+/* ---------- tools ---------- */
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const item=id=>ITEMS.find(x=>x.id===id);
+const sc=id=>ps().s[id]||0;
+const stars=s=>s>=4?3:s>=2?2:s>=1?1:0;
+const dots=n=>`<span class="dots" aria-label="${n} из 3">${[0,1,2].map(k=>`<i class="${k<n?"on":""}"></i>`).join("")}</span>`;
+const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"");
+const hintOf=w=>w.split("").map((c,i)=>c===" "?"  ":(i===0?c:"_")).join(" ");
+const mastered=()=>ITEMS.filter(x=>sc(x.id)>=LEARNED).length;
+function markDay(){const k=today(),p=ps();if(!p.days.includes(k)){p.days.push(k);p.days.sort();}}
+const mk=(right,wrong)=>shuffle([{t:right,ok:true}].concat(wrong.map(t=>({t,ok:false}))));
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c;};
+const ymd=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const dayNo=()=>Math.floor(Date.parse(today()+"T00:00:00Z")/DAY_MS);
+
+/* ---------- spaced repetition (Leitner) ----------
+   The score s (0-5) is the box; t is the time of the last change. A phrase is due
+   DAYS[s] calendar days after the day of t (not hours: someone who studies at the same
+   time every day must meet yesterday's phrases today). A right answer moves it up one
+   box only when it was due, so a phrase climbs at most one box a day. A mistake sends it
+   back to box 1 at most (classic Leitner): due again tomorrow, or today from box 0-1,
+   and no longer "learned". "Learned" (s >= 4) means: still remembered after a week. */
+const DAY_MS=864e5,DAYS=[0,1,3,7,14,30],LEARNED=4,WEEK_GOAL=5,A2_HOURS=190;
+const isNew=(p,id)=>!own(p.s,id);
+const dueAt=(p,id)=>(p.t[id]||0)+DAYS[Math.min(5,p.s[id]||0)]*DAY_MS;
+const dayOf=ms=>Math.floor(Date.parse(ymd(new Date(ms))+"T00:00:00Z")/DAY_MS);
+const isDue=(p,id)=>!isNew(p,id)&&dayNo()>=dayOf(p.t[id]||0)+DAYS[Math.min(5,p.s[id]||0)];
+const introduced=p=>ITEMS.filter(x=>!isNew(p,x.id));
+/* This device's counters for today: answers, right answers, active seconds. */
+function logToday(p){const d=today(),day=p.log[d]=p.log[d]||bag(),c=day[DEV]=day[DEV]||{n:0,ok:0,sec:0};if(!Number.isFinite(c.sec))c.sec=0;return c;}
+const studySec=p=>{let s=0;for(const d of Object.keys(p.log))for(const dev of Object.keys(p.log[d]))s+=p.log[d][dev].sec||0;return s;};
+function logAnswer(right){fromDisk();const p=ps(),c=logToday(p);c.n++;if(right)c.ok++;markDay();touch();}
+function grade(id,right,game){fromDisk();const p=ps(),s=p.s[id]||0;
+/* A phrase met for the first time outside its intro card starts in box 0, even after a lucky guess. */
+if(!game){if(isNew(p,id)){p.s[id]=0;p.t[id]=stamp(p,id);}else if(right){if(isDue(p,id)){p.s[id]=Math.min(5,s+1);p.t[id]=stamp(p,id);}}else{p.s[id]=Math.max(0,Math.min(s-1,1));p.t[id]=stamp(p,id);}}
+bankTime(true);const c=logToday(p);c.n++;if(right)c.ok++;markDay();touch();}
+
+/* ---------- active study time ----------
+   Each tap adds the time since the previous tap, at most 60 s, so a phone left on the
+   table does not count. The seconds are written into today's counters at each answer,
+   at each step of a session, and when the app goes to the background. */
+let act0=0,actSec=0;
+function tick(){const t=Date.now();if(act0&&document.visibilityState!=="hidden"&&view!=="who"){const d=Math.min(60,(t-act0)/1000);actSec+=d;if(run&&view==="run")run.sec+=d;}act0=t;}
+function bankTime(quiet){if(actSec<1||!PROF[st.who]){return;}if(!quiet)fromDisk();const c=logToday(ps());c.sec=Math.round(c.sec+actSec);actSec=0;if(!quiet)touch();}
+function addCredit(sec){fromDisk();const c=logToday(ps());c.sec=Math.round(c.sec+sec);touch();}
+
+/* ---------- sounds ---------- */
+let AC=null;
+function chime(big){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();const t=AC.currentTime,notes=big?[[523,0],[659,.12],[784,.24],[1047,.36]]:[[660,0],[880,.12]];
+for(const [f,d] of notes){const o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.07,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.3);o.connect(g);g.connect(AC.destination);o.start(t+d);o.stop(t+d+.35);}}catch(e){}}
+
+/* ---------- exercises ---------- */
+const EASY=["fr_ru","listen_fr","situation"],MID=["ru_fr","gap","listen_ru"],HARD=["order","type"];
+const avail=(it,t)=>t==="situation"?SIT.some(x=>x.item===it.id):t==="gap"?GAPS.some(x=>x.item===it.id):t==="type"?TYPE.some(x=>x.item===it.id):t==="order"?!!it.tiles:true;
+function typesFor(it){const s=sc(it.id);let pool=EASY.slice();if(s>=1)pool=pool.concat(MID);if(s>=2)pool=pool.concat(HARD);return pool.filter(t=>avail(it,t));}
+function distract(it,field,n){
+const ok=ITEMS.filter(x=>x.id!==it.id&&!(it.no||[]).includes(x.id)&&!(x.no||[]).includes(it.id));
+const pref=shuffle(ok.filter(x=>x.b===it.b)).concat(shuffle(ok.filter(x=>x.b!==it.b)));
+const out=[],seen=new Set([P(it[field])]);
+for(const x of pref){const v=P(x[field]);if(!seen.has(v)){seen.add(v);out.push(v);}if(out.length>=n)break;}
+return out;}
+function shuffleDiff(a){let r=a;for(let k=0;k<10;k++){r=shuffle(a);if(r.join(" ")!==a.join(" "))break;}return r;}
+function makeEx(it,type){
+const fr=P(it.fr),ru=P(it.ru),ph=P(it.ph);const e={type,id:it.id,fr,ru,ph,sayText:fr,sel:[],done:false};
+if(type==="listen_fr")return Object.assign(e,{q:"Послушай. Какую фразу ты слышишь?",audio:fr,opts:mk(fr,distract(it,"fr",2))});
+if(type==="listen_ru")return Object.assign(e,{q:"Послушай. Что это значит?",audio:fr,opts:mk(ru,distract(it,"ru",2))});
+if(type==="fr_ru")return Object.assign(e,{q:"Что это значит?",show:fr,opts:mk(ru,distract(it,"ru",2))});
+if(type==="ru_fr")return Object.assign(e,{q:"Как сказать по-французски?",show:ru,opts:mk(fr,distract(it,"fr",2))});
+if(type==="order"){const t=it.tiles.map(P);return Object.assign(e,{q:"Собери фразу из слов",show:ru,answer:t,tiles:shuffleDiff(t)});}
+if(type==="gap"){const g=rnd(GAPS.filter(x=>x.item===it.id));return Object.assign(e,{q:"Вставь пропущенное слово",gap:P(g.t),show:P(g.ru),opts:mk(P(g.a),g.o.map(P))});}
+if(type==="situation"){const s=rnd(SIT.filter(x=>x.item===it.id));const a=P(s.a);return Object.assign(e,{q:"Что сказать?",scen:P(s.sc),line:s.line?P(s.line):null,opts:mk(a,s.o.map(P)),expl:P(s.ex||""),sayText:a});}
+if(type==="type"){const w=rnd(TYPE.filter(x=>x.item===it.id));return Object.assign(e,{q:"Напиши по-французски",show:P(w.ru),audio:w.fr,typeAns:w.fr,fr:w.fr,ph:w.ph,ru:P(w.ru),sayText:w.fr});}
+return e;}
+/* 12 phrases of one block for the "exercises by block" practice (weaker phrases more often). */
+function buildQueue(blk,n){
+const inB=blk?ITEMS.filter(x=>x.b===blk):ITEMS.slice();
+const others=blk?ITEMS.filter(x=>x.b!==blk&&(x.b<blk||sc(x.id)>0)):[];
+const w=x=>6-Math.min(5,sc(x.id));
+const pickW=arr=>{let tot=0;for(const x of arr)tot+=w(x);let r=Math.random()*tot;for(const x of arr){r-=w(x);if(r<=0)return x;}return arr[arr.length-1];};
+let out=(blk&&inB.length<=n)?inB.slice():[];
+while(out.length<n){const src=(others.length&&Math.random()<.3)?others:inB;out.push(pickW(src));}
+out=shuffle(out);
+for(let i=1;i<out.length;i++){if(out[i].id===out[i-1].id){for(let j=i+1;j<out.length;j++){if(out[j].id!==out[i-1].id){[out[i],out[j]]=[out[j],out[i]];break;}}}}
+return out.map(x=>x.id);}
+
+/* ---------- rules (the "why" cards) ---------- */
+const exl=(fr,ru)=>`<div class="exl">${sb(fr,"",false,"mini")}<div><b lang="fr">${esc(fr)}</b><span>${esc(ru)}</span></div></div>`;
+const RULES=[
+{n:1,ru:"«Я» говорим всегда",html:()=>`<p>По-русски можно сказать «Живу в Валансе», и без «я» всё понятно. По-французски так нельзя: в начале всегда стоит маленькое слово <b class="frc">je</b> [жё] — «я».</p>${exl("Je parle russe.","Я говорю по-русски.")}${exl("Je viens de Géorgie.","Я из Грузии.")}`},
+{n:2,ru:"je + гласная = j'",html:()=>`<p>Если следующее слово начинается с <b>a, e, i, o, u</b> или с <b>h</b>, то <b class="frc">je</b> теряет свою букву «e» и прилипает к слову. Так легче произносить.</p><p class="frm"><span class="frc">je + habite</span> → <b class="frc">j'habite</b> [жаби́т]</p>${exl("J'habite à Valence.","Я живу в Валансе.")}<p>Буква <b>h</b> во французском никогда не читается.</p>`},
+{n:3,ru:"à — где, de — откуда",html:()=>`<p>Это маленькие слова, как русские «в» и «из». <b class="frc">à</b> ставим перед названием города.</p>${exl("J'habite à Valence.","Я живу в Валансе. (где?)")}${exl("Je viens de Géorgie.","Я из Грузии. (откуда?)")}`},
+{n:4,ru:"Мужчина и женщина",html:()=>`<p>По-русски мужчина говорит «рад», а женщина — «рада». Во французском похоже: женщина пишет в конце лишнюю букву <b>-e</b>. Но звучит одинаково!</p><div class="mf"><div><small>Мужчина пишет</small><b class="frc" lang="fr">Enchanté !</b></div><div><small>Женщина пишет</small><b class="frc" lang="fr">Enchantée !</b></div></div><p>К женщине обращаемся <b class="frc">Madame</b>, к мужчине — <b class="frc">Monsieur</b>.</p>`},
+{n:5,ru:"Как читать",html:()=>`<p>Французы пишут не так, как говорят. Эти сочетания букв есть почти в каждой фразе:</p><div class="rd">${READ.map(r=>`<div class="rdr"><b class="frc">${esc(r[0])}</b><span>→ ${esc(r[1])}</span>${sb(r[2],r[2]+" ["+r[3]+"]",false,"chip")}</div>`).join("")}</div><p><b>«В нос»:</b> скажи «ан» или «он», но не договаривай «н» — воздух идёт через нос.</p><p><b>Последняя буква часто молчит:</b> vous [ву], comment [кома́н], pas [па].</p><p><b>Ударение всегда на последнем слоге:</b> merci — мерси́, bonjour — бонжу́р.</p>`}
+];
+/* The first time one of these phrases is met, its rule card comes just before it. */
+const RULE_FOR={madame:4,merci:5,appelle:1,habite:2,viens:3,enchante:4};
+
+/* ---------- the daily session ----------
+   One button starts a guided session of five stops. Each stop builds its cards when it
+   starts, so it always uses the latest progress. Cards are plain data, so a session can
+   be paused and resumed the same day ("Пауза" / "Продолжить"). */
+const STOPS=[{k:"hello",ru:"Bonjour"},{k:"review",ru:"Повторение"},{k:"new",ru:"Новое"},{k:"game",ru:"Игра"},{k:"task",ru:"Задание"}];
+const RUN_KEY="lecon-fr-run";
+let run=null;
+const runStore=()=>{const s=lsGet(RUN_KEY);return s&&typeof s==="object"?{p:s.p&&typeof s.p==="object"?s.p:{},done:s.done&&typeof s.done==="object"?s.done:{}}:{p:{},done:{}};};
+function loadRun(){const s=runStore().p[pid()];return s&&s.kind==="session"&&s.day===today()&&Array.isArray(s.q)&&s.si>=0&&s.si<STOPS.length?s:null;}
+function saveRun(){if(!run||run.kind!=="session"||run.finished)return;const s=runStore(),keep=Object.assign({},run),c=run.cur;delete keep.cur;delete keep.fresh;
+/* An answered card (or a finished game) is never asked again after a pause. */
+if(c&&(c.done||(c.k==="pairs"&&c.matched.length===c.left.length)))keep.i=run.i+1;
+s.p[run.pid]=keep;lsSet(RUN_KEY,s);}
+function closeRun(){const s=runStore();if(run&&run.kind==="session"){delete s.p[run.pid];s.done[run.pid]=run.day;}lsSet(RUN_KEY,s);}
+const doneToday=()=>runStore().done[pid()]===today();
+function newRun(kind,extra){run=Object.assign({kind,pid:pid(),day:today(),si:0,q:[],i:0,ok:0,n:0,retries:{},newIds:[],reviewed:[],sec:0,lastType:null,cur:null,fresh:false},extra||{});}
+function stopCards(k){const p=ps();
+if(k==="hello")return [{k:"hello"}];
+if(k==="review"){const due=ITEMS.filter(x=>isDue(p,x.id)).sort((a,b)=>dueAt(p,a.id)-dueAt(p,b.id)||(p.s[a.id]||0)-(p.s[b.id]||0)).slice(0,15);
+run.reviewed=due.map(x=>x.id);return due.map(x=>({k:"ex",id:x.id}));}
+if(k==="new"){const weak=introduced(p).filter(x=>(p.s[x.id]||0)===0).length,dueLeft=ITEMS.filter(x=>isDue(p,x.id)).length;
+if(weak>2||dueLeft>15)return [];
+const fresh=ITEMS.filter(x=>isNew(p,x.id)).slice(0,run.reviewed.length>10?2:4);if(!fresh.length)return [];
+const out=[];for(const x of fresh){const r=RULE_FOR[x.id];out.push({k:"intro",id:x.id});if(r&&!p.seen["rule"+r]&&!out.some(c=>c.k==="rule"&&c.r===r))out.push({k:"rule",r});}
+for(let pass=0;pass<2;pass++)for(const x of fresh)out.push({k:"ex",id:x.id,easy:1});
+run.newIds=fresh.map(x=>x.id);return out;}
+if(k==="game"){const known=introduced(p),games=[];
+if(known.length>=4)games.push("pairs");if(known.length>=2&&canHear())games.push("listen");if(known.filter(x=>x.tiles).length>=3)games.push("build");
+/* Rotate by the number of study days, so days off do not freeze the rotation. */
+if(!games.length)return [];const g=games[p.days.length%games.length];run.game=g;
+if(g==="pairs")return [{k:"pairs",ids:shuffle(known).slice(0,4).map(x=>x.id)}];
+if(g==="listen")return shuffle(known).slice(0,5).map(x=>({k:"ex",id:x.id,type:"listen_fr",g:1}));
+return shuffle(known.filter(x=>x.tiles)).slice(0,3).map(x=>({k:"ex",id:x.id,type:"order",g:1}));}
+if(k==="task"){const ts=canHear()?["dialog","paper","oral"]:["paper","oral"],todo=ts.filter(t=>!p.seen[t]),n=p.days.length;return [{k:"task",t:todo.length?todo[n%todo.length]:ts[n%ts.length]}];}
+return [];}
+/* "Ещё 10 минут": due phrases first, then the weakest ones. */
+function extraCards(n){const p=ps();let pool=introduced(p);if(!pool.length)pool=ITEMS.filter(x=>x.b===1);
+const due=pool.filter(x=>isDue(p,x.id)).sort((a,b)=>dueAt(p,a.id)-dueAt(p,b.id));
+const rest=shuffle(pool.filter(x=>!isDue(p,x.id))).sort((a,b)=>(p.s[a.id]||0)-(p.s[b.id]||0));
+const ids=due.concat(rest).map(x=>x.id),out=[];for(let i=0;out.length<n&&ids.length;i++)out.push({k:"ex",id:ids[i%ids.length]});return out;}
+function startSession(){newRun("session");run.q=stopCards(STOPS[0].k);enterCard();saveRun();view="run";}
+function resumeSession(){const s=loadRun();if(!s){startSession();return;}run=Object.assign({},s,{cur:null,fresh:false});enterCard();view="run";}
+function startExtra(){newRun("extra",{back:"home"});run.q=extraCards(10);enterCard();view="run";}
+function startPractice(blk){const back=view==="done"&&run&&run.back?run.back:view;newRun("practice",{blk:+blk||0,back});run.q=buildQueue(run.blk,12).map(id=>({k:"ex",id}));enterCard();view="run";}
+/* Show the card at run.i; at the end of a stop, build the next one (empty stops are skipped). */
+function enterCard(){
+while(run.i>=run.q.length){if(run.kind!=="session"){finish();return;}
+bankTime();run.si++;if(run.si>=STOPS.length){finish();return;}run.q=stopCards(STOPS[run.si].k);run.i=0;}
+run.cur=cardState(run.q[run.i]);run.fresh=true;}
+function cardState(c){
+if(c.k==="ex"){const it=item(c.id);let type=c.type;
+/* Without a working French voice, no exercise depends on listening. */
+if(type&&/^listen/.test(type)&&!canHear())type="fr_ru";
+if(!type){let ts=(c.easy?EASY.filter(t=>avail(it,t)):typesFor(it)).filter(t=>canHear()||!/^listen/.test(t));const alt=ts.filter(t=>t!==run.lastType);if(alt.length)ts=alt;type=rnd(ts);}
+run.lastType=type;const e=makeEx(it,type);e.g=!!c.g;return e;}
+if(c.k==="intro"){fromDisk();const p=ps();if(isNew(p,c.id)){p.s[c.id]=0;p.t[c.id]=stamp(p,c.id);markDay();touch();}return {k:"intro",id:c.id};}
+if(c.k==="rule"){seeOnce("rule"+c.r);return {k:"rule",r:c.r};}
+if(c.k==="pairs")return {k:"pairs",left:shuffle(c.ids),right:shuffle(c.ids),pl:null,pr:null,matched:[],miss:null};
+if(c.k==="task"){if(c.t==="dialog")dlg=newDlg();if(c.t==="paper"){dict=newDict(3);}rv=new Set();return {k:"task",t:c.t};}
+return {k:"hello",voice:null};}
+function finish(){bankTime();run.finished=true;if(run.kind==="session")closeRun();run.cur=null;view="done";chime(true);}
+const PRAISE=["Très bien ! Отлично!","Bravo ! Молодец!","Parfait ! Превосходно!","Super ! Здорово!"];
+function answerEx(right,pick,dunno){const e=run&&run.cur;if(!e||!e.type||e.done)return;
+e.done=true;e.right=right;e.pick=pick;e.dunno=!!dunno;e.praise=rnd(PRAISE);run.n++;if(right)run.ok++;
+grade(e.id,right,e.g);
+if(!right&&!e.g){const r=run.retries[e.id]||0;if(r<2){run.retries[e.id]=r+1;e.again=true;const pos=Math.min(run.q.length,run.i+3);
+/* Never right after the answer was shown: put an unscored card of another phrase in between. */
+if(pos===run.i+1){const o=introduced(ps()).find(x=>x.id!==e.id);if(o)run.q.splice(pos,0,{k:"ex",id:o.id,g:1,re:1});}
+run.q.splice(Math.min(run.q.length,run.i+3),0,{k:"ex",id:e.id,re:1});}}
+saveRun();
+if(right){chime();setTimeout(()=>{if(run&&run.cur===e)say(e.sayText);},350);}else say(e.sayText);}
+
+/* ---------- screens ---------- */
+let view=st.who?"home":"who",hist=[],tab=1,dict=null,dlg=null,rv=new Set(),booting=false,toastT=0,seriesWait=null;
+const seeOnce=k=>{const p=ps();if(!p.seen[k]){p.seen[k]=true;touch();}};
+const NEED_SYNC="Сначала нужно загрузить ваш прогресс из интернета. Проверьте Wi‑Fi или мобильный интернет и попробуйте ещё раз.";
+const CLOUD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="i-ok" d="M9.2 13.6l2 2 3.8-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="i-sync" d="M9 14h.01M12 14h.01M15 14h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="i-off" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
+function syncBtn(){return `<button class="sync" data-s="${SY.state}" id="sync" data-a="syncinfo" aria-label="${esc(syncText())}">${CLOUD}</button>`;}
+function top(title,back){return `<header class="top"><div class="in">${back?`<button class="back" data-a="back">‹ Назад</button>`:""}<div class="ttl">${esc(title)}</div>${syncBtn()}<button class="who" data-a="go" data-v="who" aria-label="Сменить ученика">${esc(me().ru)}</button></div></header>`;}
+/* A neutral face drawn in blue ink: the stand-in until the coach's own portrait (Sprint 2). */
+function face(x,cls){const brows=x==="soft"?"M44 57L55 54M65 54L76 57":x==="proud"?"M44 55L55 52M65 52L76 55":"M44 57L55 56M65 56L76 57";
+const eyes=x==="proud"?'<path d="M44 66Q49 60 54 66M66 66Q71 60 76 66"/>':'<circle cx="49" cy="65" r="3.5" fill="currentColor" stroke="none"/><circle cx="71" cy="65" r="3.5" fill="currentColor" stroke="none"/>';
+const mouth=x==="smile"?'<path d="M48 83Q60 94 72 83"/>':x==="soft"?'<path d="M51 85Q60 91 69 85"/>':x==="proud"?'<path d="M47 82Q60 98 73 82Z" fill="currentColor"/>':'<path d="M52 85Q60 88 68 85"/>';
+return `<svg class="${cls||"face"}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/><path d="M30 54C31 30 50 22 63 23C80 24 91 35 90 54C84 43 73 38 60 39C48 40 37 46 30 54Z" fill="currentColor"/><ellipse cx="60" cy="66" rx="30" ry="34" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="${brows}"/>${eyes}<path d="M60 69Q57 77 62 78" stroke-width="2.5"/>${mouth}</g></svg>`;}
+function soundNote(){
+if(!hasTTS)return `<p class="notice">На этом устройстве нет озвучки. Откройте страницу в браузере Chrome.</p>`;
+if(voicesLoaded&&!frVoice)return `<p class="notice">${VOICE_HELP}</p>`;
+return "";}
+const VOICE_STEPS="Настройки → Спец. возможности → Синтез речи (Озвучивание текста) → Синтезатор речи Google → ⚙️ → Установить голосовые данные → Français (France).";
+const VOICE_HELP="Не найден французский голос. На телефоне откройте: "+VOICE_STEPS;
+/* The learner said there is no French voice on this phone: no listening exercises (device only). */
+const canHear=()=>hasTTS&&!cfg.noVoice;
+/* What today's session will really contain. */
+function planText(){const p=ps(),parts=[];if(ITEMS.some(x=>isDue(p,x.id)))parts.push("повторение");if(ITEMS.some(x=>isNew(p,x.id)))parts.push("новые фразы");parts.push("игра","задание");return parts.slice(0,-1).join(", ")+" и "+parts[parts.length-1];}
+function dateFr(){try{const d=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(new Date(now()));return d.charAt(0).toUpperCase()+d.slice(1);}catch(e){return "";}}
+function weekDays(){const d=new Date(now()),dow=(d.getDay()+6)%7,out=[];for(let i=0;i<7;i++)out.push(ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow+i)));return out;}
+const WD=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+/* Weekly rhythm: a goal of 5 days out of 7. It never resets and never mentions missed days. */
+function weekHtml(p){const days=weekDays(),td=today(),n=days.filter(x=>p.days.includes(x)).length;
+return `<div class="week"><div class="wds">${days.map((x,i)=>`<span class="wd ${p.days.includes(x)?"on":""} ${x===td?"td":""}" aria-label="${WD[i]}${p.days.includes(x)?": занятие было":""}"><i>${p.days.includes(x)?TICK:""}</i><small>${WD[i]}</small></span>`).join("")}</div>
+<p class="wtxt">${n>=WEEK_GOAL?"Цель недели выполнена — браво!":n?`На этой неделе: ${n} ${plural(n,"день","дня","дней")} из ${WEEK_GOAL}`:`Цель недели: ${WEEK_GOAL} дней из 7`}</p></div>`;}
+function monthHtml(p){const d=new Date(now()),dow=(d.getDay()+6)%7,td=today(),out=[];for(let i=0;i<28;i++){const x=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow-21+i));out.push(`<i class="${p.days.includes(x)?"on":""}${x>td?" fut":""}"></i>`);}return `<div class="month" aria-label="Последние 4 недели">${out.join("")}</div>`;}
+function partnerLine(){const td=today();return Object.keys(PROF).filter(k=>k!==pid()&&st.p[k]&&st.p[k].days.includes(td)).map(k=>`<p class="partner">${TICK}<span>${esc(PROF[k].ru)} сегодня уже ${PROF[k].f?"занималась":"занимался"}</span></p>`).join("");}
+/* Phrase of the day: one of the phrases already met, a new one every day. */
+function pod(){const p=ps(),known=introduced(p),list=known.length?known:ITEMS.filter(x=>x.b===1);return list[dayNo()%list.length];}
+function podHtml(){const it=pod();return `<section class="pod"><div class="podh">Фраза дня</div><div class="podr"><div><div class="fr" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(P(it.ru))}</div></div>${sb(P(it.fr),"",false,"round")}</div></section>`;}
+
+function vWho(){const ks=Object.keys(PROF);
+if(!ks.length)return `<main class="wrap"><div class="cahier"><div class="lec">Leçon du jour</div></div>
+<h1 class="h1">${booting?"Загружаю…":"Добро пожаловать!"}</h1>
+${booting?`<p class="lead">Секунду, открываю ваши уроки.</p>`:!cfg.k||cfg.bad?`<p class="lead">${cfg.bad?"Эта ссылка больше не действует. Попросите новую ссылку и откройте её.":"Чтобы начать, откройте ссылку, которую вам прислали в сообщении."}</p>
+<label class="lbl" for="lnk">Или скопируйте ссылку и вставьте её сюда:</label><input class="ty url" id="lnk" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…"><div class="row"><button class="btn" data-a="paste">Готово</button></div>`:`<p class="lead">Нет связи с интернетом. Проверьте Wi‑Fi или мобильный интернет и попробуйте ещё раз.</p><div class="row"><button class="btn" data-a="retry">Попробовать ещё раз</button></div>`}</main>`;
+return `<main class="wrap"><div class="cahier"><div class="lec">Qui travaille aujourd'hui ?</div></div>
+<h1 class="h1">Кто сегодня занимается?</h1>
+<div class="whos">${ks.map(k=>{const p=PROF[k];return `<button class="whob" data-a="who" data-k="${esc(k)}"><span class="ini">${esc((p.ru||"?")[0])}</span><b>${esc(p.ru)}</b><small>${esc(p.fr)}</small></button>`;}).join("")}</div>
+<p class="foot">${cfg.k&&!cfg.bad?"У каждого свой прогресс. Он сохраняется на телефоне и в интернете, поэтому ничего не потеряется.":"У каждого свой прогресс. Он сохраняется на этом телефоне."}</p></main>`;}
+
+function vHome(){const p=ps(),m=me(),sv=loadRun(),done=doneToday();
+const b=sv?{m:"resume",t:"Продолжить занятие"}:done?{m:"extra",t:"Ещё 10 минут"}:{m:"new",t:"Начать занятие"};
+const status=sv?P(`Ты {остановился|остановилась} на шаге «${STOPS[sv.si].ru}». Продолжим?`):done?"На сегодня занятие окончено. Браво! Если хочешь, можно ещё немного повторить.":`Сегодня около 25 минут: ${planText()}.`;
+return top("Leçon du jour",false)+`<main class="wrap">
+<section class="hero"><div class="date">${esc(dateFr())}</div><div class="herorow">${face(done?"proud":"smile","face clip")}<div class="bubble"><span class="hw">Bonjour ${esc(m.fr)} !</span></div></div></section>
+<p class="status">${esc(status)}</p>
+<button class="btn go" data-a="start" data-m="${b.m}">${esc(b.t)}</button>
+${weekHtml(p)}${partnerLine()}
+${podHtml()}
+${soundNote()}
+<div class="links"><button class="btn ghost" data-a="go" data-v="progress">Мой прогресс</button><button class="btn ghost" data-a="go" data-v="all">Все материалы</button></div>
+${installEv?`<button class="btn ghost go" data-a="install">Установить приложение на телефон</button>`:""}</main>`;}
+
+function vProgress(){const p=ps(),sec=studySec(p),h=Math.floor(sec/3600),mn=Math.floor(sec%3600/60),learned=ITEMS.filter(x=>(p.s[x.id]||0)>=LEARNED).length,met=introduced(p).length,pct=Math.min(100,sec/36/A2_HOURS);
+return top("Мой прогресс",true)+`<main class="wrap">
+<section class="card"><h2 class="h3">Путь к экзамену A2</h2><p class="big">${h} ч ${mn} мин <span class="mutetxt">из ~${A2_HOURS} ч</span></p><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><p class="tip">Для экзамена A2 обычно нужно 180–200 часов занятий. Каждая минута считается!</p></section>
+<section class="card"><h2 class="h3">Ритм</h2>${weekHtml(p)}${monthHtml(p)}</section>
+<section class="card"><h2 class="h3">Фразы урока 1</h2><p class="big">${learned} <span class="mutetxt">${plural(learned,"фраза выучена","фразы выучены","фраз выучено")} из ${ITEMS.length}</span></p><p class="tip">Начато: ${met}. Фраза выучена, когда ты помнишь её через неделю.</p><button class="btn ghost" data-a="go" data-v="words">Мои фразы</button></section>
+<button class="btn go" data-a="start" data-m="${loadRun()?"resume":doneToday()?"extra":"new"}">${loadRun()?"Продолжить занятие":doneToday()?"Ещё 10 минут":"Начать занятие"}</button></main>`;}
+
+const STEPS=[
+{v:"discover",ru:"Слушай и смотри",fr:"Découvrir",k:"discover"},
+{v:"rules",ru:"Понять: 5 простых правил",fr:"Comprendre",k:"rules"},
+{v:"exmenu",ru:"Упражнения по блокам",fr:"S'entraîner",k:null},
+{v:"dialog",ru:"Диалог в мэрии",fr:"Écouter",k:"dialog"},
+{v:"paper",ru:"Пишем на бумаге",fr:"Écrire",k:"paper"},
+{v:"oral",ru:"Говорим вслух",fr:"Parler",k:"oral"}
+];
+function vAll(){const p=ps(),mast=mastered();return top("Все материалы",true)+`<main class="wrap"><p class="lead">Всё из урока 1 — в любом порядке, когда хочется. Ежедневное занятие уже включает всё это.</p>
+<ol class="steps">${STEPS.map((s,i)=>{const dn=s.k?!!p.seen[s.k]:mast===ITEMS.length;const stt=s.k?(dn?"Сделано":""):`${mast}/${ITEMS.length}`;return `<li><button class="step ${dn?"done":""}" data-a="go" data-v="${s.v}"><span class="num">${i+1}</span><span><b>${esc(s.ru)}</b><small>${esc(s.fr)}</small></span><span class="st">${stt}</span></button></li>`;}).join("")}</ol>
+<button class="btn ghost" data-a="go" data-v="words">Мои фразы и кружки</button></main>`;}
+function card(it){return `<article class="card"><div class="fr" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(P(it.ru))}</div><div class="say">${sb(P(it.fr),"Слушать")}${sb(P(it.fr),"Медленно",true)}</div>${it.note?`<div class="note">${esc(P(it.note))}</div>`:""}</article>`;}
+function vDiscover(){const its=ITEMS.filter(x=>x.b===tab),blk=BLOCKS[tab-1];
+return top("Слушай и смотри",true)+`<main class="wrap"><p class="lead">Нажми «Слушать» и повтори вслух. В квадратных скобках — подсказка, как читать.</p>
+<div class="tabs" role="group" aria-label="Блоки">${BLOCKS.map(b=>`<button class="tab" data-a="tab" data-b="${b.id}" aria-pressed="${b.id===tab}">${b.id}. ${esc(b.ru)}</button>`).join("")}</div>
+<h2 class="h2">${esc(blk.ru)} <span>· ${esc(blk.fr)}</span></h2>${its.map(card).join("")}
+<div class="row nav">${tab<BLOCKS.length?`<button class="btn" data-a="tab" data-b="${tab+1}">Дальше: ${esc(BLOCKS[tab].ru)}</button>`:`<button class="btn" data-a="go" data-v="rules">Дальше: правила</button>`}<button class="btn ghost" data-a="practice" data-b="${tab}">Упражнения на этот блок</button></div></main>`;}
+function vRules(){return top("5 простых правил",true)+`<main class="wrap"><p class="lead">Без сложных слов. Нажимай на примеры, чтобы послушать.</p>
+${RULES.map(r=>`<section class="card"><h2 class="h3"><span class="rn">${r.n}</span>${esc(r.ru)}</h2>${r.html()}</section>`).join("")}
+<div class="row nav"><button class="btn" data-a="go" data-v="exmenu">К упражнениям</button></div></main>`;}
+function vExMenu(){return top("Упражнения по блокам",true)+`<main class="wrap"><p class="lead">В каждой серии 12 упражнений. Ошибки возвращаются чуть позже. Новых серий — сколько угодно.</p>
+<div class="blist">${BLOCKS.map(b=>{const its=ITEMS.filter(x=>x.b===b.id);const m=its.filter(x=>sc(x.id)>=LEARNED).length;const av=Math.round(its.reduce((a,x)=>a+stars(sc(x.id)),0)/its.length);return `<button class="step ${m===its.length?"done":""}" data-a="practice" data-b="${b.id}"><span class="num">${b.id}</span><span><b>${esc(b.ru)}</b><small>${esc(b.fr)} · выучено ${m} из ${its.length}</small></span>${dots(av)}</button>`;}).join("")}
+<button class="step" data-a="practice" data-b="0"><span class="num">1–5</span><span><b>Всё вместе</b><small>Повторение всего урока</small></span><span class="st">${mastered()}/${ITEMS.length}</span></button></div></main>`;}
+function wrow(it){return `<button class="wrow" data-a="say" data-i="${reg(P(it.fr))}"><span><b lang="fr">${esc(P(it.fr))}</b><small>${esc(P(it.ru))}</small></span>${dots(stars(sc(it.id)))}</button>`;}
+function vWords(){return top("Мои фразы",true)+`<main class="wrap"><p class="lead">Три закрашенных кружка — фраза выучена. Кружки закрашиваются, когда ты правильно отвечаешь в день повторения. Нажми на фразу, чтобы послушать.</p>
+${BLOCKS.map(b=>`<h2 class="h2">${b.id}. ${esc(b.ru)}</h2><div class="wl">${ITEMS.filter(x=>x.b===b.id).map(wrow).join("")}</div>`).join("")}</main>`;}
+
+/* dialogue, paper and speaking: whole screens from "Все материалы", or one task in a session */
+function newDict(n){n=n||5;const p=ps(),known=shuffle(introduced(p)),rest=shuffle(ITEMS.filter(x=>isNew(p,x.id)&&x.b<=2)),all=known.concat(rest,shuffle(ITEMS)),ids=[];for(const x of all){if(!ids.includes(x.id))ids.push(x.id);if(ids.length>=n)break;}return ids;}
+function newDlg(){return {qs:DQ.map(q=>({q:q.q,opts:mk(q.a,q.o)})),ans:{},text:false,ru:false};}
+function dialogBody(){const n=Object.keys(dlg.ans).length,good=dlg.qs.filter((q,i)=>dlg.ans[i]!=null&&q.opts[dlg.ans[i]].ok).length;
+return `<p class="lead">Нино пришла в мэрию. Послушай разговор 2–3 раза. Сначала без текста, как на экзамене.</p>
+<div class="row"><button class="btn" data-a="dplay">${ICON}<span>Слушать диалог</span></button><button class="btn ghost" data-a="dslow">Медленно</button></div>
+<h2 class="h2">Вопросы</h2>
+${dlg.qs.map((q,qi)=>{const a=dlg.ans[qi];return `<div class="card"><div class="qq">${qi+1}. ${esc(q.q)}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt ${a==null?"":(o.ok?"ok":(a===i?"miss":""))}" data-a="dq" data-q="${qi}" data-i="${i}"${a!=null?" disabled":""}>${esc(o.t)}</button>`).join("")}</div></div>`;}).join("")}
+${n===DQ.length?`<section class="card"><h3 class="h3">Правильно ${good} из ${DQ.length}</h3><p>${good===DQ.length?"Ты понимаешь французский разговор!":"Послушай ещё раз с текстом — так и учатся."}</p><button class="btn ghost" data-a="dreset">Ответить ещё раз</button></section>`:""}
+<h2 class="h2">Текст диалога</h2>
+<div class="row"><button class="btn ghost" data-a="dtext">${dlg.text?"Скрыть текст":"Показать текст"}</button>${dlg.text?`<button class="btn ghost" data-a="dru">${dlg.ru?"Скрыть перевод":"Показать перевод"}</button>`:""}</div>
+${dlg.text?`<div class="dl">${DIAL.map(l=>`<div class="dline"><b>${esc(l.w)}</b><div><span class="frc" lang="fr">${esc(l.fr)}</span>${dlg.ru?`<span class="ruline">${esc(l.ru)}</span>`:""}</div>${sb(l.fr,"",false,"mini")}</div>`).join("")}</div>`:""}`;}
+function dictHtml(){return dict.map((id,k)=>{const it=item(id),r=rv.has("d"+k);return `<div class="drow"><span class="dn">${k+1}</span>${sb(P(it.fr),"Слушать")}${sb(P(it.fr),"Медленно",true)}<button class="lnk" data-a="rev" data-t="d${k}">${r?"Скрыть":"Проверить"}</button>${r?`<div class="dans"><b lang="fr">${esc(P(it.fr))}</b><span>${esc(P(it.ru))}</span></div>`:""}</div>`;}).join("");}
+function photoTip(){const h=helper();return `<p class="tip">${h?`Сфотографируй свой лист и отправь ${esc(h)} на проверку.`:"Сфотографируй свой лист и отправь его на проверку."}</p>`;}
+function paperBody(short){if(short)return `<section class="card"><h2 class="h3"><span class="rn">1</span>Диктант</h2><p>Возьми лист бумаги и ручку. Послушай фразу (сколько хочешь раз) и запиши её. Потом проверь себя.</p>${dictHtml()}</section>${photoTip()}`;
+const p=ps();return `<p class="lead">Возьми лист бумаги и ручку. На экзамене тоже пишут от руки.</p>
+<section class="card"><h2 class="h3"><span class="rn">1</span>Диктант</h2><p>Нажми, послушай фразу (сколько хочешь раз) и запиши её на бумаге. Потом проверь себя.</p>
+${dictHtml()}<div class="row"><button class="btn ghost" data-a="newdict">Новый диктант</button></div></section>
+<section class="card"><h2 class="h3"><span class="rn">2</span>Перепиши 3 раза</h2><p>Пиши и читай вслух. Так рука и уши запоминают вместе.</p><ul class="copy">${ABOUT.map(t=>`<li lang="fr">${esc(P(t))}</li>`).join("")}</ul></section>
+<section class="card"><h2 class="h3"><span class="rn">3</span>Мой маленький текст</h2><p>Напиши о себе 5 предложений. Вместо точек — свои слова:</p>
+<div class="tpl" lang="fr">Bonjour !<br>Je m'appelle …<br>J'habite à …<br>Je viens de …<br>Je parle … et …</div>
+<button class="btn ghost" data-a="rev" data-t="model">${rv.has("model")?"Скрыть образец":"Показать образец"}</button>
+${rv.has("model")?`<div class="model" lang="fr">${ABOUT.map(t=>esc(P(t))).join("<br>")}</div>`:""}
+${photoTip()}
+<div class="row"><button class="btn" data-a="done" data-k="paper">${esc(P("Готово, я {написал|написала}"))}</button></div>${p.seen.paper?`<p class="donemsg">Отлично! Задание отмечено.</p>`:""}</section>`;}
+function oqHtml(){return OQ.map((q,k)=>{const r=rv.has("oq"+k);return `<div class="oq"><div class="line">${sb(q.q,"",false,"mini")}<b class="frc" lang="fr">${esc(q.q)}</b></div><button class="lnk" data-a="rev" data-t="oq${k}">${r?"Скрыть ответ":"Показать ответ"}</button>${r?`<div class="dans"><span>${esc(q.ru)}</span><b lang="fr">${esc(P(q.a))}</b>${sb(P(q.a),"",false,"mini")}</div>`:""}</div>`;}).join("");}
+function oralBody(short){if(short)return `<section class="card"><h2 class="h3"><span class="rn">1</span>Ответь на вопросы</h2><p>Представь, что ты в мэрии или на экзамене. Послушай вопрос и ответь вслух. Потом проверь.</p>${oqHtml()}</section>`;
+const p=ps();return `<section class="card"><h2 class="h3"><span class="rn">1</span>Повторяй за голосом</h2><p>Нажми на фразу, послушай и повтори вслух 3 раза. Громко — так лучше запоминается.</p>
+<div class="rep">${ITEMS.map(it=>`<button class="repb" data-a="say" data-i="${reg(P(it.fr))}"><b lang="fr">${esc(P(it.fr))}</b><span>[${esc(P(it.ph))}] · ${esc(P(it.ru))}</span></button>`).join("")}</div></section>
+<section class="card"><h2 class="h3"><span class="rn">2</span>Представься</h2><p>Представь, что ты в мэрии или на экзамене. Скажи вслух 5 фраз о себе, не подглядывая. Потом сравни с образцом.</p>
+<div class="row"><button class="btn ghost" data-a="rev" data-t="ohint">${rv.has("ohint")?"Скрыть подсказку":"Подсказка"}</button><button class="btn ghost" data-a="model">${ICON}<span>Образец</span></button></div>
+${rv.has("ohint")?`<div class="model" lang="fr">${ABOUT.map(t=>esc(P(t))).join("<br>")}</div>`:""}</section>
+<section class="card"><h2 class="h3"><span class="rn">3</span>Ответь на вопросы</h2><p>Послушай вопрос и ответь вслух. Потом проверь.</p>${oqHtml()}
+<div class="row"><button class="btn" data-a="done" data-k="oral">${esc(P("Готово, я {сказал|сказала} всё вслух"))}</button></div>${p.seen.oral?`<p class="donemsg">Браво! Задание отмечено.</p>`:""}</section>`;}
+function vDialog(){return top("Диалог в мэрии",true)+`<main class="wrap">${dialogBody()}</main>`;}
+function vPaper(){return top("Пишем на бумаге",true)+`<main class="wrap">${paperBody(false)}</main>`;}
+function vOral(){return top("Говорим вслух",true)+`<main class="wrap">${oralBody(false)}</main>`;}
+
+/* ---------- session screens ---------- */
+function runTop(){const r=run;let left,mid;
+if(r.kind==="session"){left=`<button class="back" data-a="pause">${PAUSE}<span>Пауза</span></button>`;
+mid=`<div class="path" aria-hidden="true">${STOPS.map((s,i)=>(i?`<b class="${i<=r.si?"done":""}"></b>`:"")+`<i class="${i<r.si?"done":i===r.si?"now":""}"></i>`).join("")}</div><div class="pname">Шаг ${r.si+1} из ${STOPS.length}: ${esc(STOPS[r.si].ru)}</div>`;}
+else{left=`<button class="back" data-a="quit">‹ Назад</button>`;mid=`<div class="ttl">${r.kind==="extra"?"Ещё 10 минут":"Упражнения"}</div>`;}
+/* The bar counts only the planned cards, so it never moves back after a mistake. */
+const base=r.q.filter(c=>!c.re).length,dn=r.q.slice(0,r.i).filter(c=>!c.re).length;
+return `<header class="top"><div class="in">${left}<div class="mid">${mid}</div>${syncBtn()}</div><div class="stopbar"><i style="width:${Math.round(dn/Math.max(1,base)*100)}%"></i></div></header>`;}
+function gapHtml(t,fill){const parts=esc(t).split("___");return parts[0]+(fill!=null?`<u class="gapf">${esc(fill)}</u>`:`<span class="gap"></span>`)+(parts[1]||"");}
+function exBody(e){let b=`<p class="q">${esc(e.q)}</p>`;
+if(e.type==="listen_fr"||e.type==="listen_ru")b+=`<button class="speak" data-a="say" data-i="${reg(e.audio)}" aria-label="Слушать">${ICON}</button><div class="slow">${sb(e.audio,"Медленно",true)}</div>`;
+if(e.type==="fr_ru")b+=`<div class="fr" lang="fr">${esc(e.show)}</div><div class="say">${sb(e.fr,"Слушать")}</div>`;
+if(e.type==="ru_fr"||e.type==="order"||e.type==="type")b+=`<div class="big">${esc(e.show)}</div>`;
+if(e.type==="type")b+=`<div class="say">${sb(e.audio,"Подсказка: послушать")}</div>`;
+if(e.type==="gap")b+=`<div class="fr" lang="fr">${gapHtml(e.gap,e.done?e.opts.find(o=>o.ok).t:null)}</div><div class="hintru">${esc(e.show)}</div>`;
+if(e.type==="situation")b+=`<div class="scen">${esc(e.scen)}</div>${e.line?`<div class="line">${sb(e.line,"",false,"mini")}<b class="frc" lang="fr">${esc(e.line)}</b></div>`:""}`;
+if(e.opts)b+=`<div class="opts">${e.opts.map((o,i)=>`<button class="opt ${e.done?(o.ok?"ok":(e.pick===i?"miss":"")):""}" data-a="opt" data-i="${i}"${e.done?" disabled":""}${/^(listen_fr|ru_fr|situation|gap)$/.test(e.type)?' lang="fr"':""}>${esc(o.t)}</button>`).join("")}</div>`;
+if(e.type==="order")b+=`<div class="slots" aria-label="Твоя фраза">${e.sel.length?e.sel.map((ti,k)=>`<button class="tile" data-a="untile" data-i="${k}"${e.done?" disabled":""}>${esc(e.tiles[ti])}</button>`).join(""):`<span class="ph0">Нажимай на слова по порядку</span>`}</div>
+<div class="pool">${e.tiles.map((t,i)=>`<button class="tile ${e.sel.includes(i)?"used":""}" data-a="tile" data-i="${i}"${e.done?" disabled":""}>${esc(t)}</button>`).join("")}</div>
+${e.done?"":`<button class="btn go" data-a="check"${e.sel.length<e.tiles.length?" disabled":""}>Проверить</button>`}`;
+if(e.type==="type")b+=`<input class="ty" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ответ по-французски"${e.done?" disabled":""} value="${esc(e.typed||"")}" placeholder="Пиши здесь…"><div class="hint" aria-hidden="true">${esc(hintOf(e.typeAns))}</div>${e.done?"":`<button class="btn go" data-a="check">Проверить</button><p class="tip">Если на клавиатуре русские буквы, переключи её на латиницу.</p>`}`;
+if(!e.done)b+=`<button class="lnk center" data-a="dunno">Не знаю — покажи ответ</button>`;
+return b;}
+function sheet(e){const ok=e.right;
+const ans=e.type==="situation"?`<div class="fr" lang="fr">${esc(e.sayText)}</div><div class="ru">${esc(e.expl)}</div>`:`<div class="fr" lang="fr">${esc(e.fr)}</div>${e.ph?`<div class="ph">[${esc(e.ph)}]</div>`:""}<div class="ru">${esc(e.ru)}</div>`;
+const head=ok?e.praise:e.dunno?"Ничего страшного! Вот ответ:":"Почти! Правильно так:";
+const mine=e.dunno?"":e.opts?(e.pick>=0&&e.opts[e.pick]?e.opts[e.pick].t:""):e.type==="order"?e.sel.map(i=>e.tiles[i]).join(" "):e.type==="type"?(e.typed||""):"";
+const later=ok||e.g?"":e.again?`<p class="later">Эта фраза вернётся чуть позже.</p>`:`<p class="later">Мы ещё вернёмся к этой фразе в другой день.</p>`;
+return `<section class="sheet ${ok?"ok":"almost"}" id="fb" role="status"><div class="sheet-in"><div class="sheet-h">${face(ok?"smile":"soft","face sm")}<h3>${esc(head)}</h3></div>${ans}${!ok&&mine?`<p class="was">Твой ответ: <s>${esc(mine)}</s></p>`:""}
+<div class="say">${sb(e.sayText,"Слушать ещё")}${sb(e.sayText,"Медленно",true)}</div>${later}<button class="btn go" data-a="next">Дальше</button></div></section>`;}
+function helloCard(c){const p=ps();return `<section class="hero"><div class="herorow">${face("smile","face clip")}<div class="bubble"><span class="hw">Bonjour ${esc(me().fr)} !</span><span class="bru">Начнём! Сегодня: ${planText()}.</span></div></div></section>
+${podHtml()}
+${!p.seen.voice&&hasTTS?`<section class="card"><h2 class="h3">Проверим звук</h2><p>Нажми на кнопку. Ты слышишь французский голос?</p><div class="say">${sb("Bonjour ! Je m'appelle "+me().fr+".","Послушать")}</div><div class="row"><button class="btn ghost" data-a="voiceok">Да, слышу</button><button class="btn ghost" data-a="voiceno">Не слышу</button></div>${c.voice==="no"?`<p class="notice">Сделайте звук телефона громче. Если голос говорит не по-французски, откройте на телефоне: ${esc(VOICE_STEPS)} Пока голоса нет, упражнений на слух не будет.</p>`:""}</section>`:soundNote()}
+<button class="btn go dock" data-a="next">Поехали!</button>`;}
+function introCard(c){const it=item(c.id);return `<p class="q">Новая фраза. Послушай и повтори вслух 2 раза.</p><article class="card"><div class="fr xl" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(P(it.ru))}</div><div class="say">${sb(P(it.fr),"Слушать")}${sb(P(it.fr),"Медленно",true)}</div>${it.note?`<div class="note">${esc(P(it.note))}</div>`:""}</article><button class="btn go dock" data-a="next">Дальше</button>`;}
+function ruleCard(c){const r=RULES.find(x=>x.n===c.r);return `<p class="q">Почему так? Одно простое правило.</p><section class="card"><h2 class="h3"><span class="rn">${r.n}</span>${esc(r.ru)}</h2>${r.html()}</section><button class="btn go dock" data-a="next">Понятно</button>`;}
+function pairsCard(c){const done=c.matched.length===c.left.length,cls=(id,side)=>c.matched.includes(id)?"ok":(side==="l"?c.pl:c.pr)===id?"sel":c.miss&&c.miss[side==="l"?0:1]===id?"miss":"";
+return `<p class="q">Игра: найди пары. Нажми на французскую фразу, потом на её перевод.</p><div class="pairs">
+<div class="pcol">${c.left.map(id=>`<button class="pbtn ${cls(id,"l")}" data-a="pair" data-s="l" data-id="${esc(id)}" lang="fr"${c.matched.includes(id)?" disabled":""}>${esc(P(item(id).fr))}</button>`).join("")}</div>
+<div class="pcol">${c.right.map(id=>`<button class="pbtn ${cls(id,"r")}" data-a="pair" data-s="r" data-id="${esc(id)}"${c.matched.includes(id)?" disabled":""}>${esc(P(item(id).ru))}</button>`).join("")}</div></div>
+${c.miss?`<p class="later" role="status">Это не пара. Попробуй ещё раз.</p>`:""}
+${done?`<p class="donemsg">Все пары найдены — браво!</p><button class="btn go dock" data-a="next">Дальше</button>`:""}`;}
+function taskCard(c){const skip=`<button class="lnk center" data-a="next">Пропустить задание</button>`;
+if(c.t==="dialog"){const all=Object.keys(dlg.ans).length===DQ.length;return `<p class="q">Задание: слушаем, как на экзамене.</p>${dialogBody()}${all?`<button class="btn go dock" data-a="taskdone">Дальше</button>`:skip}`;}
+if(c.t==="paper")return `<p class="q">Задание: пишем на бумаге, как на экзамене.</p>${paperBody(true)}<button class="btn go dock" data-a="taskdone">${esc(P("Готово, я {написал|написала}"))}</button>${skip}`;
+return `<p class="q">Задание: говорим вслух, как на экзамене.</p>${oralBody(true)}<button class="btn go dock" data-a="taskdone">${esc(P("Готово, я {ответил|ответила} вслух"))}</button>${skip}`;}
+function vRun(){const c=run.cur;let b,sh="";
+if(c.k==="hello")b=helloCard(c);else if(c.k==="intro")b=introCard(c);else if(c.k==="rule")b=ruleCard(c);else if(c.k==="pairs")b=pairsCard(c);else if(c.k==="task")b=taskCard(c);
+else{b=exBody(c);if(c.done)sh=sheet(c);}
+return runTop()+`<main class="wrap${sh?" has-sheet":""}">${b}</main>${sh}`;}
+function confetti(){const cols=["var(--blue)","var(--red)","var(--ok)","var(--gold)"];let s="";for(let i=0;i<28;i++)s+=`<i style="left:${Math.round(Math.random()*100)}%;background:${cols[i%4]};animation-delay:${(Math.random()*.35).toFixed(2)}s"></i>`;return s;}
+function vDone(){const r=run||{kind:"session",sec:0,reviewed:[],newIds:[],ok:0,n:0},p=ps(),min=Math.max(1,Math.round(r.sec/60)),ses=r.kind==="session";
+const rev=ses&&r.reviewed.length>0,f2=rev?r.reviewed.length:r.n,f3=ses?r.newIds.length:r.ok;
+return top("Браво!",false)+`<main class="wrap"><div class="confetti" aria-hidden="true">${confetti()}</div>
+<section class="hero center">${face("proud","face")}<div class="stamp">Très<br>bien !</div></section>
+<h1 class="h1">${ses?"Занятие окончено!":"Серия окончена!"}</h1>
+<div class="facts"><div class="fact"><b>${min}</b><span>${plural(min,"минута","минуты","минут")}</span></div><div class="fact"><b>${f2}</b><span>${rev?plural(f2,"фраза повторена","фразы повторены","фраз повторено"):plural(f2,"ответ","ответа","ответов")}</span></div><div class="fact"><b>${f3}</b><span>${ses?plural(f3,"новая фраза","новые фразы","новых фраз"):plural(f3,"правильный","правильных","правильных")}</span></div></div>
+${weekHtml(p)}
+${ses?`<p class="lead">Завтра — новое занятие. Фразы сами вернутся, когда придёт время их повторить.</p>`:""}
+${r.kind==="practice"?`<button class="btn go" data-a="practice" data-b="${r.blk||0}">Ещё 12 упражнений</button><button class="btn ghost go" data-a="quit">Назад к упражнениям</button>`:`<button class="btn go" data-a="home">Готово</button><button class="btn ghost go" data-a="start" data-m="extra">Ещё 10 минут</button>`}</main>`;}
+
+function render(){SAY=[];const app=$("#app");let h;
+if(view!=="who"&&!PROF[st.who])view="who";
+if(updateReady&&(view==="home"||view==="who")){updateReady=false;location.reload();return;}
+if(view==="run"&&!(run&&run.cur))view="home";
+switch(view){case"who":h=vWho();break;case"run":h=vRun();break;case"done":h=vDone();break;case"progress":h=vProgress();break;case"all":h=vAll();break;
+case"discover":h=vDiscover();break;case"rules":h=vRules();break;case"exmenu":h=vExMenu();break;case"words":h=vWords();break;
+case"dialog":dlg=dlg||newDlg();h=vDialog();break;case"paper":dict=dict||newDict();h=vPaper();break;case"oral":h=vOral();break;default:view="home";h=vHome();}
+app.innerHTML=h;
+/* Keep the question scrollable above the feedback sheet, whatever its height. */
+const fb=document.getElementById("fb"),mn=app.querySelector("main");if(fb&&mn)mn.style.paddingBottom=(fb.offsetHeight+24)+"px";
+if(view==="run"&&run.fresh){run.fresh=false;const c=run.cur;
+if(c.type==="listen_fr"||c.type==="listen_ru")say(c.audio);else if(c.type==="situation"&&c.line)say(c.line);else if(c.k==="intro")say(P(item(c.id).fr));}}
+const hl=i=>document.querySelectorAll(".dline").forEach((el,k)=>el.classList.toggle("now",k===i));
+function toast(text){const el=$("#toast");if(!el)return;el.textContent=text;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),5000);}
+/* Starting a session or a series: when the saved progress is old, fetch the other phones'
+   progress first (at most 3 s), and never score answers before the first successful pull. */
+function startGuarded(a,d){if(seriesWait)return;
+const go=()=>{if(a==="practice")startPractice(d.b);else if(d.m==="resume")resumeSession();else if(d.m==="extra")startExtra();else startSession();};
+const linked=cfg.k&&!cfg.bad,online=navigator.onLine!==false;
+if(linked&&!st.synced&&!online){toast(NEED_SYNC);return;}
+if(linked&&online&&(!st.synced||Date.now()-SY.lastPull>3e5)){const tok=seriesWait={v:view};
+document.querySelectorAll('[data-a="start"],[data-a="practice"]').forEach(el=>{el.classList.add("wait");el.disabled=true;});
+const fin=()=>{if(seriesWait!==tok)return;seriesWait=null;if(view!==tok.v)return;if(!st.synced){render();toast(NEED_SYNC);return;}go();render();window.scrollTo(0,0);};
+setTimeout(fin,3000);pull(true).then(fin,fin);return;}
+go();render();window.scrollTo(0,0);}
+function act(a,d){
+if(seriesWait&&!["start","practice","say","syncinfo"].includes(a))seriesWait=null;
+/* Leaving a card or a screen stops any French audio still speaking. */
+if(["next","taskdone","pause","quit","home","back","go"].includes(a)){try{if(hasTTS)speechSynthesis.cancel();}catch(x){}}
+const e=run&&run.cur;
+switch(a){
+case"who":if(PROF[d.k]){bankTime();st.who=d.k;save();view="home";hist=[];dict=null;dlg=null;run=null;}break;
+case"home":run=null;view="home";hist=[];break;
+case"go":if(view!=="run")hist.push(view);if(hist.length>12)hist.shift();view=d.v;rv=new Set();if(d.v==="discover"||d.v==="rules")seeOnce(d.v);break;
+case"back":view=hist.pop()||"home";rv=new Set();break;
+case"tab":tab=+d.b||1;view="discover";seeOnce("discover");break;
+case"say":{const s=SAY[+d.i];if(s)say(s.text,{slow:s.slow});return;}
+case"start":case"practice":startGuarded(a,d);return;
+case"next":if(!run)return;run.i++;enterCard();saveRun();break;
+case"opt":{if(!e||!e.type||e.done||!e.opts)return;const o=e.opts[+d.i];if(o)answerEx(o.ok,+d.i);break;}
+case"tile":{if(!e||!e.tiles||e.done)return;const i=+d.i;if(!e.sel.includes(i))e.sel.push(i);break;}
+case"untile":{if(!e||!e.tiles||e.done)return;e.sel.splice(+d.i,1);break;}
+case"check":{if(!e||!e.type||e.done)return;
+if(e.type==="order"){if(e.sel.length<e.tiles.length)return;answerEx(e.sel.map(i=>e.tiles[i]).join(" ")===e.answer.join(" "));}
+else if(e.type==="type"){const el=$("#ty");const v=el?el.value:"";if(!v.trim())return;e.typed=v;answerEx(norm(v)===norm(e.typeAns));}break;}
+case"dunno":{if(!e||!e.type||e.done)return;const el=$("#ty");if(el)e.typed=el.value;answerEx(false,-1,true);break;}
+case"pair":{if(!e||e.k!=="pairs"||e.matched.includes(d.id))return;if(d.s==="l"){e.pl=d.id;say(P(item(d.id).fr));}else e.pr=d.id;e.miss=null;
+if(e.pl&&e.pr){const right=e.pl===e.pr;if(right){e.matched.push(e.pl);say(P(item(e.pl).fr));if(e.matched.length===e.left.length)chime();}else e.miss=[e.pl,e.pr];e.pl=e.pr=null;logAnswer(right);}break;}
+case"pause":bankTime();saveRun();run=null;view="home";toast("Пауза. Все ответы сохранены. Продолжить занятие можно сегодня, когда будет удобно.");break;
+case"quit":{const b=run&&run.back;bankTime();run=null;view=b&&b!=="run"?b:"home";break;}
+case"voiceok":cfg.noVoice=false;saveCfg();seeOnce("voice");break;
+case"voiceno":cfg.noVoice=true;saveCfg();if(e&&e.k==="hello")e.voice="no";break;
+case"taskdone":{if(!e||e.k!=="task")return;fromDisk();const p=ps();p.seen[e.t]=true;markDay();touch();if(e.t==="paper")addCredit(600);run.i++;enterCard();saveRun();break;}
+case"rev":rv.has(d.t)?rv.delete(d.t):rv.add(d.t);break;
+case"newdict":dict=newDict();rv=new Set();break;
+case"done":fromDisk();ps().seen[d.k]=true;markDay();touch();if(d.k==="paper"&&!rv.has("credited")){rv.add("credited");addCredit(600);}break;
+case"syncinfo":toast(syncText());if(SY.state==="off"||SY.state==="err"){SY.fails=0;pull(true);}return;
+case"paste":{const el=$("#lnk"),m=KEY_RE.exec(el?el.value.trim():"");if(!m){toast("Это не та ссылка. Скопируйте её целиком из сообщения.");return;}useKey(m[1]);boot();return;}
+case"install":if(installEv){const ev=installEv;installEv=null;ev.prompt();Promise.resolve(ev.userChoice).catch(()=>{}).then(render);}return;
+case"retry":booting=true;render();pull().then(()=>{booting=false;render();});return;
+case"model":sayLines(ABOUT.map(t=>({text:P(t)})),false,null);return;
+case"dplay":case"dslow":sayLines(DIAL.map(l=>({text:l.fr,pitch:l.p})),a==="dslow",hl);return;
+case"dq":{const q=+d.q;if(!dlg||dlg.ans[q]!=null)return;dlg.ans[q]=+d.i;logAnswer(!!dlg.qs[q].opts[+d.i].ok);if(Object.keys(dlg.ans).length===DQ.length){fromDisk();ps().seen.dialog=true;touch();}break;}
+case"dreset":dlg=newDlg();break;
+case"dtext":dlg.text=!dlg.text;break;
+case"dru":dlg.ru=!dlg.ru;break;
+default:return;}
+render();
+if(["go","back","home","next","who","tab","dreset","pause","quit","taskdone"].includes(a))window.scrollTo(0,0);}
+document.addEventListener("click",ev=>{tick();const b=ev.target.closest("[data-a]");if(!b||b.disabled)return;act(b.dataset.a,b.dataset);});
+document.addEventListener("keydown",ev=>{tick();if(ev.key==="Enter"&&ev.target&&ev.target.id==="ty"){ev.preventDefault();act("check",{});}});
+if(hasTTS){pickVoice();const onV=()=>{const was=!!frVoice,wl=voicesLoaded;pickVoice();if((was!==!!frVoice||wl!==voicesLoaded)&&(view==="home"))render();};try{speechSynthesis.addEventListener("voiceschanged",onV);}catch(e){speechSynthesis.onvoiceschanged=onV;}}
+/* Re-draw after a background sync only on screens without anything being typed or answered. */
+const softRender=()=>{if(["who","home","words","exmenu","progress","all"].includes(view))render();};
+/* Back in the app: a session left open since yesterday is put aside, then fetch the other phones' progress. */
+const resume=()=>{fromDisk();if(run&&run.kind==="session"&&run.day!==today()){saveRun();run=null;if(view==="run"||view==="done"){view="home";render();}}pull(true).then(softRender);};
+window.addEventListener("online",()=>{SY.fails=0;resume();});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){bankTime();act0=0;if(run)saveRun();flush();}else resume();});
+window.addEventListener("pagehide",()=>{bankTime();if(run)saveRun();flush();});
+window.addEventListener("pageshow",ev=>{if(ev.persisted)resume();});
+window.addEventListener("storage",ev=>{if(ev.key===KEY)fromDisk();else if(ev.key===CFG_KEY&&adoptCfg()){SY.fails=0;boot();}});
+/* Ask Chrome not to clear this site's storage when the phone runs low on space. */
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(x=>x||navigator.storage.persist()).catch(()=>{});}catch(e){}
+/* Offline support and updates. A new version takes over in the background and the page
+   reloads the next time the home screen is shown, never in the middle of an exercise. */
+let updateReady=false;
+if("serviceWorker" in navigator&&(!LOCAL||/[?&]sw\b/.test(location.search))){let had=!!navigator.serviceWorker.controller;
+navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had){updateReady=true;softRender();}had=true;});
+window.addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then(r=>{document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")r.update().catch(()=>{});});}).catch(()=>{});});}
+/* "Install on the phone" button (Android Chrome), shown on the home screen. */
+let installEv=null;
+window.addEventListener("beforeinstallprompt",ev=>{ev.preventDefault();installEv=ev;softRender();});
+window.addEventListener("appinstalled",()=>{installEv=null;softRender();});
+async function boot(){const had=Object.keys(PROF).length>0;booting=!had&&!!cfg.k&&!cfg.bad;render();
+if(!cfg.k||cfg.bad){setSync("key");return;}
+await pull();booting=false;if(!had)render();else softRender();}
+window.addEventListener("hashchange",()=>{if(readKey())boot();});
+boot();
+/* Android's back gesture goes back inside the app (a session pauses) and only leaves it from home. */
+try{history.pushState({g:1},"");}catch(e){}
+window.addEventListener("popstate",()=>{
+if(view==="home"||view==="who"){history.back();return;}
+if(view==="run")act(run&&run.kind==="session"?"pause":"quit",{});else if(view==="done")act("home",{});else act("back",{});
+try{history.pushState({g:1},"");}catch(e){}});
+}
+</script>
+</body>
+</html>

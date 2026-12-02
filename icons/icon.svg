@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Full-bleed ink-blue background so the icon also works as a maskable icon -->
+  <rect width="512" height="512" fill="#1f3fbf"/>
+  <!-- A Seyès notebook page, kept inside the central safe zone -->
+  <g transform="rotate(-6 256 256)">
+    <rect x="136" y="116" width="240" height="290" rx="22" fill="#fdfdff"/>
+    <g stroke="#d6d1f2" stroke-width="5">
+      <line x1="136" y1="186" x2="376" y2="186"/>
+      <line x1="136" y1="232" x2="376" y2="232"/>
+      <line x1="136" y1="278" x2="376" y2="278"/>
+      <line x1="136" y1="324" x2="376" y2="324"/>
+      <line x1="136" y1="370" x2="376" y2="370"/>
+    </g>
+    <line x1="182" y1="116" x2="182" y2="406" stroke="#d92f39" stroke-width="7"/>
+    <!-- Handwritten blue ink lines -->
+    <path d="M200 170c14-18 26-18 32 0s18 18 30 0 22-18 34 0 20 14 34-2" fill="none" stroke="#1f3fbf" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M200 216c12-14 22-14 30 0s16 14 28 0 20-14 30 0" fill="none" stroke="#1f3fbf" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M200 262c12-14 22-14 30 0s16 14 28 0" fill="none" stroke="#1f3fbf" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
