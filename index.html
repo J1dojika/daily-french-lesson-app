@@ -5,30 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Leçon du jour</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1f3fbf">
+<meta name="theme-color" content="#1a47a8">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Nunito:wght@400;600;700;800&family=Playwrite+FR+Moderne&display=swap" rel="stylesheet" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" crossorigin>
 <style>
-/* VOICE everyday learning: warm, calm, very clear, for two adult beginners
-   IDEA "Cahier 2.0": the French school notebook (Seyès paper) matured: red margin, lilac ruling, blue ink,
-        red-pen ticks, a round stamp «Très bien !», "bons points"
-   COLOUR warm white paper, blue-black ink, Bic blue for all French text, Seyès lilac support, margin red accent,
-          warm amber (never red) for "almost"
-   TYPE Nunito for everything to read (Latin + Cyrillic), Playwrite FR Moderne for French decoration only,
-        Caveat for short handwritten notes in Russian (22 px and more)
+/* DESIGN «Clair» (2026-12-07; replaces "Cahier 2.0"): plain, large, calm, for two adult beginners.
+   COLOUR warm light grey background, white cards, near-black text, ONE blue for all French text and the main
+          button, green for right, warm amber (never red) for "almost". No red, no notebook lines.
+   TYPE Nunito for everything (Latin + Cyrillic), Noto Sans Georgian for Georgian. No handwriting fonts.
    LAYOUT one centred column up to 680px, one primary action per screen at thumb height, big touch targets
    READABILITY body 18px, French 28-32px, answers 64px high, main text >= 7:1 contrast */
-:root{color-scheme:light;--bg:#fffdf7;--paper:#ffffff;--ink:#16204a;--mut:#454e78;--blue:#1f3fbf;--onblue:#ffffff;--line:#d3ccf0;--edge:#7f78ad;--minor:#ece8fa;--panel:#f6f4fc;--red:#c8282f;--ok:#136f3e;--okbg:#e3f4ea;--amber:#8a5300;--amberbg:#fff1d6;--gold:#e3b448;--shadow:0 10px 30px rgba(22,32,74,.14)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1530;--paper:#141c40;--ink:#eef1ff;--mut:#b0b8e0;--blue:#9db1ff;--onblue:#0e1530;--line:#33407a;--edge:#6876bd;--minor:#1c2554;--panel:#172048;--red:#ff7a82;--ok:#66db9c;--okbg:#12351f;--amber:#ffc46b;--amberbg:#3a2a0e;--gold:#e3b448;--shadow:0 10px 30px rgba(0,0,0,.45)}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e1530;--paper:#141c40;--ink:#eef1ff;--mut:#b0b8e0;--blue:#9db1ff;--onblue:#0e1530;--line:#33407a;--edge:#6876bd;--minor:#1c2554;--panel:#172048;--red:#ff7a82;--ok:#66db9c;--okbg:#12351f;--amber:#ffc46b;--amberbg:#3a2a0e;--gold:#e3b448;--shadow:0 10px 30px rgba(0,0,0,.45)}
+:root{color-scheme:light;--bg:#f6f4ef;--paper:#ffffff;--ink:#1d1d1f;--mut:#4a4c52;--blue:#1a47a8;--onblue:#ffffff;--line:#e4e1d8;--edge:#c3bfb4;--minor:#ece9e1;--panel:#eef2fb;--red:#1a47a8;--ok:#135a33;--okbg:#e5f4ea;--amber:#6b4500;--amberbg:#fff2d6;--gold:#e3b448;--shadow:0 1px 2px rgba(0,0,0,.06),0 4px 16px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#141518;--paper:#1e2024;--ink:#f2f2f3;--mut:#b9bbc1;--blue:#a9c1ff;--onblue:#0d1530;--line:#2e3036;--edge:#4a4d55;--minor:#26282d;--panel:#1e2a44;--red:#a9c1ff;--ok:#86dba6;--okbg:#173225;--amber:#ffc966;--amberbg:#3a2d12;--gold:#e3b448;--shadow:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#141518;--paper:#1e2024;--ink:#f2f2f3;--mut:#b9bbc1;--blue:#a9c1ff;--onblue:#0d1530;--line:#2e3036;--edge:#4a4d55;--minor:#26282d;--panel:#1e2a44;--red:#a9c1ff;--ok:#86dba6;--okbg:#173225;--amber:#ffc966;--amberbg:#3a2d12;--gold:#e3b448;--shadow:none}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:400 1.125rem/1.5 Nunito,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit}
+body{background:var(--bg);color:var(--ink);font:400 1.125rem/1.5 Nunito,"Noto Sans Georgian","Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;touch-action:manipulation}
 .wrap{max-width:680px;margin:0 auto;padding:0 16px 64px}
 .wrap.has-sheet{padding-bottom:360px}
 
@@ -39,7 +36,7 @@ button{font:inherit;color:inherit}
 .back svg{width:20px;height:20px}
 .ttl,.mid{flex:1}
 .ttl{font-weight:800;font-size:1rem;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.who{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-weight:800;font-size:1rem;min-height:44px;cursor:pointer}
+.who{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-weight:800;font-size:1rem;min-height:44px;display:inline-flex;align-items:center}
 .path{display:flex;align-items:center;gap:0;max-width:220px}
 .path i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--blue);background:var(--bg);flex:none}
 .path i+i{margin-left:0}
@@ -50,14 +47,21 @@ button{font:inherit;color:inherit}
 .pname{font-weight:800;font-size:1rem;margin-top:2px}
 .stopbar{height:4px;background:var(--minor)}
 .stopbar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.lng{display:inline-flex;align-items:center;gap:2px;flex:none;border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:3px;min-height:44px;cursor:pointer}
+.lng span{display:grid;place-items:center;min-width:36px;height:34px;padding:0 6px;border-radius:999px;font-weight:800;font-size:1rem;color:var(--mut)}
+.lng span.on{background:var(--blue);color:var(--onblue)}
+.bi{display:block;font-size:1rem;font-weight:600;color:var(--mut);margin-top:4px}
+.btn .bi{display:inline;color:inherit;margin:0 0 0 .5em}.btn.go .bi{display:block;margin:2px 0 0}
 .sync{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:none;color:var(--ok);display:grid;place-items:center;cursor:pointer;padding:0}
 .sync svg{width:26px;height:26px}
 .sync .i-ok,.sync .i-sync,.sync .i-off{display:none}
 .sync[data-s=ok] .i-ok{display:inline}
 .sync[data-s=sync]{color:var(--mut)}.sync[data-s=sync] .i-sync,.sync[data-s=old] .i-sync{display:inline}
-.sync[data-s=off],.sync[data-s=key],.sync[data-s=err],.sync[data-s=old]{color:var(--red)}
-.sync[data-s=off] .i-off,.sync[data-s=key] .i-off,.sync[data-s=err] .i-off{display:inline}
-.toast{position:fixed;left:16px;right:16px;top:72px;z-index:8;max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:1rem;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
+.sync[data-s=off]{color:var(--mut)}.sync[data-s=off] .i-sync{display:inline}
+.sync[data-s=key],.sync[data-s=err],.sync[data-s=old]{color:var(--red)}
+.sync[data-s=key] .i-off,.sync[data-s=err] .i-off{display:inline}
+.toast{position:fixed;left:16px;right:16px;top:72px;z-index:8;max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;font-size:1rem;font-weight:700;box-shadow:var(--shadow);opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s;pointer-events:none;cursor:pointer}
+.toast.on{pointer-events:auto}
 .toast.on{opacity:1;transform:none}
 
 /* buttons */
@@ -93,6 +97,12 @@ button{font:inherit;color:inherit}
 .mutetxt{color:var(--mut);font-weight:600;font-size:1.0625rem}
 .donemsg{color:var(--ok);font-weight:800}
 .notice{background:var(--amberbg);color:var(--ink);border-radius:12px;padding:12px 14px;font-size:1rem;margin:12px 0 0}
+.notice.ico{display:flex;gap:10px;align-items:flex-start}.notice.ico svg{width:24px;height:24px;flex:none;color:var(--amber)}
+.tag{display:inline-block;font-size:1rem;font-weight:800;color:var(--mut);border:2px dashed var(--line);border-radius:999px;padding:0 10px;white-space:nowrap}
+.wrow.unmet{opacity:.85}
+.nudge{border:2px solid var(--blue)}.nudge .bubble{font-size:1.25rem}
+.levels{display:grid;gap:8px;margin:10px 0 0}.levels div{background:var(--panel);border-radius:12px;padding:8px 14px;display:flex;align-items:center;gap:14px}.levels b{min-width:2ch;font-size:1.75rem;color:var(--blue);text-align:right}.levels span{font-size:1.125rem}
+.tips{margin:8px 0 0;padding-left:1.3em}.tips li{margin:6px 0}
 
 /* notebook */
 .hero{position:relative;margin-top:16px;border:1px solid var(--line);border-radius:20px;overflow:hidden;padding:6px 16px 14px 64px;line-height:32px;background:linear-gradient(90deg,transparent 48px,var(--red) 48px,var(--red) 50px,transparent 50px),repeating-linear-gradient(180deg,transparent 0,transparent 31px,var(--line) 31px,var(--line) 32px),repeating-linear-gradient(180deg,transparent 0,transparent 7px,var(--minor) 7px,var(--minor) 8px),var(--paper)}
@@ -100,12 +110,14 @@ button{font:inherit;color:inherit}
 .date{text-align:right;font:1rem/32px "Playwrite FR Moderne",cursive;color:var(--blue)}
 .herorow{display:flex;align-items:center;gap:14px}
 .hw{font:clamp(1.25rem,5.6vw,1.6rem)/34px "Playwrite FR Moderne",cursive;color:var(--blue)}
-.note-ru{font:1.5rem/1.25 Caveat,Nunito,cursive;color:var(--red)}
+.note-ru{font:1.5rem/1.25 Caveat,"Noto Sans Georgian",Nunito,cursive;color:var(--red)}
 .face{width:84px;height:84px;flex:none;color:var(--blue)}
 .face.sm{width:52px;height:52px}
 .face.clip{transform:rotate(-4deg)}
 .bubble{display:grid;gap:2px}
-.bubble .bru{font:1.375rem/1.25 Caveat,Nunito,cursive;color:var(--ink)}
+.bubble .bru{font:1.375rem/1.25 Caveat,"Noto Sans Georgian",Nunito,cursive;color:var(--ink)}
+/* Caveat has no Georgian letters: Georgian notes use the plain font, a little smaller. */
+:root:lang(ka) .bubble .bru,:root:lang(ka) .note-ru{font:600 1.125rem/1.4 "Noto Sans Georgian",Nunito,sans-serif}
 .status{margin:14px 2px 0;font-size:1.125rem;color:var(--mut)}
 .stamp{width:96px;height:96px;flex:none;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;transform:rotate(-12deg);font:1.5rem/1 Caveat,cursive;text-align:center}
 
@@ -252,6 +264,9 @@ button{font:inherit;color:inherit}
 .copy li{color:var(--blue);font-weight:800;font-size:1.1875rem;margin:4px 0}
 .tpl,.model{background:var(--panel);border-radius:12px;padding:12px 14px;margin:10px 0;font-size:1.1875rem;font-weight:700;line-height:1.7;color:var(--blue)}
 .model{background:var(--okbg)}
+.mk{display:block;font-size:1rem;font-weight:800}
+.pts{background:var(--okbg);border-radius:12px;padding:10px 14px 10px 34px;margin:10px 0;line-height:1.6}
+.pts li{margin:4px 0}
 .oq{padding:6px 0 10px;border-bottom:1px solid var(--line)}
 .whos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
 .whob{border:2px solid var(--line);background:var(--panel);border-radius:18px;padding:20px 12px;display:grid;justify-items:center;gap:4px;cursor:pointer;min-height:180px}
@@ -263,11 +278,62 @@ button{font:inherit;color:inherit}
 .nav{margin-top:22px}
 @media (max-width:420px){.rdr{grid-template-columns:4.6em minmax(0,1fr)}.rdr .sbtn{grid-column:1/-1}.step{gap:10px}.links{grid-template-columns:1fr}.wd i{width:30px;height:30px}}
 @media (prefers-reduced-motion:reduce){.toast,.stopbar i{transition:none}.sheet{animation:none}.confetti{display:none}}
+
+/* «Clair» overrides of the former notebook pieces: plain cards, no ruled paper, no handwriting. */
+.top{border-bottom:0}
+.hero,.cahier{background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px;padding:20px;line-height:1.3}
+.hero.center{padding-left:20px}
+.hero .face{display:none}
+.date{text-align:left;font:600 1.0625rem/1.4 Nunito,"Noto Sans Georgian",sans-serif;color:var(--mut)}
+.hw{font:800 clamp(1.75rem,8vw,2.125rem)/1.2 Nunito,"Noto Sans Georgian",sans-serif;color:var(--ink);margin-top:4px}
+.note-ru,.bubble .bru,:root:lang(ka) .bubble .bru,:root:lang(ka) .note-ru{font:600 1.125rem/1.4 Nunito,"Noto Sans Georgian",sans-serif;color:var(--ink)}
+.stamp{width:auto;height:auto;border:0;border-radius:999px;transform:none;background:var(--okbg);color:var(--ok);font:800 1.125rem/1 Nunito,sans-serif;padding:12px 18px}
+.lec{font:800 1.25rem/1.4 Nunito,"Noto Sans Georgian",sans-serif;color:var(--blue);text-decoration:none}
+.card{border-radius:20px;box-shadow:var(--shadow);padding:18px 20px}
+.pod{border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow);border-radius:20px;padding:16px 20px}
+.tag{border-style:solid;border-width:1px}
+.wd i{border-radius:50%}
+.step,.wrow,.repb{background:var(--paper);box-shadow:var(--shadow)}
+.whob{background:var(--paper);box-shadow:var(--shadow)}
+.scen,.exl,.levels div,.fact,.mf div,.tpl,.dline{background:var(--panel)}
+.rn{color:var(--onblue)}
+.stopbar{height:8px;border-radius:99px;margin:0 12px 6px}.stopbar i{border-radius:99px}
+/* The coach speaks (D23): his face and a speech bubble. */
+.gs{display:flex;align-items:flex-end;gap:10px;margin:6px 0 16px}
+.hero .gs{margin:8px 0 0}.hero .gs .face{display:block}
+.gsf{width:4.5rem;height:4.5rem}.hero .gsf{width:5.5rem;height:5.5rem}
+img.face{object-fit:cover;object-position:50% 20%;border-radius:50%;background:var(--panel);border:2px solid var(--line);box-sizing:border-box;transform:none}
+.gsb{flex:1;min-width:0;display:grid;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:12px 16px;box-shadow:var(--shadow);font:600 1.125rem/1.4 Nunito,"Noto Sans Georgian",sans-serif;color:var(--ink)}
+.hero .gsb{box-shadow:none;background:var(--panel);border:0}
+.gsb .hw{margin:0;color:var(--blue)}.gsl{display:block}
+.kaw{font-family:"Noto Sans Georgian",Nunito,sans-serif}
+.frp{color:var(--blue)}
+.btn{border-radius:18px}
 </style>
 </head>
 <body>
 <div id="app"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" data-a="toastx"></div>
+<script src="lessons/lesson-01.js"></script>
+<script src="lessons/lesson-02.js"></script>
+<script src="lessons/lesson-03.js"></script>
+<script src="lessons/lesson-04.js"></script>
+<script src="lessons/lesson-05.js"></script>
+<script src="lessons/lesson-06.js"></script>
+<script src="lessons/lesson-07.js"></script>
+<script src="lessons/lesson-08.js"></script>
+<script src="lessons/lesson-09.js"></script>
+<script src="lessons/lesson-10.js"></script>
+<script src="lessons/lesson-11.js"></script>
+<script src="lessons/lesson-12.js"></script>
+<script src="lessons/lesson-13.js"></script>
+<script src="lessons/lesson-14.js"></script>
+<script src="lessons/lesson-15.js"></script>
+<script src="lessons/lesson-16.js"></script>
+<script src="lessons/lesson-17.js"></script>
+<script src="lessons/lesson-18.js"></script>
+<script src="lessons/lesson-19.js"></script>
+<script src="lessons/lesson-20.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -359,20 +425,62 @@ const tooNew=()=>Object.values(st.p).some(p=>p.v>SCHEMA);
 /* The family link ends with #k=KEY: keep the key, then remove it from the address bar. */
 const KEY_RE=/[#&]k=([A-Za-z0-9_-]{16,128})/;
 function useKey(k){if(cfg.k!==k){cfg.k=k;cfg.pushed={};}cfg.kAt=Date.now();cfg.bad=false;lsSet(CFG_KEY,cfg);}
-function readKey(){const m=KEY_RE.exec(location.hash);if(!m)return false;useKey(m[1]);try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}return true;}
+/* "&test" after the key marks the course maintainer's own phone: it shows only the test profiles (ids starting
+   with "test"), and every other phone hides them, so a test never touches a parent's progress. */
+const TEST_RE=/[#&]test(?:[&=]|$)/;
+function readKey(){const m=KEY_RE.exec(location.hash);if(!m)return false;cfg.tester=TEST_RE.test(location.hash);useKey(m[1]);try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}return true;}
 readKey();
 
 /* Profiles (names, woman/man) come from the Sheet, so no family name is in this public code. */
 let PROF={},SET={};
-function applyCfg(){PROF={};for(const x of (Array.isArray(cfg.profiles)?cfg.profiles:[])){if(!x||!okId(x.id))continue;const str=v=>typeof v==="string"?v.slice(0,40):"";PROF[x.id]={fr:str(x.fr),ru:str(x.ru)||str(x.fr),ka:str(x.ka),f:!!x.f};}
+function applyCfg(){PROF={};for(const x of (Array.isArray(cfg.profiles)?cfg.profiles:[])){if(!x||!okId(x.id))continue;const str=v=>typeof v==="string"?v.slice(0,40):"";PROF[x.id]={fr:str(x.fr),ru:str(x.ru)||str(x.fr),ka:str(x.ka),f:!!x.f,lang:x.lang==="ka"?"ka":"ru",call:str(x.call),born:str(x.born),job:typeof x.job==="string"?x.job.slice(0,160):"",from:typeof x.from==="string"?x.from.slice(0,160):"",since:/^(19|20)\d\d$/.test(String(x.since))?String(x.since):""};}
 SET=cfg.settings&&typeof cfg.settings==="object"?cfg.settings:{};}
 applyCfg();
-const NOBODY={fr:"",ru:"",ka:"",f:false};
-const pid=()=>PROF[st.who]?st.who:(Object.keys(PROF)[0]||"_");
+const NOBODY={fr:"",ru:"",ka:"",f:false,lang:"ru",call:"",born:"",job:"",from:"",since:""};
+const isTest=id=>/^test/i.test(id);
+/* The learners this phone shows: the test profiles on the tester's phone, the family everywhere else. */
+const shown=()=>Object.keys(PROF).filter(k=>!!cfg.tester===isTest(k));
+const pid=()=>PROF[st.who]&&shown().includes(st.who)?st.who:(shown()[0]||"_");
 const me=()=>PROF[pid()]||NOBODY;
 function ps(){const k=pid();if(!st.p[k])st.p[k]=normP(null);return st.p[k];}
-const P=t=>{const m=me();return String(t).replace(/\{name\}/g,m.fr).replace(/\{nameRu\}/g,m.ru).replace(/\{([^|{}]*)\|([^|{}]*)\}/g,(x,a,b)=>m.f?b:a);};
+/* Personal details (Lesson 2), from the Sheet (Profiles): the age from the birth date, a job sentence
+   in French, the other learner's name. A missing one shows «…» until the Sheet is filled in. */
+const AGE_TENS={4:"карант",5:"сэнкант",6:"суасант"},AGE_UNITS=["","","дё за́н","труа за́н","ка́тран","сэн ка́н","си за́н","сэ та́н","юи та́н","нё ва́н"];
+function ageOf(m){const r=/^(\d{4})-(\d{2})-(\d{2})$/.exec(m.born||"");if(!r)return null;const t=today().split("-").map(Number);let a=t[0]-+r[1];if(t[1]<+r[2]||(t[1]===+r[2]&&t[2]<+r[3]))a--;return a>0&&a<120?a:null;}
+/* Birthplace: one Sheet cell «French | Russian with в | Georgian with -ში | Russian letters»; arrival year: a number. */
+const NUM_PH=["","эн","дё","труа","катр","сэнк","сис","сэт","юит","нёф","дис","онз","дуз","трэз","като́рз","кэнз","сэз","дис-сэ́т","диз-юи́т","диз-нёф"],TENS_PH=["","","ван","трант","кара́нт","сэнка́нт","суаса́нт"];
+function numPh(n){if(n<20)return NUM_PH[n];if(n===21)return "ван тэ эн";if(n<70){const t=TENS_PH[Math.floor(n/10)],u=n%10;return u===0?t:u===1?t+" э эн":(n<30?"вант":t)+"-"+NUM_PH[u];}
+if(n<80)return "суаса́нт"+(n===71?" э онз":"-"+NUM_PH[n-60]);return "катр-ван"+(n===80?"":"-"+NUM_PH[n-80]);}
+function yearPh(y){const r=y%100,c=Math.floor(y/100);return (c===20?"дё миль":c===19?"миль нёф сан":String(y))+(r?" "+numPh(r):"");}
+const BORN_K={bornFr:0,bornRu:1,bornKa:2,bornPh:3};
+function personal(m,k){if(k==="job")return m.job||"Je cherche du travail.";
+if(k in BORN_K){const v=String(m.from||"").split("|").map(x=>x.trim());return v[BORN_K[k]]||"…";}
+if(k==="since"||k==="sincePh"){const y=/^(19|20)\d\d$/.test(String(m.since||""))?+m.since:0;return !y?"…":k==="since"?String(y):yearPh(y);}
+if(k==="partner"){const o=shown().find(x=>x!==pid());return o&&PROF[o].fr||"…";}
+const a=ageOf(m);if(a==null)return "…";
+if(k==="age")return String(a);
+if(k==="ageRu")return a+" "+plural(a,"год","года","лет");
+const t=AGE_TENS[Math.floor(a/10)],u=a%10;if(!t)return a+" ан";
+return u===0?t.slice(0,-1)+"та́н":u===1?t+"е эн на́н":t+" "+AGE_UNITS[u];}
+const P=t=>{const m=me();return String(t).replace(/\{(age|agePh|ageRu|job|partner|bornFr|bornRu|bornKa|bornPh|since|sincePh)\}/g,(x,k)=>personal(m,k)).replace(/\{name\}/g,m.fr).replace(/\{nameRu\}/g,m.ru).replace(/\{nameKa\}/g,m.ka||m.ru).replace(/\{([^|{}]*)\|([^|{}]*)\}/g,(x,a,b)=>m.f?b:a);};
 const helper=()=>typeof SET.helperDative==="string"&&SET.helperDative.trim()?SET.helperDative.trim().slice(0,40):"";
+const helperKa=()=>typeof SET.helperKa==="string"&&SET.helperKa.trim()?SET.helperKa.trim().slice(0,40):"";
+/* Language of the explanations: Russian or Georgian (French stays French). Each profile has a
+   default from the Sheet (Profiles, "language"); the switch at the top changes it on this phone
+   until the end of the day. */
+function lang(){const o=cfg.lang&&typeof cfg.lang==="object"?cfg.lang[pid()]:null;return o&&o.d===today()&&(o.l==="ka"||o.l==="ru")?o.l:me().lang==="ka"?"ka":"ru";}
+function setLang(l){if(!cfg.lang||typeof cfg.lang!=="object"||Array.isArray(cfg.lang))cfg.lang={};cfg.lang[pid()]={d:today(),l:l==="ka"?"ka":"ru"};saveCfg();}
+const KA=()=>lang()==="ka";
+/* T: an interface text in the chosen language. tw: a text kept in both languages, for cards that are
+   built once and may be shown again after a switch; L shows it (a plain string is French and stays).
+   R: a field of the lesson data in the chosen language (ru -> ka, note -> noteKa); RW: both. */
+const T=(ru,ka)=>KA()&&ka?ka:ru;
+const tw=(ru,ka)=>({ru,ka:ka||ru});
+const L=x=>x==null?"":typeof x==="object"?(KA()?x.ka:x.ru):String(x);
+const kaKey=f=>f==="ru"?"ka":f+"Ka";
+const R=(o,f)=>{f=f||"ru";return P(KA()&&o[kaKey(f)]?o[kaKey(f)]:o[f]);};
+const RW=(o,f)=>{f=f||"ru";return tw(P(o[f]),P(o[kaKey(f)]||o[f]));};
+const nm=p=>KA()&&p.ka?p.ka:p.ru;
 
 /* ---------- sync with the backend ----------
    States of the cloud button: ok, sync, off (no network: retries by itself),
@@ -390,13 +498,14 @@ const txt=await r.text();try{return JSON.parse(txt);}catch(e){throw Object.assig
 catch(e){throw Object.assign(e instanceof Error?e:new Error("network"),{code:e&&e.code||(e&&e.name==="AbortError"?"timeout":"network")});}
 finally{clearTimeout(to);}}
 function setSync(s){if(s==="ok"){SY.at=Date.now();cfg.at=SY.at;saveCfg();}SY.state=s;const el=document.getElementById("sync");if(el){el.dataset.s=s;el.setAttribute("aria-label",syncText());}}
-function syncText(){const s=SY.state,h=helper();
-if(s==="key")return cfg.bad?"Эта ссылка больше не действует. Попросите новую ссылку. Прогресс сохраняется на этом телефоне.":"Прогресс сохраняется только на этом телефоне. Чтобы сохранять его и в интернете, откройте ссылку, которую вам прислали.";
-if(s==="sync")return "Сохраняю прогресс…";
-if(s==="off")return navigator.onLine===false?"Нет интернета. Прогресс сохранён на телефоне и отправится сам, когда появится интернет.":"Не получилось сохранить в интернете. Прогресс в безопасности на телефоне, попробую ещё раз.";
-if(s==="err")return "Не удаётся сохранить прогресс в интернете. Он в безопасности на этом телефоне. "+(h?`Напишите ${h}.`:"Сообщите об этом семье.");
-if(s==="old")return "Вышла новая версия приложения. Закройте его и откройте снова.";
-let t="Прогресс сохранён";if(SY.at){try{t+=" в "+new Intl.DateTimeFormat("ru-RU",{hour:"2-digit",minute:"2-digit"}).format(new Date(SY.at));}catch(e){}}return t+".";}
+function syncText(){const s=SY.state,h=helper(),hk=helperKa();
+if(s==="key")return cfg.bad?T("Эта ссылка больше не работает — напиши мне, я пришлю новую. Прогресс сохраняется на этом телефоне.","ეს ბმული აღარ მუშაობს — მომწერე და ახალს გამოგიგზავნი. პროგრესი ამ ტელეფონზე ინახება."):T("Прогресс сохраняется только на этом телефоне. Чтобы он сохранялся и в интернете, открой ссылку, которую я тебе прислал.","პროგრესი მხოლოდ ამ ტელეფონზე ინახება. ინტერნეტშიც რომ შეინახოს, გახსენი ბმული, რომელიც გამოგიგზავნე.");
+if(s==="sync")return T("Прогресс сохраняется…","პროგრესი ინახება…");
+if(s==="off")return navigator.onLine===false?T("Нет интернета — не волнуйся, всё сохранено на телефоне и отправится само, когда интернет появится.","ინტერნეტი არ არის — ნუ ღელავ, ყველაფერი ტელეფონზეა შენახული და ინტერნეტი რომ გამოჩნდება, თავისით გაიგზავნება."):T("Не удалось сохранить прогресс в интернете. Он сохранён на этом телефоне. Приложение попробует снова.","პროგრესი ინტერნეტში ვერ შეინახა. ის ამ ტელეფონზეა შენახული. აპლიკაცია კიდევ სცდის.");
+if(s==="err")return T("Не удаётся сохранить прогресс в интернете. Он сохранён на этом телефоне. "+(h?`Напиши ${h}.`:"Скажи об этом кому-нибудь из семьи."),"პროგრესი ინტერნეტში ვერ ინახება. ის ამ ტელეფონზეა შენახული. "+(hk?`მისწერე ${hk}.`:"ეს ოჯახის წევრს უთხარი."));
+if(s==="old")return T("Я обновил приложение. Закрой его и открой снова.","აპლიკაცია განვაახლე. დახურე და თავიდან გახსენი.");
+let tm="";if(SY.at){try{tm=new Intl.DateTimeFormat("ru-RU",{hour:"2-digit",minute:"2-digit"}).format(new Date(SY.at));}catch(e){}}
+return tm?T(`Прогресс сохранён в ${tm}.`,`პროგრესი შენახულია ${tm}‑ზე.`):T("Прогресс сохранён.","პროგრესი შენახულია.");}
 const idle=()=>setSync(navigator.onLine===false?"off":"ok");
 function schedulePush(ms){if(!cfg.k||cfg.bad)return;clearTimeout(SY.timer);SY.timer=setTimeout(pushNow,ms==null?1500:ms);if(dirty().length&&SY.state==="ok")setSync("sync");}
 function failed(code,key){SY.busy=false;
@@ -437,129 +546,30 @@ for(const k of Object.keys(st.p)){if(mine.has(k))continue;const q=st.p[k];if(Obj
 st.synced=true;SY.lastPull=Date.now();SY.fails=0;saveCfg();persist();
 if(!hadProf&&Object.keys(PROF).length){booting=false;render();}
 if(tooNew()){setSync("old");reloadOnce();return true;}
-if(dirty().length)schedulePush(300);else setSync("ok");return true;}
+loadPortrait();if(dirty().length)schedulePush(300);else setSync("ok");return true;}
 catch(e){failed(e.code||"network",key);return false;}}
 function reloadOnce(){try{if(navigator.onLine!==false&&!sessionStorage.getItem("lecon-fr-reloaded")){sessionStorage.setItem("lecon-fr-reloaded","1");location.reload();}}catch(e){}}
 /* Leaving the app or switching apps: send what is not saved yet, even if the page dies.
    A beacon's answer is never seen, so it never marks anything as saved. */
 function flush(){if(!cfg.k||cfg.bad||!st.synced||tooNew()||!navigator.sendBeacon)return;for(const k of dirty()){try{const b=pushBody(k);navigator.sendBeacon(ENDPOINT,new Blob([JSON.stringify(b)],{type:"text/plain;charset=UTF-8"}));}catch(e){}}}
 
-/* ---------- Leçon 1 : contenu ---------- */
-const BLOCKS=[
-{id:1,ru:"Здороваться и прощаться",fr:"Saluer"},
-{id:2,ru:"Вежливость",fr:"Être poli"},
-{id:3,ru:"Рассказать о себе",fr:"Se présenter"},
-{id:4,ru:"Вопросы, которые тебе зададут",fr:"Les questions"},
-{id:5,ru:"Спасательные фразы",fr:"Phrases de secours"}
-];
-const ITEMS=[
-{id:"bonjour",b:1,fr:"Bonjour !",ph:"бонжу́р",ru:"Здравствуйте! Добрый день!",note:"Говорят утром и днём. Во Франции «Bonjour» говорят всегда, когда входят в магазин, в аптеку, к врачу. Без него — невежливо.",no:["madame","monsieur"]},
-{id:"bonsoir",b:1,fr:"Bonsoir !",ph:"бонсуа́р",ru:"Добрый вечер!",note:"Вечером, примерно после 18 часов."},
-{id:"aurevoir",b:1,fr:"Au revoir !",ph:"о рёвуа́р",ru:"До свидания!",note:"Когда уходим."},
-{id:"madame",b:1,fr:"Bonjour Madame !",ph:"бонжу́р мада́м",ru:"Здравствуйте! (женщине)",note:"Так вежливо здороваться с женщиной.",no:["bonjour"]},
-{id:"monsieur",b:1,fr:"Bonjour Monsieur !",ph:"бонжу́р мёсьё",ru:"Здравствуйте! (мужчине)",note:"Так вежливо здороваться с мужчиной. Monsieur пишется странно, а читается «мёсьё».",no:["bonjour"]},
-{id:"merci",b:2,fr:"Merci !",ph:"мерси́",ru:"Спасибо!",note:"Ещё теплее: Merci beaucoup ! [мерси́ боку́] — Большое спасибо!"},
-{id:"svp",b:2,fr:"S'il vous plaît.",ph:"силь ву пле",ru:"Пожалуйста (когда просим).",note:"Например: Une baguette, s'il vous plaît. [юн баге́т, силь ву пле] — Багет, пожалуйста.",tiles:["S'il","vous","plaît."]},
-{id:"ouimerci",b:2,fr:"Oui, merci.",ph:"уи, мерси́",ru:"Да, спасибо.",note:"Когда тебе что-то предлагают и ты хочешь."},
-{id:"nonmerci",b:2,fr:"Non, merci.",ph:"нон, мерси́",ru:"Нет, спасибо.",note:"Когда тебе что-то предлагают, а ты не хочешь. Это вежливо."},
-{id:"appelle",b:3,fr:"Je m'appelle {name}.",ph:"жё мапе́ль {nameRu}",ru:"Меня зовут {nameRu}.",note:"Учим целиком, как одно слово: Je m'appelle… = Меня зовут…",tiles:["Je","m'appelle","{name}."]},
-{id:"habite",b:3,fr:"J'habite à Valence.",ph:"жаби́т а вала́нс",ru:"Я живу в Валансе.",note:"Буква h не читается: habite → «аби́т».",tiles:["J'habite","à","Valence."]},
-{id:"viens",b:3,fr:"Je viens de Géorgie.",ph:"жё вьен дё жеоржи́",ru:"Я из Грузии.",note:"de = из (откуда).",tiles:["Je","viens","de","Géorgie."]},
-{id:"parle",b:3,fr:"Je parle russe et géorgien.",ph:"жё парль рюс э жеоржье́н",ru:"Я говорю по-русски и по-грузински.",note:"et [э] = и. russe — русский, géorgien — грузинский, français [франсэ́] — французский.",tiles:["Je","parle","russe","et","géorgien."]},
-{id:"enchante",b:3,fr:"Enchant{é|ée} !",ph:"аншанте́",ru:"Очень приятно!",note:"Говорят при знакомстве. Мужчина пишет Enchanté, женщина — Enchantée. Звучит одинаково."},
-{id:"comment",b:4,fr:"Comment vous appelez-vous ?",ph:"кома́н ву запле́ ву",ru:"Как вас зовут?",note:"Этот вопрос тебе зададут в мэрии, у врача и на экзамене.",tiles:["Comment","vous","appelez-vous ?"]},
-{id:"habitez",b:4,fr:"Vous habitez où ?",ph:"ву забите́ у",ru:"Где вы живёте?",note:"où [у] = где. Ответ: J'habite à Valence.",tiles:["Vous","habitez","où ?"]},
-{id:"venez",b:4,fr:"Vous venez d'où ?",ph:"ву вёне́ ду",ru:"Откуда вы?",note:"d'où [ду] = откуда. Ответ: Je viens de Géorgie.",tiles:["Vous","venez","d'où ?"]},
-{id:"comprends",b:5,fr:"Je ne comprends pas.",ph:"жё нё компра́н па",ru:"Я не понимаю.",note:"Не бойся это говорить — французы объяснят ещё раз.",tiles:["Je","ne","comprends","pas."]},
-{id:"repeter",b:5,fr:"Vous pouvez répéter, s'il vous plaît ?",ph:"ву пуве́ репете́, силь ву пле",ru:"Повторите, пожалуйста.",note:"Это можно сказать и на экзамене — это нормально.",tiles:["Vous","pouvez","répéter,","s'il","vous","plaît ?"]},
-{id:"lentement",b:5,fr:"Lentement, s'il vous plaît.",ph:"лантма́н, силь ву пле",ru:"Медленнее, пожалуйста.",note:"Если говорят слишком быстро.",tiles:["Lentement,","s'il","vous","plaît."]}
-];
-const GAPS=[
-{item:"bonjour",t:"Bon___ !",ru:"Добрый день!",a:"jour",o:["soir","revoir"]},
-{item:"bonsoir",t:"Bon___ !",ru:"Добрый вечер!",a:"soir",o:["jour","revoir"]},
-{item:"aurevoir",t:"Au ___ !",ru:"До свидания!",a:"revoir",o:["soir","jour"]},
-{item:"madame",t:"Bonjour ___ !",ru:"Здравствуйте! (женщине)",a:"Madame",o:["Monsieur"]},
-{item:"monsieur",t:"Bonjour ___ !",ru:"Здравствуйте! (мужчине)",a:"Monsieur",o:["Madame"]},
-{item:"svp",t:"S'il vous ___.",ru:"Пожалуйста.",a:"plaît",o:["pas","où"]},
-{item:"ouimerci",t:"___, merci.",ru:"Да, спасибо.",a:"Oui",o:["Non","Où"]},
-{item:"nonmerci",t:"___, merci.",ru:"Нет, спасибо.",a:"Non",o:["Oui","Nom"]},
-{item:"appelle",t:"___ m'appelle {name}.",ru:"Меня зовут {nameRu}.",a:"Je",o:["J'","Vous"]},
-{item:"appelle",t:"Je ___ {name}.",ru:"Меня зовут {nameRu}.",a:"m'appelle",o:["habite","parle"]},
-{item:"habite",t:"J'habite ___ Valence.",ru:"Я живу в Валансе.",a:"à",o:["de","et"]},
-{item:"habite",t:"___ habite à Valence.",ru:"Я живу в Валансе.",a:"J'",o:["Je","Vous"]},
-{item:"viens",t:"Je viens ___ Géorgie.",ru:"Я из Грузии.",a:"de",o:["à","et"]},
-{item:"viens",t:"Je ___ de Géorgie.",ru:"Я из Грузии.",a:"viens",o:["parle","habite"]},
-{item:"parle",t:"Je ___ russe et géorgien.",ru:"Я говорю по-русски и по-грузински.",a:"parle",o:["viens","habite"]},
-{item:"parle",t:"Je parle russe ___ géorgien.",ru:"Я говорю по-русски и по-грузински.",a:"et",o:["de","à"]},
-{item:"enchante",t:"Monsieur : ___",ru:"Мужчина пишет «Очень приятно!»",a:"Enchanté !",o:["Enchantée !"]},
-{item:"enchante",t:"Madame : ___",ru:"Женщина пишет «Очень приятно!»",a:"Enchantée !",o:["Enchanté !"]},
-{item:"comment",t:"Comment vous ___-vous ?",ru:"Как вас зовут?",a:"appelez",o:["habitez","venez"]},
-{item:"habitez",t:"Vous habitez ___ ?",ru:"Где вы живёте?",a:"où",o:["de","et"]},
-{item:"venez",t:"Vous venez ___ ?",ru:"Откуда вы?",a:"d'où",o:["où","à"]},
-{item:"comprends",t:"Je ne comprends ___.",ru:"Я не понимаю.",a:"pas",o:["où","et"]},
-{item:"repeter",t:"Vous pouvez ___, s'il vous plaît ?",ru:"Повторите, пожалуйста.",a:"répéter",o:["habiter","venir"]},
-{item:"lentement",t:"___, s'il vous plaît.",ru:"Медленнее, пожалуйста.",a:"Lentement",o:["Merci","Bonsoir"]}
-];
-const SIT=[
-{item:"bonjour",sc:"Утро. Ты встречаешь соседа на лестнице. Что ты скажешь?",a:"Bonjour !",o:["Bonsoir !","Au revoir !"],ex:"Утром и днём — Bonjour."},
-{item:"bonsoir",sc:"Вечер, 20:00. Ты приходишь в гости к соседу. Что ты скажешь?",a:"Bonsoir !",o:["Au revoir !","Merci !"],ex:"Вечером — Bonsoir."},
-{item:"aurevoir",sc:"Ты выходишь из магазина. Что ты скажешь?",a:"Au revoir !",o:["Bonjour !","Enchant{é|ée} !"],ex:"Когда уходим — Au revoir."},
-{item:"madame",sc:"Утро. Ты входишь в булочную. Продавец — женщина. Что ты скажешь?",a:"Bonjour Madame !",o:["Bonsoir Madame !","Au revoir Madame !"],ex:"Утром — Bonjour. К женщине — Madame."},
-{item:"monsieur",sc:"Утро. В аптеке тебя встречает мужчина. Что ты скажешь?",a:"Bonjour Monsieur !",o:["Bonjour Madame !","Au revoir Monsieur !"],ex:"К мужчине — Monsieur."},
-{item:"merci",sc:"Продавщица даёт тебе хлеб. Что ты скажешь?",a:"Merci !",o:["Bonsoir !","Je ne comprends pas."],ex:"Когда тебе что-то дают — Merci."},
-{item:"svp",sc:"Ты просишь хлеб в булочной: «Une baguette, …»",a:"s'il vous plaît.",o:["au revoir.","je ne comprends pas."],ex:"Когда просим — s'il vous plaît."},
-{item:"ouimerci",sc:"Тебе предлагают кофе. Ты хочешь кофе.",line:"Un café ?",a:"Oui, merci.",o:["Non, merci.","Au revoir !"],ex:"Хочешь — Oui, merci."},
-{item:"nonmerci",sc:"В магазине тебе предлагают пакет. Тебе он не нужен.",line:"Un sac ?",a:"Non, merci.",o:["Oui, merci.","Bonsoir !"],ex:"Не хочешь — Non, merci. Это вежливо."},
-{item:"appelle",sc:"В мэрии сотрудница спрашивает тебя:",line:"Comment vous appelez-vous ?",a:"Je m'appelle {name}.",o:["J'habite à Valence.","Je viens de Géorgie."],ex:"Comment vous appelez-vous ? = Как вас зовут?"},
-{item:"habite",sc:"У врача тебя спрашивают:",line:"Vous habitez où ?",a:"J'habite à Valence.",o:["Je m'appelle {name}.","Je parle russe et géorgien."],ex:"Vous habitez où ? = Где вы живёте?"},
-{item:"viens",sc:"Новая соседка спрашивает тебя:",line:"Vous venez d'où ?",a:"Je viens de Géorgie.",o:["J'habite à Valence.","Merci !"],ex:"Vous venez d'où ? = Откуда вы?"},
-{item:"parle",sc:"Тебя спрашивают, какие языки ты знаешь:",line:"Vous parlez quelles langues ?",a:"Je parle russe et géorgien.",o:["Je viens de Géorgie.","Je m'appelle {name}."],ex:"langues [ланг] = языки."},
-{item:"enchante",sc:"Ты знакомишься с женщиной. Она говорит:",line:"Je m'appelle Sophie. Enchantée !",a:"Enchant{é|ée} !",o:["Enchant{ée|é} !","Au revoir !"],ex:"Ты — {мужчина|женщина}, поэтому пишешь Enchant{é|ée}."},
-{item:"comment",sc:"Ты хочешь узнать, как зовут человека. Что ты спросишь?",a:"Comment vous appelez-vous ?",o:["Vous habitez où ?","Vous venez d'où ?"],ex:"Comment vous appelez-vous ? = Как вас зовут?"},
-{item:"habitez",sc:"Ты хочешь узнать, где живёт человек. Что ты спросишь?",a:"Vous habitez où ?",o:["Vous venez d'où ?","Comment vous appelez-vous ?"],ex:"où = где."},
-{item:"venez",sc:"Ты хочешь узнать, откуда человек. Что ты спросишь?",a:"Vous venez d'où ?",o:["Vous habitez où ?","Je ne comprends pas."],ex:"d'où = откуда."},
-{item:"comprends",sc:"Врач говорит очень быстро, и ты ничего не {понял|поняла}. Что ты скажешь?",line:"Vous avez votre carte Vitale ?",a:"Je ne comprends pas.",o:["Enchant{é|ée} !","Bonsoir !"],ex:"Je ne comprends pas = Я не понимаю."},
-{item:"repeter",sc:"Ты не {расслышал|расслышала}. Попроси повторить:",a:"Vous pouvez répéter, s'il vous plaît ?",o:["Je m'appelle {name}.","Au revoir !"],ex:"répéter = повторить."},
-{item:"lentement",sc:"Человек говорит слишком быстро. Попроси говорить медленнее:",a:"Lentement, s'il vous plaît.",o:["Oui, merci.","Bonjour Monsieur !"],ex:"Lentement = медленно."}
-];
-const TYPE=[
-{item:"bonjour",fr:"Bonjour",ph:"бонжу́р",ru:"Здравствуйте / Добрый день"},
-{item:"bonsoir",fr:"Bonsoir",ph:"бонсуа́р",ru:"Добрый вечер"},
-{item:"aurevoir",fr:"Au revoir",ph:"о рёвуа́р",ru:"До свидания"},
-{item:"merci",fr:"Merci",ph:"мерси́",ru:"Спасибо"},
-{item:"madame",fr:"Madame",ph:"мада́м",ru:"мадам (к женщине)"},
-{item:"monsieur",fr:"Monsieur",ph:"мёсьё",ru:"месье (к мужчине)"},
-{item:"ouimerci",fr:"Oui",ph:"уи",ru:"Да"},
-{item:"nonmerci",fr:"Non",ph:"нон",ru:"Нет"},
-{item:"viens",fr:"Géorgie",ph:"жеоржи́",ru:"Грузия"},
-{item:"habite",fr:"Valence",ph:"вала́нс",ru:"Валанс"}
-];
-const READ=[["ou","у","vous","ву"],["oi","уа","bonsoir","бонсуа́р"],["au","о","au revoir","о рёвуа́р"],["an, en","«ан» в нос","lentement","лантма́н"],["on","«он» в нос","non","нон"],["é","э","répéter","репете́"],["u","ю","russe","рюс"],["ch","ш","enchanté","аншанте́"],["h","не читается","habite","аби́т"],["je, de, ne","короткое «ё»","je","жё"]];
-const DIAL=[
-{w:"L'employé",fr:"Bonjour Madame !",ru:"Здравствуйте!",p:.8},
-{w:"Nino",fr:"Bonjour Monsieur !",ru:"Здравствуйте!",p:1.25},
-{w:"L'employé",fr:"Comment vous appelez-vous ?",ru:"Как вас зовут?",p:.8},
-{w:"Nino",fr:"Je m'appelle Nino.",ru:"Меня зовут Нино.",p:1.25},
-{w:"L'employé",fr:"Vous venez d'où ?",ru:"Откуда вы?",p:.8},
-{w:"Nino",fr:"Je viens de Géorgie.",ru:"Я из Грузии.",p:1.25},
-{w:"L'employé",fr:"Et vous habitez où ?",ru:"А где вы живёте?",p:.8},
-{w:"Nino",fr:"J'habite à Valence.",ru:"Я живу в Валансе.",p:1.25},
-{w:"L'employé",fr:"Merci Madame. Au revoir !",ru:"Спасибо. До свидания!",p:.8},
-{w:"Nino",fr:"Au revoir Monsieur !",ru:"До свидания!",p:1.25}
-];
-const DQ=[
-{q:"Как зовут женщину?",a:"Нино",o:["Софи","Мари"]},
-{q:"Откуда она?",a:"Из Грузии",o:["Из России","Из Франции"]},
-{q:"Где она живёт?",a:"В Валансе",o:["В Париже","В Лионе"]},
-{q:"Что она говорит в конце?",a:"До свидания",o:["Спасибо","Добрый вечер"]}
-];
-const ABOUT=["Bonjour !","Je m'appelle {name}.","J'habite à Valence.","Je viens de Géorgie.","Je parle russe et géorgien."];
-const OQ=[
-{q:"Comment vous appelez-vous ?",ru:"Как вас зовут?",a:"Je m'appelle {name}."},
-{q:"Vous habitez où ?",ru:"Где вы живёте?",a:"J'habite à Valence."},
-{q:"Vous venez d'où ?",ru:"Откуда вы?",a:"Je viens de Géorgie."},
-{q:"Vous parlez quelles langues ?",ru:"Какие языки вы знаете?",a:"Je parle russe et géorgien."}
-];
+/* ---------- lessons ----------
+   Each lesson's content is in its own file (lessons/lesson-NN.js), loaded before this script.
+   Phrase ids are unique across lessons, so GAPS, SIT and TYPE are searched by phrase. A lesson's
+   steps and tasks keep the names lesson 1 was saved with ("paper"); later lessons add their number
+   ("paper2"), so the grow-only "seen" keys of older progress keep their meaning. */
+const LESSONS=(window.LESSONS||[]).slice().sort((a,b)=>a.n-b.n);
+for(const l of LESSONS)for(const x of l.items)x.L=l.n;
+const ITEMS=LESSONS.flatMap(l=>l.items),GAPS=LESSONS.flatMap(l=>l.gaps||[]),SIT=LESSONS.flatMap(l=>l.sit||[]),TYPE=LESSONS.flatMap(l=>l.type||[]);
+const LES=n=>LESSONS.find(l=>l.n===n)||LESSONS[0];
+const stepKey=(k,n)=>n>1?k+n:k;
+const ruleKey=(n,r)=>n>1?"rule"+n+"_"+r:"rule"+r;
+/* The next lesson opens after a 100% lesson test (D17): lessons 1..openN() are open on every phone. */
+const passed=(p,n)=>!!p.seen["test"+n];
+function openN(p){p=p||ps();let n=1;while(n<LESSONS.length&&passed(p,n))n++;return n;}
+const openItems=p=>{const n=openN(p);return ITEMS.filter(x=>x.L<=n);};
+let VL=1; // the lesson shown on the material screens
+const aboutOf=l=>LES(l).about.map(t=>P(t)).filter(t=>t.trim());
 
 /* ---------- sound ---------- */
 const hasTTS=typeof window!=="undefined"&&"speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
@@ -575,7 +585,7 @@ const ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h4l5 4.
 const ICON1='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h4l5 4.5v-14L7 9.5z" fill="currentColor"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 let SAY=[];
 const reg=(text,slow)=>SAY.push({text,slow:!!slow})-1;
-function sb(text,label,slow,cls){const i=reg(text,slow);return `<button class="sbtn ${cls||""}" data-a="say" data-i="${i}"${label?"":` aria-label="${slow?"Медленно":"Слушать"}"`}>${slow?ICON1:ICON}${label?`<span>${esc(label)}</span>`:""}</button>`;}
+function sb(text,label,slow,cls){const i=reg(text,slow);return `<button class="sbtn ${cls||""}" data-a="say" data-i="${i}"${label?"":` aria-label="${slow?T("Медленно","ნელა"):T("Слушать","მოსმენა")}"`}>${slow?ICON1:ICON}${label?`<span>${esc(label)}</span>`:""}</button>`;}
 
 /* ---------- tools ---------- */
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -583,10 +593,29 @@ const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 const item=id=>ITEMS.find(x=>x.id===id);
 const sc=id=>ps().s[id]||0;
 const stars=s=>s>=4?3:s>=2?2:s>=1?1:0;
-const dots=n=>`<span class="dots" aria-label="${n} из 3">${[0,1,2].map(k=>`<i class="${k<n?"on":""}"></i>`).join("")}</span>`;
-const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"");
+const dots=n=>`<span class="dots" aria-label="${T(n+" из 3",n+" 3‑დან")}">${[0,1,2].map(k=>`<i class="${k<n?"on":""}"></i>`).join("")}</span>`;
+/* Numbers in typed answers: digits become French words, so «J'ai 56 ans» and «J'ai cinquante-six ans» are both
+   right and «J'ai 20 ans» or «J'ai ans» are not. Plural «vingts»/«cents» and hyphens or spaces do not count. */
+const NUM_U=["zéro","un","deux","trois","quatre","cinq","six","sept","huit","neuf","dix","onze","douze","treize","quatorze","quinze","seize"];
+function frNum(n){if(n<17)return NUM_U[n];if(n<20)return "dix-"+NUM_U[n-10];
+if(n<70){const t=["","","vingt","trente","quarante","cinquante","soixante"][Math.floor(n/10)],u=n%10;return u===0?t:u===1?t+" et un":t+"-"+NUM_U[u];}
+if(n<80)return n===71?"soixante et onze":"soixante-"+frNum(n-60);
+if(n<100)return n===80?"quatre-vingt":"quatre-vingt-"+frNum(n-80);
+if(n<1000){const h=Math.floor(n/100),r=n%100;return (h>1?NUM_U[h]+" ":"")+"cent"+(r?" "+frNum(r):"");}
+if(n<1e6){const k=Math.floor(n/1000),r=n%1000;return (k>1?frNum(k)+" ":"")+"mille"+(r?" "+frNum(r):"");}
+return String(n);}
+const numWords=s=>String(s).toLowerCase().replace(/\d+/g,d=>" "+frNum(+d)+" ").replace(/\b(vingt|cent)s\b/g,"$1");
+const norm=s=>numWords(s).normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z]/g,"");
+/* Cyrillic letters that look like Latin ones, mapped by shape (never by sound), only when an
+   answer mixes both alphabets (a Cyrillic «О» in «Оui»). */
+const LOOK={"а":"a","е":"e","о":"o","р":"p","с":"c","х":"x","у":"y","А":"A","Е":"E","О":"O","Р":"P","С":"C","Х":"X","У":"Y"};
+const accents=s=>numWords(s).normalize("NFC").replace(/[^a-zà-ÿœæç]/g,"");
+/* A typed answer: "ru"/"ka" when it has only Russian or Georgian letters (not graded), else right or not. */
+function typedAnswer(v,ans){const cyr=/[\u0400-\u04FF]/.test(v),geo=/[\u10A0-\u10FF]/.test(v),lat=/[a-z]/i.test(v);
+if((cyr||geo)&&!lat)return {kbd:geo?"ka":"ru"};
+const f=lat&&cyr?v.replace(/[аеорсхуАЕОРСХУ]/g,c=>LOOK[c]):v,right=norm(f)===norm(ans);return {right,accent:right&&accents(f)!==accents(ans)};}
 const hintOf=w=>w.split("").map((c,i)=>c===" "?"  ":(i===0?c:"_")).join(" ");
-const mastered=()=>ITEMS.filter(x=>sc(x.id)>=LEARNED).length;
+const mastered=l=>LES(l||VL).items.filter(x=>sc(x.id)>=LEARNED).length;
 function markDay(){const k=today(),p=ps();if(!p.days.includes(k)){p.days.push(k);p.days.sort();}}
 const mk=(right,wrong)=>shuffle([{t:right,ok:true}].concat(wrong.map(t=>({t,ok:false}))));
 const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c;};
@@ -597,9 +626,11 @@ const dayNo=()=>Math.floor(Date.parse(today()+"T00:00:00Z")/DAY_MS);
    The score s (0-5) is the box; t is the time of the last change. A phrase is due
    DAYS[s] calendar days after the day of t (not hours: someone who studies at the same
    time every day must meet yesterday's phrases today). A right answer moves it up one
-   box only when it was due, so a phrase climbs at most one box a day. A mistake sends it
-   back to box 1 at most (classic Leitner): due again tomorrow, or today from box 0-1,
-   and no longer "learned". "Learned" (s >= 4) means: still remembered after a week. */
+   box only when it was due, so a phrase climbs at most one box a day. A mistake on a due
+   phrase sends it back to box 1 at most (classic Leitner): due again tomorrow, or today from
+   box 0-1, and no longer "learned". A mistake on a phrase that was not due (extra rounds,
+   practice) changes nothing: it is checked again on its own day (2026-12-02).
+   "Learned" (s >= 4) means: still remembered after a week. */
 const DAY_MS=864e5,DAYS=[0,1,3,7,14,30],LEARNED=4,WEEK_GOAL=5,A2_HOURS=190;
 const isNew=(p,id)=>!own(p.s,id);
 const dueAt=(p,id)=>(p.t[id]||0)+DAYS[Math.min(5,p.s[id]||0)]*DAY_MS;
@@ -612,7 +643,7 @@ const studySec=p=>{let s=0;for(const d of Object.keys(p.log))for(const dev of Ob
 function logAnswer(right){fromDisk();const p=ps(),c=logToday(p);c.n++;if(right)c.ok++;markDay();touch();}
 function grade(id,right,game){fromDisk();const p=ps(),s=p.s[id]||0;
 /* A phrase met for the first time outside its intro card starts in box 0, even after a lucky guess. */
-if(!game){if(isNew(p,id)){p.s[id]=0;p.t[id]=stamp(p,id);}else if(right){if(isDue(p,id)){p.s[id]=Math.min(5,s+1);p.t[id]=stamp(p,id);}}else{p.s[id]=Math.max(0,Math.min(s-1,1));p.t[id]=stamp(p,id);}}
+if(!game){if(isNew(p,id)){p.s[id]=0;p.t[id]=stamp(p,id);}else if(right){if(isDue(p,id)){p.s[id]=Math.min(5,s+1);p.t[id]=stamp(p,id);}}else if(isDue(p,id)){p.s[id]=Math.max(0,Math.min(s-1,1));p.t[id]=stamp(p,id);}}
 bankTime(true);const c=logToday(p);c.n++;if(right)c.ok++;markDay();touch();}
 
 /* ---------- active study time ----------
@@ -634,73 +665,92 @@ const EASY=["fr_ru","listen_fr","situation"],MID=["ru_fr","gap","listen_ru"],HAR
 const avail=(it,t)=>t==="situation"?SIT.some(x=>x.item===it.id):t==="gap"?GAPS.some(x=>x.item===it.id):t==="type"?TYPE.some(x=>x.item===it.id):t==="order"?!!it.tiles:true;
 function typesFor(it){const s=sc(it.id);let pool=EASY.slice();if(s>=1)pool=pool.concat(MID);if(s>=2)pool=pool.concat(HARD);return pool.filter(t=>avail(it,t));}
 function distract(it,field,n){
-const ok=ITEMS.filter(x=>x.id!==it.id&&!(it.no||[]).includes(x.id)&&!(x.no||[]).includes(it.id));
-const pref=shuffle(ok.filter(x=>x.b===it.b)).concat(shuffle(ok.filter(x=>x.b!==it.b)));
-const out=[],seen=new Set([P(it[field])]);
-for(const x of pref){const v=P(x[field]);if(!seen.has(v)){seen.add(v);out.push(v);}if(out.length>=n)break;}
+const ok=ITEMS.filter(x=>x.L<=Math.max(it.L,openN())&&x.id!==it.id&&!(it.no||[]).includes(x.id)&&!(x.no||[]).includes(it.id));
+const pref=shuffle(ok.filter(x=>x.L===it.L&&x.b===it.b)).concat(shuffle(ok.filter(x=>x.L===it.L&&x.b!==it.b)),shuffle(ok.filter(x=>x.L!==it.L)));
+/* Translations come in both languages: a choice must differ from the others in each of them. */
+const val=x=>field==="ru"?RW(x):P(x[field]),keys=v=>typeof v==="object"?[v.ru,v.ka]:[v];
+const out=[],seen=new Set(keys(val(it)));
+for(const x of pref){const v=val(x),ks=keys(v);if(!ks.some(k=>seen.has(k))){ks.forEach(k=>seen.add(k));out.push(v);}if(out.length>=n)break;}
 return out;}
-function shuffleDiff(a){let r=a;for(let k=0;k<10;k++){r=shuffle(a);if(r.join(" ")!==a.join(" "))break;}return r;}
+function shuffleDiff(a){let r=a;for(let k=0;k<10;k++){r=shuffle(a);if(r.join(" ")!==a.join(" "))return r;}return a.length>1?a.slice(1).concat(a[0]):r;}
 function makeEx(it,type){
-const fr=P(it.fr),ru=P(it.ru),ph=P(it.ph);const e={type,id:it.id,fr,ru,ph,sayText:fr,sel:[],done:false};
-if(type==="listen_fr")return Object.assign(e,{q:"Послушай. Какую фразу ты слышишь?",audio:fr,opts:mk(fr,distract(it,"fr",2))});
-if(type==="listen_ru")return Object.assign(e,{q:"Послушай. Что это значит?",audio:fr,opts:mk(ru,distract(it,"ru",2))});
-if(type==="fr_ru")return Object.assign(e,{q:"Что это значит?",show:fr,opts:mk(ru,distract(it,"ru",2))});
-if(type==="ru_fr")return Object.assign(e,{q:"Как сказать по-французски?",show:ru,opts:mk(fr,distract(it,"fr",2))});
-if(type==="order"){const t=it.tiles.map(P);return Object.assign(e,{q:"Собери фразу из слов",show:ru,answer:t,tiles:shuffleDiff(t)});}
-if(type==="gap"){const g=rnd(GAPS.filter(x=>x.item===it.id));return Object.assign(e,{q:"Вставь пропущенное слово",gap:P(g.t),show:P(g.ru),opts:mk(P(g.a),g.o.map(P))});}
-if(type==="situation"){const s=rnd(SIT.filter(x=>x.item===it.id));const a=P(s.a);return Object.assign(e,{q:"Что сказать?",scen:P(s.sc),line:s.line?P(s.line):null,opts:mk(a,s.o.map(P)),expl:P(s.ex||""),sayText:a});}
-if(type==="type"){const w=rnd(TYPE.filter(x=>x.item===it.id));return Object.assign(e,{q:"Напиши по-французски",show:P(w.ru),audio:w.fr,typeAns:w.fr,fr:w.fr,ph:w.ph,ru:P(w.ru),sayText:w.fr});}
+const fr=P(it.fr),ru=RW(it),ph=P(it.ph);const e={type,id:it.id,fr,ru,ph,sayText:fr,sel:[],done:false};
+if(type==="listen_fr")return Object.assign(e,{q:tw("Послушай. Какую фразу ты слышишь?","მოუსმინე. რომელი ფრაზა გესმის?"),audio:fr,opts:mk(fr,distract(it,"fr",2))});
+if(type==="listen_ru")return Object.assign(e,{q:tw("Послушай. Что это значит?","მოუსმინე. რას ნიშნავს ეს?"),audio:fr,opts:mk(ru,distract(it,"ru",2))});
+if(type==="fr_ru")return Object.assign(e,{q:tw("Что это значит?","რას ნიშნავს ეს?"),show:fr,opts:mk(ru,distract(it,"ru",2))});
+if(type==="ru_fr")return Object.assign(e,{q:tw("Как сказать по-французски?","როგორ ითქმის ფრანგულად?"),show:ru,opts:mk(fr,distract(it,"fr",2))});
+if(type==="order"){const t=it.tiles.map(P);return Object.assign(e,{q:tw("Собери фразу из слов","ააწყე ფრაზა სიტყვებისგან"),show:ru,answer:t,tiles:shuffleDiff(t)});}
+if(type==="gap"){const g=rnd(GAPS.filter(x=>x.item===it.id));return Object.assign(e,{q:tw("Вставь пропущенное слово","ჩასვი გამოტოვებული სიტყვა"),gap:P(g.t),show:RW(g),opts:mk(P(g.a),g.o.map(P))});}
+if(type==="situation"){const s=rnd(SIT.filter(x=>x.item===it.id));const a=P(s.a);return Object.assign(e,{q:tw("Что сказать?","რა ვთქვა?"),scen:RW(s,"sc"),line:s.line?P(s.line):null,opts:mk(a,s.o.map(P)),expl:s.ex?RW(s,"ex"):"",sayText:a});}
+if(type==="type"){const w=rnd(TYPE.filter(x=>x.item===it.id)),wf=P(w.fr);return Object.assign(e,{q:tw("Напиши по-французски","დაწერე ფრანგულად"),show:RW(w),audio:wf,typeAns:wf,fr:wf,ph:P(w.ph),ru:RW(w),sayText:wf});}
+/* The whole phrase, typed (lesson test). */
+if(type==="write")return Object.assign(e,{type:"type",full:1,q:canHear()?tw("Послушай и напиши всю фразу по-французски","მოუსმინე და დაწერე მთელი ფრაზა ფრანგულად"):tw("Напиши всю фразу по-французски","დაწერე მთელი ფრაზა ფრანგულად"),show:ru,audio:fr,typeAns:fr});
 return e;}
-/* 12 phrases of one block for the "exercises by block" practice (weaker phrases more often). */
-function buildQueue(blk,n){
-const inB=blk?ITEMS.filter(x=>x.b===blk):ITEMS.slice();
-const others=blk?ITEMS.filter(x=>x.b!==blk&&(x.b<blk||sc(x.id)>0)):[];
-const w=x=>6-Math.min(5,sc(x.id));
-const pickW=arr=>{let tot=0;for(const x of arr)tot+=w(x);let r=Math.random()*tot;for(const x of arr){r-=w(x);if(r<=0)return x;}return arr[arr.length-1];};
-let out=(blk&&inB.length<=n)?inB.slice():[];
-while(out.length<n){const src=(others.length&&Math.random()<.3)?others:inB;out.push(pickW(src));}
-out=shuffle(out);
-for(let i=1;i<out.length;i++){if(out[i].id===out[i-1].id){for(let j=i+1;j<out.length;j++){if(out[j].id!==out[i-1].id){[out[i],out[j]]=[out[j],out[i]];break;}}}}
-return out.map(x=>x.id);}
-
 /* ---------- rules (the "why" cards) ---------- */
-const exl=(fr,ru)=>`<div class="exl">${sb(fr,"",false,"mini")}<div><b lang="fr">${esc(fr)}</b><span>${esc(ru)}</span></div></div>`;
-const RULES=[
-{n:1,ru:"«Я» говорим всегда",html:()=>`<p>По-русски можно сказать «Живу в Валансе», и без «я» всё понятно. По-французски так нельзя: в начале всегда стоит маленькое слово <b class="frc">je</b> [жё] — «я».</p>${exl("Je parle russe.","Я говорю по-русски.")}${exl("Je viens de Géorgie.","Я из Грузии.")}`},
-{n:2,ru:"je + гласная = j'",html:()=>`<p>Если следующее слово начинается с <b>a, e, i, o, u</b> или с <b>h</b>, то <b class="frc">je</b> теряет свою букву «e» и прилипает к слову. Так легче произносить.</p><p class="frm"><span class="frc">je + habite</span> → <b class="frc">j'habite</b> [жаби́т]</p>${exl("J'habite à Valence.","Я живу в Валансе.")}<p>Буква <b>h</b> во французском никогда не читается.</p>`},
-{n:3,ru:"à — где, de — откуда",html:()=>`<p>Это маленькие слова, как русские «в» и «из». <b class="frc">à</b> ставим перед названием города.</p>${exl("J'habite à Valence.","Я живу в Валансе. (где?)")}${exl("Je viens de Géorgie.","Я из Грузии. (откуда?)")}`},
-{n:4,ru:"Мужчина и женщина",html:()=>`<p>По-русски мужчина говорит «рад», а женщина — «рада». Во французском похоже: женщина пишет в конце лишнюю букву <b>-e</b>. Но звучит одинаково!</p><div class="mf"><div><small>Мужчина пишет</small><b class="frc" lang="fr">Enchanté !</b></div><div><small>Женщина пишет</small><b class="frc" lang="fr">Enchantée !</b></div></div><p>К женщине обращаемся <b class="frc">Madame</b>, к мужчине — <b class="frc">Monsieur</b>.</p>`},
-{n:5,ru:"Как читать",html:()=>`<p>Французы пишут не так, как говорят. Эти сочетания букв есть почти в каждой фразе:</p><div class="rd">${READ.map(r=>`<div class="rdr"><b class="frc">${esc(r[0])}</b><span>→ ${esc(r[1])}</span>${sb(r[2],r[2]+" ["+r[3]+"]",false,"chip")}</div>`).join("")}</div><p><b>«В нос»:</b> скажи «ан» или «он», но не договаривай «н» — воздух идёт через нос.</p><p><b>Последняя буква часто молчит:</b> vous [ву], comment [кома́н], pas [па].</p><p><b>Ударение всегда на последнем слоге:</b> merci — мерси́, bonjour — бонжу́р.</p>`}
-];
-/* The first time one of these phrases is met, its rule card comes just before it. */
-const RULE_FOR={madame:4,merci:5,appelle:1,habite:2,viens:3,enchante:4};
+const exl=(fr,ru)=>{const phrase=P(fr);return `<div class="exl">${sb(phrase,"",false,"mini")}<div><b lang="fr">${esc(phrase)}</b><span>${esc(P(ru))}</span></div></div>`;};
+/* Helpers the lesson files use in their rule cards (the lesson files are outside this block). */
+window.LH={T,KA,esc,sb,exl};
 
 /* ---------- the daily session ----------
    One button starts a guided session of five stops. Each stop builds its cards when it
    starts, so it always uses the latest progress. Cards are plain data, so a session can
    be paused and resumed the same day ("Пауза" / "Продолжить"). */
-const STOPS=[{k:"hello",ru:"Bonjour"},{k:"review",ru:"Повторение"},{k:"new",ru:"Новое"},{k:"game",ru:"Игра"},{k:"task",ru:"Задание"}];
-const RUN_KEY="lecon-fr-run";
+/* Order (2026-12-02, review #8): the exam task comes before the game, so a short day
+   never loses it; the task cannot be skipped, only paused until the end of the day. */
+const STOPS=[{k:"hello",ru:"Bonjour",ka:"Bonjour"},{k:"review",ru:"Повторение",ka:"გამეორება"},{k:"new",ru:"Новое",ka:"ახალი"},{k:"task",ru:"Задание",ka:"დავალება"},{k:"game",ru:"Игра",ka:"თამაში"}];
+/* One more round, as many times as the learner wants (2026-12-02): old phrases first,
+   then new ones (only when every phrase met so far was answered right at least once), then
+   everything mixed. Rounds are short and are not kept after a pause. */
+const ROUND=[{k:"review",ru:"Повторение",ka:"გამეორება"},{k:"new",ru:"Новое",ka:"ახალი"},{k:"mix",ru:"Вперемешку",ka:"ყველაფერი ერთად"}];
+const stopsOf=r=>r&&r.kind==="round"?ROUND:STOPS;
+/* A saved session from an older order of stops is not resumed (it would resume at the wrong stop). */
+const RUN_V=2,RUN_KEY="lecon-fr-run";
 let run=null;
-const runStore=()=>{const s=lsGet(RUN_KEY);return s&&typeof s==="object"?{p:s.p&&typeof s.p==="object"?s.p:{},done:s.done&&typeof s.done==="object"?s.done:{}}:{p:{},done:{}};};
-function loadRun(){const s=runStore().p[pid()];return s&&s.kind==="session"&&s.day===today()&&Array.isArray(s.q)&&s.si>=0&&s.si<STOPS.length?s:null;}
-function saveRun(){if(!run||run.kind!=="session"||run.finished)return;const s=runStore(),keep=Object.assign({},run),c=run.cur;delete keep.cur;delete keep.fresh;
+const runStore=()=>{const s=lsGet(RUN_KEY),o=k=>s&&s[k]&&typeof s[k]==="object"&&!Array.isArray(s[k])?s[k]:{};return {p:o("p"),done:o("done"),tk:o("tk"),test:o("test"),pend:o("pend")};};
+function loadRun(){const s=runStore().p[pid()];return s&&s.kind==="session"&&s.v===RUN_V&&s.day===today()&&Array.isArray(s.q)&&s.si>=0&&s.si<STOPS.length?s:null;}
+function saveRun(){if(!run||run.kind!=="session"||run.finished)return;const s=runStore(),keep=Object.assign({},run),c=run.cur;delete keep.cur;delete keep.fresh;delete keep.nudge;
 /* An answered card (or a finished game) is never asked again after a pause. */
 if(c&&(c.done||(c.k==="pairs"&&c.matched.length===c.left.length)))keep.i=run.i+1;
+/* A task left unfinished: the dialogue answers already given are kept, and the same task comes back in the next
+   session, even on another day (s.pend, cleared when the task is done). */
+if(c&&c.k==="task"){const t={t:c.t,l:c.l||1};if(c.t==="dialog"&&dlg&&dlg.l===t.l)t.dlg=keep.dlg={l:dlg.l,qs:dlg.qs,ans:dlg.ans};s.pend[run.pid]=t;}
 s.p[run.pid]=keep;lsSet(RUN_KEY,s);}
+function pendTask(){const t=runStore().pend[pid()];return t&&typeof t==="object"&&["paper","dialog","oral","explain"].includes(t.t)&&LESSONS.some(x=>x.n===t.l)&&(t.t!=="dialog"||canHear())?t:null;}
+function clearPend(){const s=runStore();delete s.pend[pid()];lsSet(RUN_KEY,s);}
 function closeRun(){const s=runStore();if(run&&run.kind==="session"){delete s.p[run.pid];s.done[run.pid]=run.day;}lsSet(RUN_KEY,s);}
 const doneToday=()=>runStore().done[pid()]===today();
-function newRun(kind,extra){run=Object.assign({kind,pid:pid(),day:today(),si:0,q:[],i:0,ok:0,n:0,retries:{},newIds:[],reviewed:[],sec:0,lastType:null,cur:null,fresh:false},extra||{});}
-function stopCards(k){const p=ps();
+/* When each task was last done on this phone (device only), so the task left longest comes first. */
+function taskDoneNow(t){const s=runStore(),m=s.tk[pid()]=s.tk[pid()]||{};m[t]=today();lsSet(RUN_KEY,s);}
+function newRun(kind,extra){run=Object.assign({kind,v:RUN_V,pid:pid(),day:today(),si:0,q:[],i:0,ok:0,n:0,retries:{},newIds:[],reviewed:[],sec:0,lastType:null,cur:null,fresh:false},extra||{});}
+const weakCount=p=>introduced(p).filter(x=>(p.s[x.id]||0)===0).length;
+const dueCount=p=>ITEMS.filter(x=>isDue(p,x.id)).length;
+/* Can a new phrase come now? Never while reviews pile up; in a round, only when every phrase
+   met so far was answered right at least once ("first make sure"). */
+function newAllowed(p,round){return openItems(p).some(x=>isNew(p,x.id))&&dueCount(p)<=15&&weakCount(p)<=(round?0:2);}
+/* The weakest met phrases that are not due, to fill a short review ("ask the old ones again"). */
+function weakest(p,n,skip){return shuffle(introduced(p).filter(x=>!isDue(p,x.id)&&!(skip||[]).includes(x.id))).sort((a,b)=>(p.s[a.id]||0)-(p.s[b.id]||0)).slice(0,n);}
+/* Exam tasks come only once their phrases are met (review #9). */
+const metAll=(p,ids)=>ids.every(id=>!isNew(p,id));
+const oqMet=(p,l)=>LES(l).oq.filter(q=>!isNew(p,q.item));
+/* The task comes from the newest lesson with phrases met; each lesson has its own three tasks. */
+function taskLesson(p){let l=openN(p);while(l>1&&!LES(l).items.some(x=>!isNew(p,x.id)))l--;return l;}
+function taskChoice(p){const l=taskLesson(p),ls=LES(l),ts=["paper"];if(canHear()&&metAll(p,ls.dialItems))ts.push("dialog");if(oqMet(p,l).length>=2)ts.push("oral");if(ls.med&&metAll(p,ls.med.items))ts.push("explain");
+const last=runStore().tk[pid()]||{},rank=t=>(p.seen[stepKey(t,l)]?"1":"0")+(last[stepKey(t,l)]||"");
+return {l,t:ts.slice().sort((a,b)=>rank(a)<rank(b)?-1:rank(a)>rank(b)?1:0)[0]};}
+function stopCards(k){const p=ps(),round=run.kind==="round";
 if(k==="hello")return [{k:"hello"}];
-if(k==="review"){const due=ITEMS.filter(x=>isDue(p,x.id)).sort((a,b)=>dueAt(p,a.id)-dueAt(p,b.id)||(p.s[a.id]||0)-(p.s[b.id]||0)).slice(0,15);
+if(k==="review"){let due=ITEMS.filter(x=>isDue(p,x.id)).sort((a,b)=>dueAt(p,a.id)-dueAt(p,b.id)||(p.s[a.id]||0)-(p.s[b.id]||0)).slice(0,15);
+if(round&&due.length<6)due=due.concat(weakest(p,6-due.length,due.map(x=>x.id)));
 run.reviewed=due.map(x=>x.id);return due.map(x=>({k:"ex",id:x.id}));}
-if(k==="new"){const weak=introduced(p).filter(x=>(p.s[x.id]||0)===0).length,dueLeft=ITEMS.filter(x=>isDue(p,x.id)).length;
-if(weak>2||dueLeft>15)return [];
-const fresh=ITEMS.filter(x=>isNew(p,x.id)).slice(0,run.reviewed.length>10?2:4);if(!fresh.length)return [];
-const out=[];for(const x of fresh){const r=RULE_FOR[x.id];out.push({k:"intro",id:x.id});if(r&&!p.seen["rule"+r]&&!out.some(c=>c.k==="rule"&&c.r===r))out.push({k:"rule",r});}
+if(k==="new"){if(!newAllowed(p,round))return [];
+const fresh=openItems(p).filter(x=>isNew(p,x.id)).slice(0,run.reviewed.length>10?2:4);if(!fresh.length)return [];
+const out=[];for(const x of fresh){const r=LES(x.L).ruleFor[x.id];out.push({k:"intro",id:x.id});if(r&&!p.seen[ruleKey(x.L,r)]&&!out.some(c=>c.k==="rule"&&c.r===r&&c.l===x.L))out.push({k:"rule",r,l:x.L});}
 for(let pass=0;pass<2;pass++)for(const x of fresh)out.push({k:"ex",id:x.id,easy:1});
 run.newIds=fresh.map(x=>x.id);return out;}
+if(k==="mix"){const known=introduced(p);if(!known.length)return [];const ids=run.newIds.slice();
+for(const x of shuffle(known).sort((a,b)=>(p.s[a.id]||0)-(p.s[b.id]||0)))if(ids.length<8&&!ids.includes(x.id))ids.push(x.id);
+const out=shuffle(ids);for(let i=1;i<out.length;i++)if(run.newIds.includes(out[i])&&run.newIds.includes(out[i-1])){const j=out.findIndex((y,k)=>k>i&&!run.newIds.includes(y));if(j>0)[out[i],out[j]]=[out[j],out[i]];}
+return out.map(id=>({k:"ex",id}));}
 if(k==="game"){const known=introduced(p),games=[];
 if(known.length>=4)games.push("pairs");if(known.length>=2&&canHear())games.push("listen");if(known.filter(x=>x.tiles).length>=3)games.push("build");
 /* Rotate by the number of study days, so days off do not freeze the rotation. */
@@ -708,36 +758,76 @@ if(!games.length)return [];const g=games[p.days.length%games.length];run.game=g;
 if(g==="pairs")return [{k:"pairs",ids:shuffle(known).slice(0,4).map(x=>x.id)}];
 if(g==="listen")return shuffle(known).slice(0,5).map(x=>({k:"ex",id:x.id,type:"listen_fr",g:1}));
 return shuffle(known.filter(x=>x.tiles)).slice(0,3).map(x=>({k:"ex",id:x.id,type:"order",g:1}));}
-if(k==="task"){const ts=canHear()?["dialog","paper","oral"]:["paper","oral"],todo=ts.filter(t=>!p.seen[t]),n=p.days.length;return [{k:"task",t:todo.length?todo[n%todo.length]:ts[n%ts.length]}];}
+if(k==="task"){const pt=pendTask();if(pt){if(pt.dlg)run.dlg=pt.dlg;return [{k:"task",t:pt.t,l:pt.l}];}const c=taskChoice(p);return [{k:"task",t:c.t,l:c.l}];}
 return [];}
-/* "Ещё 10 минут": due phrases first, then the weakest ones. */
-function extraCards(n){const p=ps();let pool=introduced(p);if(!pool.length)pool=ITEMS.filter(x=>x.b===1);
-const due=pool.filter(x=>isDue(p,x.id)).sort((a,b)=>dueAt(p,a.id)-dueAt(p,b.id));
-const rest=shuffle(pool.filter(x=>!isDue(p,x.id))).sort((a,b)=>(p.s[a.id]||0)-(p.s[b.id]||0));
-const ids=due.concat(rest).map(x=>x.id),out=[];for(let i=0;out.length<n&&ids.length;i++)out.push({k:"ex",id:ids[i%ids.length]});return out;}
+/* ---------- lesson test (D17) ----------
+   3 questions per phrase: hear → meaning, meaning → French, hear → write the phrase. Straight through,
+   like the exam: no feedback, no hints. Every right answer is kept on this phone (lecon-fr-run, "test"),
+   so leaving in the middle loses nothing; the missed phrases are trained ("fix"), then only the missed
+   questions are asked again, until none is left. The test never changes the boxes (like the games).
+   Passing sets seen.testN, which opens the next lesson on every phone. */
+const TQ=["h","m","w"];
+const testKeys=n=>LES(n).items.flatMap(x=>TQ.map(q=>x.id+"|"+q));
+function testOk(n){const t=runStore().test[pid()];return t&&t.n===n&&Array.isArray(t.ok)?t.ok.filter(k=>typeof k==="string"):[];}
+function testKeep(n,ok){const s=runStore();s.test[pid()]={n,ok};lsSet(RUN_KEY,s);}
+function testClear(){const s=runStore();delete s.test[pid()];lsSet(RUN_KEY,s);}
+const testLeft=n=>{const ok=testOk(n);return testKeys(n).filter(k=>!ok.includes(k));};
+function testReady(p){const n=openN(p);return !passed(p,n)&&LES(n).items.every(x=>!isNew(p,x.id));}
+const tqType=q=>q==="h"?"listen_ru":q==="m"?"ru_fr":"write";
+const testBtn=()=>T(`Тест урока ${openN()}`,`ტესტი: გაკვეთილი ${openN()}`);
+const testText=n=>LESSONS.some(l=>l.n===n+1)?T(`Все фразы урока ${n} уже знакомы. Ответь правильно на все вопросы теста — и откроется урок ${n+1}. Пробовать можно сколько угодно раз.`,`ამ გაკვეთილის ყველა ფრაზას უკვე იცნობ. ტესტის ყველა კითხვას სწორად უპასუხე — და გაიხსნება გაკვეთილი ${n+1}. ცდა შეგიძლია რამდენჯერაც გინდა.`):T(`Все фразы урока ${n} уже знакомы. Проверь себя: ответь правильно на все вопросы теста.`,`ამ გაკვეთილის ყველა ფრაზას უკვე იცნობ. შეამოწმე თავი: ტესტის ყველა კითხვას სწორად უპასუხე.`);
+/* Random order, never the same phrase twice in a row when it can be avoided. */
+function spread(keys){const id=k=>k.split("|")[0],out=shuffle(keys);for(let i=1;i<out.length;i++)if(id(out[i])===id(out[i-1])){const j=out.findIndex((y,k)=>k>i&&id(y)!==id(out[i-1]));if(j>0)[out[i],out[j]]=[out[j],out[i]];}return out;}
+function startTest(){const n=openN();if(!testReady(ps()))return;newRun("test",{l:n,back:"home"});
+run.q=spread(testLeft(n)).map(k=>{const [id,q]=k.split("|");return {k:"ex",id,type:tqType(q),tq:k,test:1};});enterCard();view="run";}
+function startFix(){const n=openN(),left=testLeft(n);if(!testReady(ps())||!left.length)return;newRun("fix",{l:n,back:"home"});
+const ids=[...new Set(left.map(k=>k.split("|")[0]))];
+run.q=ids.flatMap(id=>[{k:"intro",id,again:1}].concat(left.filter(k=>k.startsWith(id+"|")).map(k=>({k:"ex",id,type:tqType(k.split("|")[1])}))));enterCard();view="run";}
+function testCard(){const p=ps();if(!testReady(p)||mainBtn().m==="test")return "";const n=openN(p),left=testLeft(n).length,all=testKeys(n).length;
+return `<section class="card"><h2 class="h3">${esc(testBtn())}</h2><p>${esc(testText(n))}</p>${left<all?`<p class="tip">${esc(T(`Осталось вопросов: ${left} из ${all}`,`სულ ${all} კითხვაა. დარჩა ${left}.`))}</p>`:""}<button class="btn ghost go" data-a="start" data-m="test">${T("Начать тест","ტესტის დაწყება")}</button></section>`;}
 function startSession(){newRun("session");run.q=stopCards(STOPS[0].k);enterCard();saveRun();view="run";}
 function resumeSession(){const s=loadRun();if(!s){startSession();return;}run=Object.assign({},s,{cur:null,fresh:false});enterCard();view="run";}
-function startExtra(){newRun("extra",{back:"home"});run.q=extraCards(10);enterCard();view="run";}
-function startPractice(blk){const back=view==="done"&&run&&run.back?run.back:view;newRun("practice",{blk:+blk||0,back});run.q=buildQueue(run.blk,12).map(id=>({k:"ex",id}));enterCard();view="run";}
+function startRound(){newRun("round",{back:"home"});run.q=stopCards(ROUND[0].k);enterCard();view="run";}
+/* Practice by block uses only phrases already met: new phrases are always taught first, in a
+   session or a round, with their intro and rule cards (review #11). */
+function practicePool(blk){const p=ps(),met=introduced(p).filter(x=>x.L===VL);let pool=blk?met.filter(x=>x.b===blk):met;if(blk&&pool.length&&pool.length<4)pool=pool.concat(met.filter(x=>x.b!==blk&&x.b<blk));return pool;}
+function buildQueue(blk,n){const pool=practicePool(blk);if(!pool.length)return [];n=Math.min(n,pool.length*3);
+const w=x=>6-Math.min(5,sc(x.id));
+const pickW=arr=>{let tot=0;for(const x of arr)tot+=w(x);let r=Math.random()*tot;for(const x of arr){r-=w(x);if(r<=0)return x;}return arr[arr.length-1];};
+let out=pool.length<=n?pool.slice():[];
+while(out.length<n)out.push(pickW(pool));
+out=shuffle(out);
+for(let i=1;i<out.length;i++){if(out[i].id===out[i-1].id){for(let j=i+1;j<out.length;j++){if(out[j].id!==out[i-1].id){[out[i],out[j]]=[out[j],out[i]];break;}}}}
+return out.map(x=>x.id);}
+function startPractice(blk){const back=view==="done"&&run&&run.back?run.back:view,q=buildQueue(+blk||0,12);
+if(!q.length){toast(T("Этих фраз ещё не было. Они придут в занятии, с объяснением.","ეს ფრაზები ჯერ არ შეგხვედრია. მათ გაკვეთილზე გაეცნობი და ახსნასაც ნახავ."));return false;}
+newRun("practice",{blk:+blk||0,back});run.q=q.map(id=>({k:"ex",id}));enterCard();view="run";return true;}
 /* Show the card at run.i; at the end of a stop, build the next one (empty stops are skipped). */
 function enterCard(){
-while(run.i>=run.q.length){if(run.kind!=="session"){finish();return;}
-bankTime();run.si++;if(run.si>=STOPS.length){finish();return;}run.q=stopCards(STOPS[run.si].k);run.i=0;}
+while(run.i>=run.q.length){if(run.kind!=="session"&&run.kind!=="round"){finish();return;}
+const S=stopsOf(run);bankTime();run.si++;if(run.si>=S.length){finish();return;}run.q=stopCards(S[run.si].k);run.i=0;}
 run.cur=cardState(run.q[run.i]);run.fresh=true;}
 function cardState(c){
 if(c.k==="ex"){const it=item(c.id);let type=c.type;
 /* Without a working French voice, no exercise depends on listening. */
 if(type&&/^listen/.test(type)&&!canHear())type="fr_ru";
 if(!type){let ts=(c.easy?EASY.filter(t=>avail(it,t)):typesFor(it)).filter(t=>canHear()||!/^listen/.test(t));const alt=ts.filter(t=>t!==run.lastType);if(alt.length)ts=alt;type=rnd(ts);}
-run.lastType=type;const e=makeEx(it,type);e.g=!!c.g;return e;}
-if(c.k==="intro"){fromDisk();const p=ps();if(isNew(p,c.id)){p.s[c.id]=0;p.t[c.id]=stamp(p,c.id);markDay();touch();}return {k:"intro",id:c.id};}
-if(c.k==="rule"){seeOnce("rule"+c.r);return {k:"rule",r:c.r};}
+run.lastType=type;const e=makeEx(it,type);e.g=!!c.g;e.test=!!c.test;e.tq=c.tq;return e;}
+if(c.k==="intro"){fromDisk();const p=ps();if(isNew(p,c.id)){p.s[c.id]=0;p.t[c.id]=stamp(p,c.id);markDay();touch();}return {k:"intro",id:c.id,again:!!c.again};}
+if(c.k==="rule"){const l=c.l||1;seeOnce(ruleKey(l,c.r));return {k:"rule",r:c.r,l};}
 if(c.k==="pairs")return {k:"pairs",left:shuffle(c.ids),right:shuffle(c.ids),pl:null,pr:null,matched:[],miss:null};
-if(c.k==="task"){if(c.t==="dialog")dlg=newDlg();if(c.t==="paper"){dict=newDict(3);}rv=new Set();return {k:"task",t:c.t};}
+if(c.k==="task"){const l=c.l||1,sd=run.dlg;if(c.t==="dialog")dlg=sd&&sd.l===l&&Array.isArray(sd.qs)&&sd.qs.length===LES(l).dq.length&&sd.ans&&typeof sd.ans==="object"?Object.assign(newDlg(l),{qs:sd.qs,ans:Object.assign({},sd.ans)}):newDlg(l);rv=new Set();const o={k:"task",t:c.t,l};
+/* Paper: a dictation of 3 phrases already answered right; until then, or without a voice, copying (review #9, #13). */
+if(c.t==="paper"){const p=ps(),ok=introduced(p).filter(x=>(p.s[x.id]||0)>=1);if(canHear()&&ok.length>=3)dict=newDict(3,l);else o.copy=introduced(p).sort((a,b)=>(p.t[b.id]||0)-(p.t[a.id]||0)).slice(0,3).map(x=>x.id);}
+return o;}
 return {k:"hello",voice:null};}
-function finish(){bankTime();run.finished=true;if(run.kind==="session")closeRun();run.cur=null;view="done";chime(true);}
-const PRAISE=["Très bien ! Отлично!","Bravo ! Молодец!","Parfait ! Превосходно!","Super ! Здорово!"];
+function finish(){bankTime();run.finished=true;if(run.kind==="session")closeRun();
+if(run.kind==="test"&&!testLeft(run.l).length){fromDisk();ps().seen["test"+run.l]=true;markDay();touch();run.passed=true;testClear();}
+run.cur=null;view="done";if(run.kind!=="test"||run.passed)chime(true);}
+const PRAISE=[tw("Très bien ! Отлично!","Très bien ! ძალიან კარგი!"),tw("Bravo ! Молодец!","Bravo ! ყოჩაღ!"),tw("Parfait ! Превосходно!","Parfait ! შესანიშნავია!"),tw("Super ! Здорово!","Super ! მშვენიერია!")];
 function answerEx(right,pick,dunno){const e=run&&run.cur;if(!e||!e.type||e.done)return;
+/* Lesson test: no feedback, straight to the next question; a right answer is kept on this phone. */
+if(e.test){e.done=true;run.n++;if(right)run.ok++;grade(e.id,right,true);if(right){const ok=testOk(run.l);if(!ok.includes(e.tq)){ok.push(e.tq);testKeep(run.l,ok);}}run.i++;enterCard();return;}
 e.done=true;e.right=right;e.pick=pick;e.dunno=!!dunno;e.praise=rnd(PRAISE);run.n++;if(right)run.ok++;
 grade(e.id,right,e.g);
 if(!right&&!e.g){const r=run.retries[e.id]||0;if(r<2){run.retries[e.id]=r+1;e.again=true;const pos=Math.min(run.q.length,run.i+3);
@@ -745,237 +835,367 @@ if(!right&&!e.g){const r=run.retries[e.id]||0;if(r<2){run.retries[e.id]=r+1;e.ag
 if(pos===run.i+1){const o=introduced(ps()).find(x=>x.id!==e.id);if(o)run.q.splice(pos,0,{k:"ex",id:o.id,g:1,re:1});}
 run.q.splice(Math.min(run.q.length,run.i+3),0,{k:"ex",id:e.id,re:1});}}
 saveRun();
-if(right){chime();setTimeout(()=>{if(run&&run.cur===e)say(e.sayText);},350);}else say(e.sayText);}
+if(right){chime();setTimeout(()=>{if(run&&run.cur===e&&canHear())say(e.sayText);},350);}else if(canHear())say(e.sayText);}
 
 /* ---------- screens ---------- */
-let view=st.who?"home":"who",hist=[],tab=1,dict=null,dlg=null,rv=new Set(),booting=false,toastT=0,seriesWait=null;
+let view=st.who?"home":"who",hist=[],tab=1,dict=null,dlg=null,rv=new Set(),booting=false,toastT=0,seriesWait=null,vchk={open:false,st:""},whoAsk=null,drawnAt=0,drawnSig="",histArmed=false;
 const seeOnce=k=>{const p=ps();if(!p.seen[k]){p.seen[k]=true;touch();}};
-const NEED_SYNC="Сначала нужно загрузить ваш прогресс из интернета. Проверьте Wi‑Fi или мобильный интернет и попробуйте ещё раз.";
+const NEED_SYNC=()=>T("Сначала нужно загрузить твой прогресс из интернета. Проверь Wi‑Fi или мобильный интернет и попробуй ещё раз.","ჯერ შენი პროგრესი უნდა ჩაიტვირთოს ინტერნეტიდან. შეამოწმე Wi-Fi ან მობილური ინტერნეტი და თავიდან სცადე.");
 const CLOUD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="i-ok" d="M9.2 13.6l2 2 3.8-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="i-sync" d="M9 14h.01M12 14h.01M15 14h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="i-off" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const WARN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v6.5M12 16.8v.2" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
 const PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>';
 function syncBtn(){return `<button class="sync" data-s="${SY.state}" id="sync" data-a="syncinfo" aria-label="${esc(syncText())}">${CLOUD}</button>`;}
-function top(title,back){return `<header class="top"><div class="in">${back?`<button class="back" data-a="back">‹ Назад</button>`:""}<div class="ttl">${esc(title)}</div>${syncBtn()}<button class="who" data-a="go" data-v="who" aria-label="Сменить ученика">${esc(me().ru)}</button></div></header>`;}
-/* A neutral face drawn in blue ink: the stand-in until the coach's own portrait (Sprint 2). */
-function face(x,cls){const brows=x==="soft"?"M44 57L55 54M65 54L76 57":x==="proud"?"M44 55L55 52M65 52L76 55":"M44 57L55 56M65 56L76 57";
+/* The language switch: always at the same place, on every screen with a top bar. */
+function lngBtn(){const k=KA();return `<button class="lng" data-a="lang" aria-label="${T("Язык объяснений: русский. Нажми, чтобы показать по-грузински.","ახსნის ენა: ქართული. დააჭირე, რომ რუსულად ნახო.")}"><span lang="ru" class="${k?"":"on"}">РУ</span><span lang="ka" class="${k?"on":""}">ქა</span></button>`;}
+/* The learner's name is a plain label (review #16): the learner is changed from «Помощь», with a confirmation. */
+function top(title,back){return `<header class="top"><div class="in">${back?`<button class="back" data-a="back">${T("‹ Назад","‹ უკან")}</button>`:""}<div class="ttl">${esc(title)}</div>${syncBtn()}${lngBtn()}${back?"":`<span class="who">${esc(nm(me()))}</span>`}</div></header>`;}
+/* The coach's portrait (D23): private images sent by the backend with the family key (never in the public
+   site), kept on this phone in localStorage so they also work offline. Expressions: neutral, smile,
+   soft, proud, kind; a missing one uses neutral. Until they arrive, the drawn face stands in. */
+const PIC_KEY="lecon-fr-portrait",PIC_ROLES=["neutral","smile","soft","proud","kind"];
+const picOk=u=>typeof u==="string"&&u.length<210000&&/^data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+/]+=*$/.test(u);
+function picClean(x){if(!x||typeof x!=="object"||typeof x.v!=="string"||!x.img||typeof x.img!=="object")return null;
+const img={};for(const k of PIC_ROLES)if(picOk(x.img[k]))img[k]=x.img[k];return img.neutral?{v:x.v,img}:null;}
+let PIC=null,PICURL={},picAt=0;
+function picUse(x){for(const u of Object.values(PICURL))URL.revokeObjectURL(u);PIC=x;PICURL={};if(!x)return;
+for(const [k,d] of Object.entries(x.img)){try{const m=/^data:([^;]+);base64,(.*)$/.exec(d),b=atob(m[2]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);PICURL[k]=URL.createObjectURL(new Blob([a],{type:m[1]}));}catch(e){}}}
+picUse(picClean(lsGet(PIC_KEY)));
+/* Asked after each successful pull, at most every 10 minutes; "have" means nothing is sent when unchanged. */
+async function loadPortrait(){if(!cfg.k||cfg.bad||Date.now()-picAt<6e5)return;picAt=Date.now();const key=cfg.k;
+try{const r=await call({k:key,op:"portrait",have:PIC?PIC.v:""});if(!r||r.ok!==true||r.same||key!==cfg.k)return;
+const x=r.img?picClean({v:String(r.v||""),img:r.img}):null;
+if(x){if(!lsSet(PIC_KEY,x))return;}else{try{localStorage.removeItem(PIC_KEY);}catch(e){}}
+picUse(x);softRender();}catch(e){}}
+/* The coach's own words stay in Georgian in both interfaces (D23): how he calls the learner (Sheet "call";
+   several forms separated by "|", e.g. «დედიკო | დე», one picked per card), საღოლ, ყოჩაღ, «დაიკიდე…». */
+const kaw=t=>`<span lang="ka" class="kaw">${esc(t)}</span>`;
+const callForms=()=>String(me().call||"").split("|").map(x=>x.trim()).filter(Boolean);
+const pickS=(a,n)=>a[Math.abs(n|0)%a.length];
+const seedNow=()=>run?(run.si||0)*97+(run.i||0):Number(today().slice(-2));
+const cname=n=>{const f=callForms();return f.length?pickS(f,n==null?seedNow():n):"";};
+const cv=n=>{const c=cname(n);return c?", "+kaw(c):"";};
+/* Everything the app says to the learner comes from the coach: his face and a speech bubble. */
+function coach(x,html){return `<div class="gs">${face(x,"face gsf")}<div class="gsb">${html}</div></div>`;}
+/* A neutral face drawn in blue ink: the stand-in until the coach's portrait has reached this phone. */
+function face(x,cls){const u=PICURL[x]||PICURL.neutral;if(u)return `<img class="${cls||"face"} pic" src="${u}" alt="" aria-hidden="true">`;const brows=x==="soft"?"M44 57L55 54M65 54L76 57":x==="proud"?"M44 55L55 52M65 52L76 55":"M44 57L55 56M65 56L76 57";
 const eyes=x==="proud"?'<path d="M44 66Q49 60 54 66M66 66Q71 60 76 66"/>':'<circle cx="49" cy="65" r="3.5" fill="currentColor" stroke="none"/><circle cx="71" cy="65" r="3.5" fill="currentColor" stroke="none"/>';
 const mouth=x==="smile"?'<path d="M48 83Q60 94 72 83"/>':x==="soft"?'<path d="M51 85Q60 91 69 85"/>':x==="proud"?'<path d="M47 82Q60 98 73 82Z" fill="currentColor"/>':'<path d="M52 85Q60 88 68 85"/>';
 return `<svg class="${cls||"face"}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/><path d="M30 54C31 30 50 22 63 23C80 24 91 35 90 54C84 43 73 38 60 39C48 40 37 46 30 54Z" fill="currentColor"/><ellipse cx="60" cy="66" rx="30" ry="34" fill="none" stroke="currentColor" stroke-width="2.5"/><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="${brows}"/>${eyes}<path d="M60 69Q57 77 62 78" stroke-width="2.5"/>${mouth}</g></svg>`;}
+/* Sound check, per phone (review #12): a question a beginner can answer, and listening is turned
+   off only after «Нет, по-другому» or a second «Ничего не слышно». */
+function voiceCheckHtml(){const st0=vchk.st;return `<section class="card"><h2 class="h3">${T("Проверим звук","შევამოწმოთ ხმა")}</h2><p>${T("Нажми «Послушать». Вот как должна звучать фраза:","დააჭირე ღილაკს „მოსმენა“. ფრაზა ასე უნდა ჟღერდეს:")} [бонжу́р ! ${esc(P(item("appelle").ph))}]?</p><div class="say">${sb(P("Bonjour ! Je m'appelle {name}."),T("Послушать","მოსმენა"))}</div>
+<div class="opts"><button class="opt" data-a="voiceok">${T("Да, так","დიახ, ასე")}</button><button class="opt" data-a="voicediff">${T("Нет, по-другому","არა, სხვანაირად ჟღერს")}</button><button class="opt" data-a="voicequiet">${T("Ничего не слышно","არაფერი ისმის")}</button></div>
+${st0==="quiet"?`<p class="notice">${T("Сделай звук громче (кнопка сбоку телефона) и нажми «Послушать» ещё раз.","აუწიე ხმას ტელეფონის გვერდითა ღილაკით და კიდევ ერთხელ დააჭირე „მოსმენას“.")}</p>`:st0==="no"?`<p class="notice">${T("Упражнения на слух выключены на этом телефоне.","მოსმენის სავარჯიშოები ამ ტელეფონზე გამორთულია.")} ${esc(voiceAsk())}</p>`:""}</section>`;}
+const needCheck=()=>hasTTS&&cfg.voiceOk!==true&&!cfg.noVoice;
 function soundNote(){
-if(!hasTTS)return `<p class="notice">На этом устройстве нет озвучки. Откройте страницу в браузере Chrome.</p>`;
-if(voicesLoaded&&!frVoice)return `<p class="notice">${VOICE_HELP}</p>`;
+if(!hasTTS)return `<p class="notice">${T("На этом телефоне не работает озвучка. ","ამ ტელეფონზე აპლიკაცია ფრაზებს ვერ კითხულობს. ")+voiceAsk()}</p>`;
+if(vchk.open)return voiceCheckHtml();
+if(cfg.noVoice)return `<p class="notice ico">${WARN}<span>${T("Упражнения на слух выключены на этом телефоне.","მოსმენის სავარჯიშოები ამ ტელეფონზე გამორთულია.")}</span></p><button class="btn ghost" data-a="voicecheck">${T("Проверить звук","ხმის შემოწმება")}</button>`;
+if(voicesLoaded&&!frVoice)return `<p class="notice">${VOICE_HELP()}</p>`;
 return "";}
-const VOICE_STEPS="Настройки → Спец. возможности → Синтез речи (Озвучивание текста) → Синтезатор речи Google → ⚙️ → Установить голосовые данные → Français (France).";
-const VOICE_HELP="Не найден французский голос. На телефоне откройте: "+VOICE_STEPS;
+/* Saving has been failing for a day, or the link was replaced: say it plainly on home (review #15). */
+function syncBanner(){const stale=SY.state==="err"&&Date.now()-(SY.at||0)>864e5&&dirty().length>0;if(!(cfg.k&&cfg.bad)&&!stale)return "";
+return `<p class="notice ico" role="status">${WARN}<span>${T("Прогресс не отправляется в интернет. Он сохранён на этом телефоне. ","პროგრესი ინტერნეტში არ იგზავნება. ის შენახულია ამ ტელეფონზე. ")}${esc(voiceAsk())}</span></p>`;}
+const TIPS=()=>`<ul class="tips"><li>${T("Каждый день нажимай одну кнопку — приложение само выбирает, что учить.","ყოველდღე დააჭირე ერთ ღილაკს — აპლიკაცია თავად ირჩევს, რა ისწავლო.")}</li><li>${T("Зазвонил телефон? Нажми «Пауза». Сможешь продолжить в любое время сегодня.","ტელეფონმა დარეკა? დააჭირე „პაუზას“. დღესვე გააგრძელებ, როცა მოგიხერხდება.")}</li><li>${T("Не знаешь ответа? Нажми «Не знаю» — это нормально, фраза вернётся.","არ იცი პასუხი? დააჭირე «არ ვიცი» — ეს ნორმალურია, ფრაზა დაბრუნდება.")}</li><li>${T("Облачко вверху — это сохранение. Галочка в облачке — всё сохранено.","ზემოთ ღრუბლის ნიშანს დააკვირდი. თუ ღრუბელში ✓ ჩანს, პროგრესი შენახულია.")}</li></ul>`;
+/* Help: how to study, sound, the app icon, and changing the learner (review #14, #16). */
+function vHelp(){const standalone=typeof matchMedia==="function"&&matchMedia("(display-mode: standalone)").matches,others=shown().length>1;
+return top(T("Помощь","დახმარება"),true)+`<main class="wrap">
+<section class="card"><h2 class="h3">${T("Как заниматься","როგორ ვიმეცადინოთ")}</h2>${TIPS()}</section>
+${hasTTS?voiceCheckHtml():soundNote()}
+<section class="card"><h2 class="h3">${T("Приложение на телефоне","აპლიკაცია ტელეფონზე")}</h2>${standalone?`<p>${TICK} ${T("Приложение уже установлено на этом телефоне.","აპლიკაცია ამ ტელეფონზე უკვე დაყენებულია.")}</p>`:installEv?`<button class="btn" data-a="install">${T("Установить приложение на телефон","აპლიკაციის დაყენება ტელეფონზე")}</button>`:`<p>${T("В Chrome нажми ⋮ вверху справа, потом «Установить приложение» или «Добавить на главный экран».","Chrome-ში დააჭირე ⋮ ზემოთ მარჯვნივ, მერე «აპლიკაციის დაყენება» ან «მთავარ ეკრანზე დამატება».")}</p>`}</section>
+${others?`<section class="card"><h2 class="h3">${T("Кто занимается","ვინ მეცადინეობს")}</h2><p>${T("Сейчас занимается:","ახლა მეცადინეობს:")} <b>${esc(nm(me()))}</b></p><button class="btn ghost" data-a="go" data-v="who">${T("Сменить ученика","მოსწავლის შეცვლა")}</button></section>`:""}
+<p class="tip">${T("Что-то не работает? ","რამე არ მუშაობს? ")}${esc(voiceAsk())}</p></main>`;}
+/* Installing a French voice is done by the helper on install day (ROADMAP), never by the learners. */
+const voiceAsk=()=>{const h=helper(),hk=helperKa();return T(h?`Напиши ${h}.`:"Скажи об этом кому-нибудь из семьи.",hk?`მისწერე ${hk}.`:"ეს ოჯახის წევრს უთხარი.");};
+const VOICE_HELP=()=>T("На телефоне нет французского голоса, поэтому упражнений на слух пока не будет. ","ტელეფონზე ფრანგული ხმა არ არის, ამიტომ მოსმენის სავარჯიშოები ჯერ არ იქნება. ")+voiceAsk();
 /* The learner said there is no French voice on this phone: no listening exercises (device only). */
 const canHear=()=>hasTTS&&!cfg.noVoice;
+/* After the session: one more round (2026-12-02), with new phrases when allowed. */
+function moreBtn(){return newAllowed(ps(),true)?T("Дальше: новые фразы","შემდეგი: ახალი ფრაზები"):T("Ещё круг: повторение","კიდევ ერთი წრე: გამეორება");}
+const noNew=()=>!openItems(ps()).some(x=>isNew(ps(),x.id));
+const NO_NEW=()=>T("Новых фраз пока нет — повторяем, чтобы не забыть.","ახალი ფრაზები ჯერ არ არის — ვიმეორებთ, რომ არ დაგვავიწყდეს.");
+function moreText(){return testReady(ps())?testText(openN()):noNew()?NO_NEW():newAllowed(ps(),true)?T("Хочешь ещё? Новые фразы и повторение старых.","კიდევ გინდა? ახალი ფრაზები და ძველების გამეორება."):T("Хочешь ещё? Сначала закрепим старые фразы, потом будут новые.","კიდევ გინდა? ჯერ ძველ ფრაზებს გავიმეორებთ, მერე ახლები მოვა.");}
+function mainBtn(){return loadRun()?{m:"resume",t:T("Продолжить занятие","მეცადინეობის გაგრძელება")}:doneToday()?(testReady(ps())?{m:"test",t:testBtn()}:{m:"round",t:moreBtn()}):{m:"new",t:T("Начать занятие","მეცადინეობის დაწყება")};}
 /* What today's session will really contain. */
-function planText(){const p=ps(),parts=[];if(ITEMS.some(x=>isDue(p,x.id)))parts.push("повторение");if(ITEMS.some(x=>isNew(p,x.id)))parts.push("новые фразы");parts.push("игра","задание");return parts.slice(0,-1).join(", ")+" и "+parts[parts.length-1];}
+function planText(){const p=ps(),parts=[];if(ITEMS.some(x=>isDue(p,x.id)))parts.push(T("повторение","გამეორება"));if(openItems(p).some(x=>isNew(p,x.id)))parts.push(T("новые фразы","ახალი ფრაზები"));parts.push(T("задание","დავალება"),T("игра","თამაში"));return parts.slice(0,-1).join(", ")+T(" и "," და ")+parts[parts.length-1];}
 function dateFr(){try{const d=new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"}).format(new Date(now()));return d.charAt(0).toUpperCase()+d.slice(1);}catch(e){return "";}}
 function weekDays(){const d=new Date(now()),dow=(d.getDay()+6)%7,out=[];for(let i=0;i<7;i++)out.push(ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow+i)));return out;}
-const WD=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"];
+const WD_RU=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],WD_KA=["ორშ","სამ","ოთხ","ხუთ","პარ","შაბ","კვი"],WD=i=>(KA()?WD_KA:WD_RU)[i];
 /* Weekly rhythm: a goal of 5 days out of 7. It never resets and never mentions missed days. */
 function weekHtml(p){const days=weekDays(),td=today(),n=days.filter(x=>p.days.includes(x)).length;
-return `<div class="week"><div class="wds">${days.map((x,i)=>`<span class="wd ${p.days.includes(x)?"on":""} ${x===td?"td":""}" aria-label="${WD[i]}${p.days.includes(x)?": занятие было":""}"><i>${p.days.includes(x)?TICK:""}</i><small>${WD[i]}</small></span>`).join("")}</div>
-<p class="wtxt">${n>=WEEK_GOAL?"Цель недели выполнена — браво!":n?`На этой неделе: ${n} ${plural(n,"день","дня","дней")} из ${WEEK_GOAL}`:`Цель недели: ${WEEK_GOAL} дней из 7`}</p></div>`;}
-function monthHtml(p){const d=new Date(now()),dow=(d.getDay()+6)%7,td=today(),out=[];for(let i=0;i<28;i++){const x=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow-21+i));out.push(`<i class="${p.days.includes(x)?"on":""}${x>td?" fut":""}"></i>`);}return `<div class="month" aria-label="Последние 4 недели">${out.join("")}</div>`;}
-function partnerLine(){const td=today();return Object.keys(PROF).filter(k=>k!==pid()&&st.p[k]&&st.p[k].days.includes(td)).map(k=>`<p class="partner">${TICK}<span>${esc(PROF[k].ru)} сегодня уже ${PROF[k].f?"занималась":"занимался"}</span></p>`).join("");}
+return `<div class="week"><div class="wds">${days.map((x,i)=>`<span class="wd ${p.days.includes(x)?"on":""} ${x===td?"td":""}" aria-label="${WD(i)}${p.days.includes(x)?T(": занятие было",": იმეცადინე"):""}"><i>${p.days.includes(x)?TICK:""}</i><small>${WD(i)}</small></span>`).join("")}</div>
+<p class="wtxt">${n>=WEEK_GOAL?T(`Цель недели выполнена — ${kaw("საღოლ")}!`,"კვირის მიზანი შესრულებულია — საღოლ!"):n?T(`На этой неделе: ${n} ${plural(n,"день","дня","дней")} из ${WEEK_GOAL}`,`ამ კვირაში: ${n} დღე ${WEEK_GOAL}‑დან`):T(`Цель недели: ${WEEK_GOAL} дней из 7`,`კვირის მიზანი: ${WEEK_GOAL} დღე 7‑დან`)}</p></div>`;}
+function monthHtml(p){const d=new Date(now()),dow=(d.getDay()+6)%7,td=today(),out=[];for(let i=0;i<28;i++){const x=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow-21+i));out.push(`<i class="${p.days.includes(x)?"on":""}${x>td?" fut":""}"></i>`);}return `<div class="month" aria-label="${T("Последние 4 недели","ბოლო 4 კვირა")}">${out.join("")}</div>`;}
+/* A Georgian name as the subject of a past action («ნინომ იმეცადინა»): -ი becomes -მა, another vowel takes -მ,
+   a consonant takes -მა (review, 2026-12-03). */
+const erg=n=>!n?"":/ი$/.test(n)?n.slice(0,-1)+"მა":/[აეოუ]$/.test(n)?n+"მ":n+"მა";
+function partnerLine(){const td=today();return shown().filter(k=>k!==pid()&&st.p[k]&&st.p[k].days.includes(td)).map(k=>`<p class="partner">${TICK}<span>${esc(T(`${PROF[k].ru} сегодня уже ${PROF[k].f?"занималась":"занимался"}`,`${erg(PROF[k].ka)||PROF[k].ru} დღეს უკვე იმეცადინა`))}</span></p>`).join("");}
 /* Phrase of the day: one of the phrases already met, a new one every day. */
-function pod(){const p=ps(),known=introduced(p),list=known.length?known:ITEMS.filter(x=>x.b===1);return list[dayNo()%list.length];}
-function podHtml(){const it=pod();return `<section class="pod"><div class="podh">Фраза дня</div><div class="podr"><div><div class="fr" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(P(it.ru))}</div></div>${sb(P(it.fr),"",false,"round")}</div></section>`;}
+function pod(){const p=ps(),known=introduced(p),list=known.length?known:LESSONS[0].items.filter(x=>x.b===1);return list[dayNo()%list.length];}
+function podHtml(){const it=pod();return `<section class="pod"><div class="podh">${T("Фраза дня","დღის ფრაზა")}</div><div class="podr"><div><div class="fr" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(R(it))}</div></div>${sb(P(it.fr),"",false,"round")}</div></section>`;}
 
-function vWho(){const ks=Object.keys(PROF);
+/* The learner is not chosen yet: every text here is in both languages. */
+const bi=(ru,ka)=>`${esc(ru)}<span class="bi" lang="ka">${esc(ka)}</span>`;
+const hasLearner=()=>!!st.who&&shown().includes(st.who);
+function vWho(){const ks=shown();
 if(!ks.length)return `<main class="wrap"><div class="cahier"><div class="lec">Leçon du jour</div></div>
-<h1 class="h1">${booting?"Загружаю…":"Добро пожаловать!"}</h1>
-${booting?`<p class="lead">Секунду, открываю ваши уроки.</p>`:!cfg.k||cfg.bad?`<p class="lead">${cfg.bad?"Эта ссылка больше не действует. Попросите новую ссылку и откройте её.":"Чтобы начать, откройте ссылку, которую вам прислали в сообщении."}</p>
-<label class="lbl" for="lnk">Или скопируйте ссылку и вставьте её сюда:</label><input class="ty url" id="lnk" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…"><div class="row"><button class="btn" data-a="paste">Готово</button></div>`:`<p class="lead">Нет связи с интернетом. Проверьте Wi‑Fi или мобильный интернет и попробуйте ещё раз.</p><div class="row"><button class="btn" data-a="retry">Попробовать ещё раз</button></div>`}</main>`;
-return `<main class="wrap"><div class="cahier"><div class="lec">Qui travaille aujourd'hui ?</div></div>
-<h1 class="h1">Кто сегодня занимается?</h1>
-<div class="whos">${ks.map(k=>{const p=PROF[k];return `<button class="whob" data-a="who" data-k="${esc(k)}"><span class="ini">${esc((p.ru||"?")[0])}</span><b>${esc(p.ru)}</b><small>${esc(p.fr)}</small></button>`;}).join("")}</div>
-<p class="foot">${cfg.k&&!cfg.bad?"У каждого свой прогресс. Он сохраняется на телефоне и в интернете, поэтому ничего не потеряется.":"У каждого свой прогресс. Он сохраняется на этом телефоне."}</p></main>`;}
+<h1 class="h1">${booting?bi("Загружаю…","იტვირთება…"):bi("Добро пожаловать!","კეთილი იყოს თქვენი მობრძანება!")}</h1>
+${booting?`<p class="lead">${bi("Подождите немного, уроки открываются.","ცოტა მოითმინეთ, გაკვეთილები იხსნება.")}</p>`:!cfg.k||cfg.bad?`<p class="lead">${cfg.bad?bi("Эта ссылка больше не действует. Попросите новую ссылку и откройте её.","ეს ბმული აღარ მოქმედებს. სთხოვეთ, ახალი ბმული გამოგიგზავნონ და გახსენით."):bi("Чтобы начать, откройте ссылку, которую вам прислали в сообщении.","დასაწყებად გახსენით ბმული, რომელიც შეტყობინებაში გამოგიგზავნეს.")}</p>
+<label class="lbl" for="lnk">${bi("Или скопируйте ссылку и вставьте её сюда:","ან დააკოპირეთ ბმული და ჩასვით აქ:")}</label><input class="ty url" id="lnk" type="url" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://…"><div class="row"><button class="btn" data-a="paste">Готово · მზადაა</button></div>`:`<p class="lead">${navigator.onLine!==false&&(SY.fails>=2||st.synced)?bi("Интернет есть, но уроки не открываются. Это не ваша ошибка. Напишите тому, кто прислал вам ссылку.","ინტერნეტი არის, მაგრამ გაკვეთილები არ იხსნება. ეს თქვენი ბრალი არ არის. მისწერეთ მას, ვინც ბმული გამოგიგზავნათ."):bi("Нет связи с интернетом. Проверьте Wi‑Fi или мобильный интернет и попробуйте ещё раз.","ინტერნეტთან კავშირი არ არის. შეამოწმეთ Wi-Fi ან მობილური ინტერნეტი და სცადეთ თავიდან.")}</p><div class="row"><button class="btn" data-a="retry">Попробовать ещё раз · კიდევ სცადეთ</button></div>`}</main>`;
+const cur=hasLearner()?PROF[st.who]:null,nw=whoAsk&&PROF[whoAsk];
+if(cur&&nw)return `<main class="wrap"><div class="cahier"><div class="lec">Qui travaille aujourd'hui ?</div></div><section class="card"><p class="lead">${bi(`На этом телефоне занимается ${cur.ru}. Сейчас будет заниматься ${nw.ru}?`,`ამ ტელეფონზე მეცადინეობს ${cur.ka||cur.ru}. ახლა ${nw.ka||nw.ru} იმეცადინებს?`)}</p><button class="btn go" data-a="who" data-k="${esc(whoAsk)}" data-c="1">${bi(`Да, я ${nw.ru}`,`დიახ, მე ვარ ${nw.ka||nw.ru}`)}</button><button class="btn ghost go" data-a="whono">${bi("Нет, назад","არა, უკან")}</button></section></main>`;
+return `<main class="wrap">${cur?`<button class="back" data-a="back">${bi("‹ Назад","‹ უკან")}</button>`:""}<div class="cahier"><div class="lec">Qui travaille aujourd'hui ?</div></div>
+<h1 class="h1">${bi("Кто сегодня занимается?","ვინ მეცადინეობს დღეს?")}</h1>${cur?`<p class="lead">${bi("Сейчас занимается: "+cur.ru,"ახლა მეცადინეობს: "+(cur.ka||cur.ru))}</p>`:""}
+<div class="whos">${ks.map(k=>{const p=PROF[k],ka=p.lang==="ka"&&!!p.ka,big=ka?p.ka:p.ru,other=ka?p.ru:p.ka;return `<button class="whob" data-a="who" data-k="${esc(k)}"><span class="ini">${esc((big||"?")[0])}</span><b>${esc(big)}</b><small>${esc([other,p.fr].filter(Boolean).join(" · "))}</small></button>`;}).join("")}</div>
+<p class="foot">${cfg.k&&!cfg.bad?bi("У каждого свой прогресс. Приложение сохраняет его на телефоне и синхронизирует через интернет.","ყველას თავისი პროგრესი აქვს. აპლიკაცია მას ტელეფონზე ინახავს და ინტერნეტით სინქრონიზებს."):bi("У каждого свой прогресс. Он сохраняется на этом телефоне.","ყველას თავისი პროგრესი აქვს. ის ინახება ამ ტელეფონზე.")}</p></main>`;}
 
 function vHome(){const p=ps(),m=me(),sv=loadRun(),done=doneToday();
-const b=sv?{m:"resume",t:"Продолжить занятие"}:done?{m:"extra",t:"Ещё 10 минут"}:{m:"new",t:"Начать занятие"};
-const status=sv?P(`Ты {остановился|остановилась} на шаге «${STOPS[sv.si].ru}». Продолжим?`):done?"На сегодня занятие окончено. Браво! Если хочешь, можно ещё немного повторить.":`Сегодня около 25 минут: ${planText()}.`;
+const b=mainBtn();
+const status=sv?T(P(`Ты {остановился|остановилась} на шаге «${STOPS[sv.si].ru}». Продолжим?`),`შეჩერდი ნაბიჯზე «${STOPS[sv.si].ka}». გავაგრძელოთ?`):done?moreText():T(`Сегодня около 25 минут: ${planText()}.`,`დღეს დაახლოებით 25 წუთი: ${planText()}.`)+(testReady(ps())?"":noNew()?" "+NO_NEW():"");
 return top("Leçon du jour",false)+`<main class="wrap">
-<section class="hero"><div class="date">${esc(dateFr())}</div><div class="herorow">${face(done?"proud":"smile","face clip")}<div class="bubble"><span class="hw">Bonjour ${esc(m.fr)} !</span></div></div></section>
-<p class="status">${esc(status)}</p>
+<section class="hero"><div class="date">${esc(dateFr())}</div>${coach(done?"proud":"soft",`<span class="hw" lang="fr">Bonjour ${esc(m.fr)} !</span><span class="gsl">${done?T(`${kaw("საღოლ"+(cname()?", "+cname():""))}! На сегодня всё сделано.`,`საღოლ${cv()}! დღევანდელი მეცადინეობა შესრულებულია.`):T(`Привет${cv()}!`,`გამარჯობა${cv()}!`)}</span>`)}</section>
+${syncBanner()}<p class="status">${esc(status)}</p>
 <button class="btn go" data-a="start" data-m="${b.m}">${esc(b.t)}</button>
-${weekHtml(p)}${partnerLine()}
+${testCard()}${weekHtml(p)}${partnerLine()}
 ${podHtml()}
 ${soundNote()}
-<div class="links"><button class="btn ghost" data-a="go" data-v="progress">Мой прогресс</button><button class="btn ghost" data-a="go" data-v="all">Все материалы</button></div>
-${installEv?`<button class="btn ghost go" data-a="install">Установить приложение на телефон</button>`:""}</main>`;}
+<div class="links"><button class="btn ghost" data-a="go" data-v="progress">${T("Мой прогресс","ჩემი პროგრესი")}</button><button class="btn ghost" data-a="go" data-v="all">${T("Все материалы","ყველა მასალა")}</button><button class="btn ghost" data-a="go" data-v="help">${T("Помощь","დახმარება")}</button></div>
+${installEv?`<button class="btn ghost go" data-a="install">${T("Установить приложение на телефон","აპლიკაციის დაყენება ტელეფონზე")}</button>`:""}</main>`;}
 
-function vProgress(){const p=ps(),sec=studySec(p),h=Math.floor(sec/3600),mn=Math.floor(sec%3600/60),learned=ITEMS.filter(x=>(p.s[x.id]||0)>=LEARNED).length,met=introduced(p).length,pct=Math.min(100,sec/36/A2_HOURS);
-return top("Мой прогресс",true)+`<main class="wrap">
-<section class="card"><h2 class="h3">Путь к экзамену A2</h2><p class="big">${h} ч ${mn} мин <span class="mutetxt">из ~${A2_HOURS} ч</span></p><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><p class="tip">Для экзамена A2 обычно нужно 180–200 часов занятий. Каждая минута считается!</p></section>
-<section class="card"><h2 class="h3">Ритм</h2>${weekHtml(p)}${monthHtml(p)}</section>
-<section class="card"><h2 class="h3">Фразы урока 1</h2><p class="big">${learned} <span class="mutetxt">${plural(learned,"фраза выучена","фразы выучены","фраз выучено")} из ${ITEMS.length}</span></p><p class="tip">Начато: ${met}. Фраза выучена, когда ты помнишь её через неделю.</p><button class="btn ghost" data-a="go" data-v="words">Мои фразы</button></section>
-<button class="btn go" data-a="start" data-m="${loadRun()?"resume":doneToday()?"extra":"new"}">${loadRun()?"Продолжить занятие":doneToday()?"Ещё 10 минут":"Начать занятие"}</button></main>`;}
+function weekSec(p){let t=0;for(const d of weekDays())if(p.log[d])for(const dev of Object.keys(p.log[d]))t+=p.log[d][dev].sec||0;return t;}
+const hm=sec=>{const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return T(`${h} ч ${m} мин`,`${h} სთ ${m} წთ`);};
+/* Three levels in words, so the first two weeks do not read «0 выучено» only (review #17). */
+function vProgress(){const p=ps(),cur=openN(p),cl=LES(cur).items,sec=studySec(p),lv=n=>cl.filter(x=>!isNew(p,x.id)&&n(p.s[x.id]||0)).length,learned=lv(s=>s>=LEARNED),mid=lv(s=>s>=2&&s<LEARNED),low=lv(s=>s<2),met=introduced(p).filter(x=>x.L===cur).length,pct=Math.min(100,sec/36/A2_HOURS),b=mainBtn();
+return top(T("Мой прогресс","ჩემი პროგრესი"),true)+`<main class="wrap">
+<section class="card"><h2 class="h3">${T("Путь к экзамену A2","გზა A2 გამოცდამდე")}</h2><p class="big">${T("На этой неделе:","ამ კვირაში:")} ${hm(weekSec(p))}</p><p class="tip">${T(`Всего: ${hm(sec)} из ~${A2_HOURS} ч`,`სულ: ${hm(sec)} ~${A2_HOURS} სთ-დან`)}</p><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><p class="tip">${T("Это примерное время на весь курс. Занимайся в своём темпе.","ეს მთელი კურსის სავარაუდო ხანგრძლივობაა. იმეცადინე შენს ტემპში.")}</p></section>
+<section class="card"><h2 class="h3">${T("Ритм","რიტმი")}</h2>${weekHtml(p)}${monthHtml(p)}</section>
+<section class="card"><h2 class="h3">${T(`Фразы урока ${cur}`,`გაკვეთილი ${cur}: ფრაზები`)}</h2><div class="levels"><div><b>${low}</b><span>${T("знакомлюсь","ვეცნობი")}</span></div><div><b>${mid}</b><span>${T("запоминаю","ვიმახსოვრებ")}</span></div><div><b>${learned}</b><span>${T("выучено","ნასწავლია")}</span></div></div><p class="tip">${LESSONS.filter(l=>passed(p,l.n)).map(l=>`<p class="tip">${TICK}${esc(T(`Урок ${l.n} сдан`,`გაკვეთილი ${l.n} ჩაბარებულია`))}</p>`).join("")}${T(`Знакомые фразы: ${met} из ${cl.length}. Фраза считается выученной, когда ты вспоминаешь её после недельного перерыва.`,`ნაცნობი ფრაზები: ${met} ${cl.length}‑დან. ფრაზა ნასწავლად ითვლება, თუ ერთი კვირის შემდეგაც გაიხსენებ.`)}</p>${met&&!learned?`<p class="tip">${T("Примерно через две недели здесь появятся первые фразы, которые ты хорошо помнишь.","დაახლოებით ორ კვირაში აქ გამოჩნდება პირველი ფრაზები, რომლებიც უკვე კარგად გახსოვს.")}</p>`:""}<button class="btn ghost" data-a="lessonwords" data-n="${cur}">${T("Мои фразы","ჩემი ფრაზები")}</button></section>
+<button class="btn go" data-a="start" data-m="${b.m}">${esc(b.t)}</button></main>`;}
 
 const STEPS=[
-{v:"discover",ru:"Слушай и смотри",fr:"Découvrir",k:"discover"},
-{v:"rules",ru:"Понять: 5 простых правил",fr:"Comprendre",k:"rules"},
-{v:"exmenu",ru:"Упражнения по блокам",fr:"S'entraîner",k:null},
-{v:"dialog",ru:"Диалог в мэрии",fr:"Écouter",k:"dialog"},
-{v:"paper",ru:"Пишем на бумаге",fr:"Écrire",k:"paper"},
-{v:"oral",ru:"Говорим вслух",fr:"Parler",k:"oral"}
+{v:"discover",ru:"Слушай и смотри",ka:"მოუსმინე და ნახე",fr:"Découvrir",k:"discover"},
+{v:"rules",ru:"Понять: 5 простых правил",ka:"გაიგე: 5 მარტივი წესი",fr:"Comprendre",k:"rules"},
+{v:"exmenu",ru:"Упражнения по блокам",ka:"სავარჯიშოები ბლოკებად",fr:"S'entraîner",k:null},
+{v:"dialog",ru:"Диалог в мэрии",ka:"დიალოგი მერიაში",fr:"Écouter",k:"dialog"},
+{v:"paper",ru:"Пишем на бумаге",ka:"ვწერთ ქაღალდზე",fr:"Écrire",k:"paper"},
+{v:"oral",ru:"Говорим вслух",ka:"ვლაპარაკობთ ხმამაღლა",fr:"Parler",k:"oral"},
+{v:"explain",ru:"Объясни {жене|мужу}",ka:"აუხსენი მეუღლეს",fr:"Expliquer",k:"explain"}
 ];
-function vAll(){const p=ps(),mast=mastered();return top("Все материалы",true)+`<main class="wrap"><p class="lead">Всё из урока 1 — в любом порядке, когда хочется. Ежедневное занятие уже включает всё это.</p>
-<ol class="steps">${STEPS.map((s,i)=>{const dn=s.k?!!p.seen[s.k]:mast===ITEMS.length;const stt=s.k?(dn?"Сделано":""):`${mast}/${ITEMS.length}`;return `<li><button class="step ${dn?"done":""}" data-a="go" data-v="${s.v}"><span class="num">${i+1}</span><span><b>${esc(s.ru)}</b><small>${esc(s.fr)}</small></span><span class="st">${stt}</span></button></li>`;}).join("")}</ol>
-<button class="btn ghost" data-a="go" data-v="words">Мои фразы и кружки</button></main>`;}
-function card(it){return `<article class="card"><div class="fr" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(P(it.ru))}</div><div class="say">${sb(P(it.fr),"Слушать")}${sb(P(it.fr),"Медленно",true)}</div>${it.note?`<div class="note">${esc(P(it.note))}</div>`:""}</article>`;}
-function vDiscover(){const its=ITEMS.filter(x=>x.b===tab),blk=BLOCKS[tab-1];
-return top("Слушай и смотри",true)+`<main class="wrap"><p class="lead">Нажми «Слушать» и повтори вслух. В квадратных скобках — подсказка, как читать.</p>
-<div class="tabs" role="group" aria-label="Блоки">${BLOCKS.map(b=>`<button class="tab" data-a="tab" data-b="${b.id}" aria-pressed="${b.id===tab}">${b.id}. ${esc(b.ru)}</button>`).join("")}</div>
-<h2 class="h2">${esc(blk.ru)} <span>· ${esc(blk.fr)}</span></h2>${its.map(card).join("")}
-<div class="row nav">${tab<BLOCKS.length?`<button class="btn" data-a="tab" data-b="${tab+1}">Дальше: ${esc(BLOCKS[tab].ru)}</button>`:`<button class="btn" data-a="go" data-v="rules">Дальше: правила</button>`}<button class="btn ghost" data-a="practice" data-b="${tab}">Упражнения на этот блок</button></div></main>`;}
-function vRules(){return top("5 простых правил",true)+`<main class="wrap"><p class="lead">Без сложных слов. Нажимай на примеры, чтобы послушать.</p>
-${RULES.map(r=>`<section class="card"><h2 class="h3"><span class="rn">${r.n}</span>${esc(r.ru)}</h2>${r.html()}</section>`).join("")}
-<div class="row nav"><button class="btn" data-a="go" data-v="exmenu">К упражнениям</button></div></main>`;}
-function vExMenu(){return top("Упражнения по блокам",true)+`<main class="wrap"><p class="lead">В каждой серии 12 упражнений. Ошибки возвращаются чуть позже. Новых серий — сколько угодно.</p>
-<div class="blist">${BLOCKS.map(b=>{const its=ITEMS.filter(x=>x.b===b.id);const m=its.filter(x=>sc(x.id)>=LEARNED).length;const av=Math.round(its.reduce((a,x)=>a+stars(sc(x.id)),0)/its.length);return `<button class="step ${m===its.length?"done":""}" data-a="practice" data-b="${b.id}"><span class="num">${b.id}</span><span><b>${esc(b.ru)}</b><small>${esc(b.fr)} · выучено ${m} из ${its.length}</small></span>${dots(av)}</button>`;}).join("")}
-<button class="step" data-a="practice" data-b="0"><span class="num">1–5</span><span><b>Всё вместе</b><small>Повторение всего урока</small></span><span class="st">${mastered()}/${ITEMS.length}</span></button></div></main>`;}
-function wrow(it){return `<button class="wrow" data-a="say" data-i="${reg(P(it.fr))}"><span><b lang="fr">${esc(P(it.fr))}</b><small>${esc(P(it.ru))}</small></span>${dots(stars(sc(it.id)))}</button>`;}
-function vWords(){return top("Мои фразы",true)+`<main class="wrap"><p class="lead">Три закрашенных кружка — фраза выучена. Кружки закрашиваются, когда ты правильно отвечаешь в день повторения. Нажми на фразу, чтобы послушать.</p>
-${BLOCKS.map(b=>`<h2 class="h2">${b.id}. ${esc(b.ru)}</h2><div class="wl">${ITEMS.filter(x=>x.b===b.id).map(wrow).join("")}</div>`).join("")}</main>`;}
+/* Lessons not opened yet are shown, locked, so the way ahead is visible. */
+function lessonTabs(){const o=openN();return LESSONS.length<2?"":`<div class="tabs" role="group" aria-label="${T("Уроки","გაკვეთილები")}">${LESSONS.map(l=>`<button class="tab" data-a="lesson" data-n="${l.n}" aria-pressed="${l.n===VL}"${l.n>o?" disabled":""}>${T("Урок","გაკვეთილი")} ${l.n}. ${esc(R(l))}${l.n>o?` · ${T("откроется после теста","გაიხსნება ტესტის შემდეგ")}`:passed(ps(),l.n)?` · ${T("сдан","ჩაბარებულია")} ✓`:""}</button>`).join("")}</div>`;}
+function vAll(){const p=ps(),mast=mastered(),its=LES(VL).items;return top(T("Все материалы","ყველა მასალა"),true)+`<main class="wrap"><p class="lead">${T("Для свободного времени. Главное — ежедневное занятие.","თავისუფალი დროისთვის. მთავარია ყოველდღიური გაკვეთილი.")}</p>
+${lessonTabs()}<h2 class="h2">${T("Урок","გაკვეთილი")} ${VL}. ${esc(R(LES(VL)))} <span>· ${esc(LES(VL).fr)}</span></h2>
+<ol class="steps">${STEPS.map((s,i)=>{const task=/^(dialog|paper|oral|explain)$/.test(s.k||""),dn=task?!!p.seen[stepKey(s.k,VL)]:s.v==="exmenu"&&mast===its.length;const stt=task?(dn?T("Сделано","შესრულებულია"):""):s.v==="exmenu"?`${mast}/${its.length}`:"";return `<li><button class="step ${dn?"done":""}" data-a="go" data-v="${s.v}"><span class="num">${i+1}</span><span><b>${esc(stepName(s))}</b><small>${esc(s.fr)}</small></span><span class="st">${stt}</span></button></li>`;}).join("")}</ol>
+<button class="btn ghost" data-a="go" data-v="words">${T("Мои фразы и кружки","ჩემი ფრაზები და წრეები")}</button></main>`;}
+function card(it){return `<article class="card"><div class="fr" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(R(it))}</div><div class="say">${sb(P(it.fr),T("Слушать","მოსმენა"))}${sb(P(it.fr),T("Медленно","ნელა"),true)}</div>${it.note?`<div class="note">${esc(R(it,"note"))}</div>`:""}</article>`;}
+function vDiscover(){const BLOCKS=LES(VL).blocks,its=LES(VL).items.filter(x=>x.b===tab),blk=BLOCKS[tab-1]||BLOCKS[0];
+return top(T("Слушай и смотри","მოუსმინე და ნახე"),true)+`<main class="wrap"><p class="lead">${T("Нажми «Слушать» и повтори вслух. В квадратных скобках [ ] — подсказка русскими буквами, как произнести фразу.","დააჭირე ღილაკს «მოსმენა» და გაიმეორე ხმამაღლა. კვადრატულ ფრჩხილებში [ ] რუსული ასოებით წერია, როგორ წარმოთქვა ფრაზა.")}</p>
+<div class="tabs" role="group" aria-label="${T("Блоки","ბლოკები")}">${BLOCKS.map(b=>`<button class="tab" data-a="tab" data-b="${b.id}" aria-pressed="${b.id===tab}">${b.id}. ${esc(R(b))}</button>`).join("")}</div>
+<h2 class="h2">${esc(R(blk))} <span>· ${esc(blk.fr)}</span></h2>${its.map(card).join("")}
+<div class="row nav">${tab<BLOCKS.length?`<button class="btn" data-a="tab" data-b="${tab+1}">${T("Дальше","შემდეგი")}: ${esc(R(BLOCKS[tab]))}</button>`:`<button class="btn" data-a="go" data-v="rules">${T("Дальше: правила","შემდეგი: წესები")}</button>`}<button class="btn ghost" data-a="practice" data-b="${tab}">${T("Упражнения на этот блок","სავარჯიშოები ამ ბლოკზე")}</button></div></main>`;}
+const rulesTitle=()=>{const n=LES(VL).rules.length;return T(`${n} ${plural(n,"простое правило","простых правила","простых правил")}`,`${n} მარტივი წესი`);};
+/* Step names that depend on the lesson: the number of rules and the dialogue's place. */
+const stepName=s=>s.k==="explain"?P(R(s)):s.k==="rules"?T("Понять: ","გაიგე: ")+rulesTitle():s.k==="dialog"?R(LES(VL).dialog):R(s);
+function vRules(){return top(rulesTitle(),true)+`<main class="wrap"><p class="lead">${T("Без сложных слов. Нажимай на примеры, чтобы послушать.","რთული სიტყვების გარეშე. დააჭირე მაგალითებს, რომ მოისმინო.")}</p>
+${LES(VL).rules.map(r=>`<section class="card"><h2 class="h3"><span class="rn">${r.n}</span>${esc(R(r))}</h2>${r.html()}</section>`).join("")}
+<div class="row nav"><button class="btn" data-a="go" data-v="exmenu">${T("К упражнениям","სავარჯიშოებზე")}</button></div></main>`;}
+function vExMenu(){return top(T("Упражнения по блокам","სავარჯიშოები ბლოკებად"),true)+`<main class="wrap"><p class="lead">${T(P("В каждой серии 12 упражнений. Фразы, где ты {ошибся|ошиблась}, вернутся чуть позже. Новых серий — сколько угодно."),"ყოველ სერიაში 12 სავარჯიშოა. ფრაზები, რომლებშიც შეცდომა დაუშვი, ცოტა მოგვიანებით დაბრუნდება. ახალი სერიები — რამდენიც გინდა.")}</p>
+<div class="blist">${LES(VL).blocks.map(b=>{const its=LES(VL).items.filter(x=>x.b===b.id);const m=its.filter(x=>sc(x.id)>=LEARNED).length;const av=Math.round(its.reduce((a,x)=>a+stars(sc(x.id)),0)/its.length);return `<button class="step ${m===its.length?"done":""}" data-a="practice" data-b="${b.id}"><span class="num">${b.id}</span><span><b>${esc(R(b))}</b><small>${esc(b.fr)} · ${T(`выучено ${m} из ${its.length}`,`${its.length}-დან ${m} ფრაზა უკვე იცი.`)}</small></span>${dots(av)}</button>`;}).join("")}
+<button class="step" data-a="practice" data-b="0"><span class="num">1–${LES(VL).blocks.length}</span><span><b>${T("Всё вместе","ყველაფერი ერთად")}</b><small>${T("Повторение всего урока","მთელი გაკვეთილის გამეორება")}</small></span><span class="st">${mastered()}/${LES(VL).items.length}</span></button></div></main>`;}
+function wrow(it){const u=isNew(ps(),it.id);return `<button class="wrow${u?" unmet":""}" data-a="say" data-i="${reg(P(it.fr))}"><span><b lang="fr">${esc(P(it.fr))}</b><small>${esc(R(it))}</small></span>${u?`<span class="tag">${T("новая","ახალი")}</span>`:dots(stars(sc(it.id)))}</button>`;}
+function vWords(){return top(T("Мои фразы","ჩემი ფრაზები"),true)+`<main class="wrap"><p class="lead">${T("Три закрашенных кружка — фраза выучена. Кружки закрашиваются, когда ты правильно отвечаешь в день повторения. Метка «новая» — фраза ещё впереди. Нажми на фразу, чтобы послушать.","სამი შევსებული წრე ნიშნავს, რომ ფრაზა უკვე იცი. როცა გამეორების დღეს სწორად პასუხობ, წრეები თანდათან ივსება. ნიშანი „ახალი“ ნიშნავს, რომ ეს ფრაზა ჯერ არ შეგხვედრია. დააჭირე ფრაზას, რომ მოისმინო.")}</p>
+${LES(VL).blocks.map(b=>`<h2 class="h2">${b.id}. ${esc(R(b))}</h2><div class="wl">${LES(VL).items.filter(x=>x.b===b.id).map(wrow).join("")}</div>`).join("")}</main>`;}
 
 /* dialogue, paper and speaking: whole screens from "Все материалы", or one task in a session */
-function newDict(n){n=n||5;const p=ps(),known=shuffle(introduced(p)),rest=shuffle(ITEMS.filter(x=>isNew(p,x.id)&&x.b<=2)),all=known.concat(rest,shuffle(ITEMS)),ids=[];for(const x of all){if(!ids.includes(x.id))ids.push(x.id);if(ids.length>=n)break;}return ids;}
-function newDlg(){return {qs:DQ.map(q=>({q:q.q,opts:mk(q.a,q.o)})),ans:{},text:false,ru:false};}
+function newDict(n,l){n=n||5;l=l||VL;const p=ps(),its=LES(l).items,known=shuffle(introduced(p).filter(x=>x.L===l)).sort((a,b)=>((p.s[b.id]||0)>=1)-((p.s[a.id]||0)>=1)),rest=shuffle(its.filter(x=>isNew(p,x.id)&&x.b<=2)),all=known.concat(rest,shuffle(its)),ids=[];ids.l=l;for(const x of all){if(!ids.includes(x.id))ids.push(x.id);if(ids.length>=n)break;}return ids;}
+function newDlg(l){l=l||VL;return {l,qs:LES(l).dq.map(q=>({q:tw(q.q,q.qKa),opts:mk(tw(q.a,q.aKa),q.o.map((o,i)=>tw(o,(q.oKa||[])[i])))})),ans:{},text:false,ru:false};}
 function dialogBody(){const n=Object.keys(dlg.ans).length,good=dlg.qs.filter((q,i)=>dlg.ans[i]!=null&&q.opts[dlg.ans[i]].ok).length;
-return `<p class="lead">Нино пришла в мэрию. Послушай разговор 2–3 раза. Сначала без текста, как на экзамене.</p>
-<div class="row"><button class="btn" data-a="dplay">${ICON}<span>Слушать диалог</span></button><button class="btn ghost" data-a="dslow">Медленно</button></div>
-<h2 class="h2">Вопросы</h2>
-${dlg.qs.map((q,qi)=>{const a=dlg.ans[qi];return `<div class="card"><div class="qq">${qi+1}. ${esc(q.q)}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt ${a==null?"":(o.ok?"ok":(a===i?"miss":""))}" data-a="dq" data-q="${qi}" data-i="${i}"${a!=null?" disabled":""}>${esc(o.t)}</button>`).join("")}</div></div>`;}).join("")}
-${n===DQ.length?`<section class="card"><h3 class="h3">Правильно ${good} из ${DQ.length}</h3><p>${good===DQ.length?"Ты понимаешь французский разговор!":"Послушай ещё раз с текстом — так и учатся."}</p><button class="btn ghost" data-a="dreset">Ответить ещё раз</button></section>`:""}
-<h2 class="h2">Текст диалога</h2>
-<div class="row"><button class="btn ghost" data-a="dtext">${dlg.text?"Скрыть текст":"Показать текст"}</button>${dlg.text?`<button class="btn ghost" data-a="dru">${dlg.ru?"Скрыть перевод":"Показать перевод"}</button>`:""}</div>
-${dlg.text?`<div class="dl">${DIAL.map(l=>`<div class="dline"><b>${esc(l.w)}</b><div><span class="frc" lang="fr">${esc(l.fr)}</span>${dlg.ru?`<span class="ruline">${esc(l.ru)}</span>`:""}</div>${sb(l.fr,"",false,"mini")}</div>`).join("")}</div>`:""}`;}
-function dictHtml(){return dict.map((id,k)=>{const it=item(id),r=rv.has("d"+k);return `<div class="drow"><span class="dn">${k+1}</span>${sb(P(it.fr),"Слушать")}${sb(P(it.fr),"Медленно",true)}<button class="lnk" data-a="rev" data-t="d${k}">${r?"Скрыть":"Проверить"}</button>${r?`<div class="dans"><b lang="fr">${esc(P(it.fr))}</b><span>${esc(P(it.ru))}</span></div>`:""}</div>`;}).join("");}
-function photoTip(){const h=helper();return `<p class="tip">${h?`Сфотографируй свой лист и отправь ${esc(h)} на проверку.`:"Сфотографируй свой лист и отправь его на проверку."}</p>`;}
-function paperBody(short){if(short)return `<section class="card"><h2 class="h3"><span class="rn">1</span>Диктант</h2><p>Возьми лист бумаги и ручку. Послушай фразу (сколько хочешь раз) и запиши её. Потом проверь себя.</p>${dictHtml()}</section>${photoTip()}`;
-const p=ps();return `<p class="lead">Возьми лист бумаги и ручку. На экзамене тоже пишут от руки.</p>
-<section class="card"><h2 class="h3"><span class="rn">1</span>Диктант</h2><p>Нажми, послушай фразу (сколько хочешь раз) и запиши её на бумаге. Потом проверь себя.</p>
-${dictHtml()}<div class="row"><button class="btn ghost" data-a="newdict">Новый диктант</button></div></section>
-<section class="card"><h2 class="h3"><span class="rn">2</span>Перепиши 3 раза</h2><p>Пиши и читай вслух. Так рука и уши запоминают вместе.</p><ul class="copy">${ABOUT.map(t=>`<li lang="fr">${esc(P(t))}</li>`).join("")}</ul></section>
-<section class="card"><h2 class="h3"><span class="rn">3</span>Мой маленький текст</h2><p>Напиши о себе 5 предложений. Вместо точек — свои слова:</p>
-<div class="tpl" lang="fr">Bonjour !<br>Je m'appelle …<br>J'habite à …<br>Je viens de …<br>Je parle … et …</div>
-<button class="btn ghost" data-a="rev" data-t="model">${rv.has("model")?"Скрыть образец":"Показать образец"}</button>
-${rv.has("model")?`<div class="model" lang="fr">${ABOUT.map(t=>esc(P(t))).join("<br>")}</div>`:""}
+return `<p class="lead">${esc(R(LES(dlg.l).dialog,"scene"))}</p>
+<div class="row"><button class="btn" data-a="dplay">${ICON}<span>${T("Слушать диалог","დიალოგის მოსმენა")}</span></button><button class="btn ghost" data-a="dslow">${T("Медленно","ნელა")}</button></div>
+<h2 class="h2">${T("Вопросы","კითხვები")}</h2>
+${dlg.qs.map((q,qi)=>{const a=dlg.ans[qi];return `<div class="card"><div class="qq">${qi+1}. ${esc(L(q.q))}</div><div class="opts">${q.opts.map((o,i)=>`<button class="opt ${a==null?"":(o.ok?"ok":(a===i?"miss":""))}" data-a="dq" data-q="${qi}" data-i="${i}"${a!=null?" disabled":""}>${esc(L(o.t))}</button>`).join("")}</div></div>`;}).join("")}
+${n===dlg.qs.length?`<section class="card"><h3 class="h3">${T(`Правильно ${good} из ${dlg.qs.length}`,`${dlg.qs.length}-დან ${good} პასუხი სწორია.`)}</h3><p>${good===dlg.qs.length?T("Ты справляешься с диалогом на французском!","ფრანგული დიალოგი კარგად გაიგე!"):T("Послушай ещё раз и следи за текстом. Так будет легче понять разговор.","კიდევ ერთხელ მოუსმინე და თან ტექსტსაც მიჰყევი. ასე უკეთ გაიგებ.")}</p><button class="btn ghost" data-a="dreset">${T("Ответить ещё раз","თავიდან უპასუხე")}</button></section>`:""}
+<h2 class="h2">${T("Текст диалога","დიალოგის ტექსტი")}</h2>
+<div class="row"><button class="btn ghost" data-a="dtext">${dlg.text?T("Скрыть текст","ტექსტის დამალვა"):T("Показать текст","ტექსტის ჩვენება")}</button>${dlg.text?`<button class="btn ghost" data-a="dru">${dlg.ru?T("Скрыть перевод","თარგმანის დამალვა"):T("Показать перевод","თარგმანის ჩვენება")}</button>`:""}</div>
+${dlg.text?`<div class="dl">${LES(dlg.l).dial.map(l=>`<div class="dline"><b>${esc(l.w)}</b><div><span class="frc" lang="fr">${esc(l.fr)}</span>${dlg.ru?`<span class="ruline">${esc(R(l))}</span>`:""}</div>${sb(l.fr,"",false,"mini")}</div>`).join("")}</div>`:""}`;}
+function dictHtml(){return dict.map((id,k)=>{const it=item(id),r=rv.has("d"+k);return `<div class="drow"><span class="dn">${k+1}</span>${sb(P(it.fr),T("Слушать","მოსმენა"))}${sb(P(it.fr),T("Медленно","ნელა"),true)}<button class="lnk" data-a="rev" data-t="d${k}">${r?T("Скрыть","დამალვა"):T("Проверить","შემოწმება")}</button>${r?`<div class="dans"><b lang="fr">${esc(P(it.fr))}</b><span>${esc(R(it))}</span></div>`:""}</div>`;}).join("");}
+function photoTip(){const h=helper(),hk=helperKa();return `<p class="tip">${KA()?(hk?`გადაუღე ფოტო შენს ფურცელს და გაუგზავნე ${esc(hk)} შესამოწმებლად.`:"გადაუღე ფოტო შენს ფურცელს და გააგზავნე შესამოწმებლად."):(h?`Сфотографируй свой лист и отправь ${esc(h)} на проверку.`:"Сфотографируй свой лист и отправь его на проверку.")}</p>`;}
+const copyCard=ids=>`<section class="card"><h2 class="h3"><span class="rn">1</span>${T("Перепиши 3 раза","გადაწერე 3‑ჯერ")}</h2><p>${T("Переписывай фразы и читай их вслух. Так они лучше запоминаются.","გადაწერე ფრაზები და თან ხმამაღლა წაიკითხე. ასე უკეთ დაიმახსოვრებ.")}</p><ul class="copy">${ids.map(id=>`<li lang="fr">${esc(P(item(id).fr))}</li>`).join("")}</ul></section>`;
+function paperBody(short,copy,l){l=l||VL;const fr=LES(l).frame;if(short&&copy)return copyCard(copy)+photoTip();if(short)return `<section class="card"><h2 class="h3"><span class="rn">1</span>${T("Диктант","კარნახი")}</h2><p>${T("Возьми лист бумаги и ручку. Послушай фразу (сколько хочешь раз) и запиши её. Потом проверь себя.","აიღე კალამი და ფურცელი. მოუსმინე ფრაზას (რამდენჯერაც გინდა) და ჩაიწერე. მერე შენი ნაწერი სწორ პასუხს შეადარე.")}</p>${dictHtml()}</section>${photoTip()}`;
+const p=ps();return `<p class="lead">${T("Возьми лист бумаги и ручку. На экзамене тоже пишут от руки.","აიღე კალამი და ფურცელი. გამოცდაზეც ხელით წერენ.")}</p>
+<section class="card"><h2 class="h3"><span class="rn">1</span>${T("Диктант","კარნახი")}</h2><p>${T("Нажми, послушай фразу (сколько хочешь раз) и запиши её на бумаге. Потом проверь себя.","დააჭირე, მოუსმინე ფრაზას (რამდენჯერაც გინდა) და ჩაიწერე ქაღალდზე. მერე შენი ნაწერი სწორ პასუხს შეადარე.")}</p>
+${dictHtml()}<div class="row"><button class="btn ghost" data-a="newdict">${T("Новый диктант","ახალი კარნახი")}</button></div></section>
+<section class="card"><h2 class="h3"><span class="rn">2</span>${T("Перепиши 3 раза","გადაწერე 3‑ჯერ")}</h2><p>${T("Переписывай фразы и читай их вслух. Так они лучше запоминаются.","გადაწერე ფრაზები და თან ხმამაღლა წაიკითხე. ასე უკეთ დაიმახსოვრებ.")}</p><ul class="copy">${aboutOf(l).map(t=>`<li lang="fr">${esc(t)}</li>`).join("")}</ul></section>
+<section class="card"><h2 class="h3"><span class="rn">3</span>${T("Мой маленький текст","ჩემი პატარა ტექსტი")}</h2><p>${T(`Напиши по теме ${fr.length} ${plural(fr.length,"предложение","предложения","предложений")}. Вместо точек — свои слова:`,`ამ თემაზე დაწერე ${fr.length} წინადადება. წერტილების ნაცვლად — შენი სიტყვები:`)}</p>
+<div class="tpl" lang="fr">${fr.map(esc).join("<br>")}</div>
+<button class="btn ghost" data-a="rev" data-t="model">${rv.has("model")?T("Скрыть образец","ნიმუშის დამალვა"):T("Показать образец","ნიმუშის ჩვენება")}</button>
+${rv.has("model")?`<div class="model" lang="fr">${aboutOf(l).map(esc).join("<br>")}</div>`:""}
 ${photoTip()}
-<div class="row"><button class="btn" data-a="done" data-k="paper">${esc(P("Готово, я {написал|написала}"))}</button></div>${p.seen.paper?`<p class="donemsg">Отлично! Задание отмечено.</p>`:""}</section>`;}
-function oqHtml(){return OQ.map((q,k)=>{const r=rv.has("oq"+k);return `<div class="oq"><div class="line">${sb(q.q,"",false,"mini")}<b class="frc" lang="fr">${esc(q.q)}</b></div><button class="lnk" data-a="rev" data-t="oq${k}">${r?"Скрыть ответ":"Показать ответ"}</button>${r?`<div class="dans"><span>${esc(q.ru)}</span><b lang="fr">${esc(P(q.a))}</b>${sb(P(q.a),"",false,"mini")}</div>`:""}</div>`;}).join("");}
-function oralBody(short){if(short)return `<section class="card"><h2 class="h3"><span class="rn">1</span>Ответь на вопросы</h2><p>Представь, что ты в мэрии или на экзамене. Послушай вопрос и ответь вслух. Потом проверь.</p>${oqHtml()}</section>`;
-const p=ps();return `<section class="card"><h2 class="h3"><span class="rn">1</span>Повторяй за голосом</h2><p>Нажми на фразу, послушай и повтори вслух 3 раза. Громко — так лучше запоминается.</p>
-<div class="rep">${ITEMS.map(it=>`<button class="repb" data-a="say" data-i="${reg(P(it.fr))}"><b lang="fr">${esc(P(it.fr))}</b><span>[${esc(P(it.ph))}] · ${esc(P(it.ru))}</span></button>`).join("")}</div></section>
-<section class="card"><h2 class="h3"><span class="rn">2</span>Представься</h2><p>Представь, что ты в мэрии или на экзамене. Скажи вслух 5 фраз о себе, не подглядывая. Потом сравни с образцом.</p>
-<div class="row"><button class="btn ghost" data-a="rev" data-t="ohint">${rv.has("ohint")?"Скрыть подсказку":"Подсказка"}</button><button class="btn ghost" data-a="model">${ICON}<span>Образец</span></button></div>
-${rv.has("ohint")?`<div class="model" lang="fr">${ABOUT.map(t=>esc(P(t))).join("<br>")}</div>`:""}</section>
-<section class="card"><h2 class="h3"><span class="rn">3</span>Ответь на вопросы</h2><p>Послушай вопрос и ответь вслух. Потом проверь.</p>${oqHtml()}
-<div class="row"><button class="btn" data-a="done" data-k="oral">${esc(P("Готово, я {сказал|сказала} всё вслух"))}</button></div>${p.seen.oral?`<p class="donemsg">Браво! Задание отмечено.</p>`:""}</section>`;}
-function vDialog(){return top("Диалог в мэрии",true)+`<main class="wrap">${dialogBody()}</main>`;}
-function vPaper(){return top("Пишем на бумаге",true)+`<main class="wrap">${paperBody(false)}</main>`;}
-function vOral(){return top("Говорим вслух",true)+`<main class="wrap">${oralBody(false)}</main>`;}
+<div class="row"><button class="btn" data-a="done" data-k="${stepKey("paper",l)}">${esc(T(P("Готово, я {написал|написала}"),"დავასრულე, დავწერე"))}</button></div>${p.seen[stepKey("paper",l)]?`<p class="donemsg">${T("Отлично! Задание отмечено как выполненное.","შესანიშნავია! დავალება შესრულებულად მოინიშნა.")}</p>`:""}</section>`;}
+function oqHtml(list,l){const oq=LES(l||VL).oq;return (list||oq).map((q,k0)=>{const k=oq.indexOf(q);const r=rv.has("oq"+k);return `<div class="oq"><div class="line">${sb(P(q.q),"",false,"mini")}<b class="frc" lang="fr">${esc(P(q.q))}</b></div><button class="lnk" data-a="rev" data-t="oq${k}">${r?T("Скрыть ответ","პასუხის დამალვა"):T("Показать ответ","პასუხის ჩვენება")}</button>${r?`<div class="dans"><span>${esc(R(q))}</span><b lang="fr">${esc(P(q.a))}</b>${sb(P(q.a),"",false,"mini")}</div>`:""}</div>`;}).join("");}
+function oralBody(short,l){l=l||VL;const imagine=R(LES(l),"place"),ab=aboutOf(l),qIntro=T("Послушай вопрос и ответь вслух. Потом проверь.","მოუსმინე კითხვას და უპასუხე ხმამაღლა. მერე შეამოწმე.");
+if(short)return `<section class="card"><h2 class="h3"><span class="rn">1</span>${T("Ответь на вопросы","უპასუხე კითხვებს")}</h2><p>${imagine} ${qIntro}</p>${oqHtml(oqMet(ps(),l),l)}</section>`;
+const p=ps();return `<section class="card"><h2 class="h3"><span class="rn">1</span>${T("Повторяй за голосом","მოუსმინე და გაიმეორე")}</h2><p>${T("Нажми на фразу, послушай и повтори вслух 3 раза. Громко — так лучше запоминается.","დააჭირე ფრაზას, მოუსმინე და გაიმეორე ხმამაღლა 3‑ჯერ. ხმამაღლა — ასე უკეთ გამახსოვრდება.")}</p>
+<div class="rep">${LES(l).items.map(it=>`<button class="repb" data-a="say" data-i="${reg(P(it.fr))}"><b lang="fr">${esc(P(it.fr))}</b><span>[${esc(P(it.ph))}] · ${esc(R(it))}</span></button>`).join("")}</div></section>
+<section class="card"><h2 class="h3"><span class="rn">2</span>${T("Скажи несколько фраз","თქვი რამდენიმე ფრაზა")}</h2><p>${imagine} ${T(`Скажи вслух ${ab.length} ${plural(ab.length,"фразу","фразы","фраз")} по теме. Сначала не смотри в образец, потом сравни с ним свой ответ.`,`ამ თემაზე ხმამაღლა თქვი ${ab.length} ფრაზა. ნიმუშს ჯერ ნუ შეხედავ. მერე შენი პასუხი ნიმუშს შეადარე.`)}</p>
+<div class="row"><button class="btn ghost" data-a="rev" data-t="ohint">${rv.has("ohint")?T("Скрыть подсказку","მინიშნების დამალვა"):T("Подсказка","მინიშნება")}</button><button class="btn ghost" data-a="model">${ICON}<span>${T("Образец","ნიმუში")}</span></button></div>
+${rv.has("ohint")?`<div class="model" lang="fr">${aboutOf(l).map(esc).join("<br>")}</div>`:""}</section>
+<section class="card"><h2 class="h3"><span class="rn">3</span>${T("Ответь на вопросы","უპასუხე კითხვებს")}</h2><p>${qIntro}</p>${oqHtml(null,l)}
+<div class="row"><button class="btn" data-a="done" data-k="${stepKey("oral",l)}">${esc(T(P("Готово, я {сказал|сказала} всё вслух"),"დავასრულე, ყველაფერი ხმამაღლა ვთქვი"))}</button></div>${p.seen[stepKey("oral",l)]?`<p class="donemsg">${T("Браво! Задание отмечено как выполненное.","ბრავო! დავალება შესრულებულად მოინიშნა.")}</p>`:""}</section>`;}
+function vDialog(){return top(R(LES(VL).dialog),true)+`<main class="wrap">${dialogBody()}</main>`;}
+function vPaper(){return top(T("Пишем на бумаге","ვწერთ ქაღალდზე"),true)+`<main class="wrap">${paperBody(false,null,VL)}</main>`;}
+/* "Explain to your spouse" (CEFR A2 mediation, not a DELF part; 2026-12-13): a short French message to retell
+   aloud in Russian or Georgian, then the main points to compare with. */
+function explainBody(short,l){l=l||VL;const m=LES(l).med;if(!m)return "";const p=ps(),k=stepKey("explain",l),r=rv.has("mpts"),fr=m.fr.map(P);
+return `<section class="card"><h2 class="h3">${esc(P(T("Объясни {жене|мужу}","აუხსენი მეუღლეს")))}</h2>
+<p>${esc(P(T("Прочитай и послушай этот текст на французском. Потом расскажи {жене|мужу} по-русски или по-грузински, о чём он и нужно ли что-то сделать.","წაიკითხე ეს ფრანგული ტექსტი და მოუსმინე. მერე მეუღლეს ქართულად ან რუსულად აუხსენი, რაზეა საუბარი და რამე ხომ არ არის გასაკეთებელი.")))}</p>
+<div class="tpl" lang="fr"><span class="mk">${esc(m.kind)}</span>${fr.map(esc).join("<br>")}</div>
+<div class="row">${sb(fr.join(" "),T("Слушать","მოსმენა"))}${sb(fr.join(" "),T("Медленно","ნელა"),true)}</div>
+<p class="tip">${esc(P(T("Если {жены|мужа} нет рядом, объясни вслух {сам|сама}.","თუ მეუღლე გვერდით არ გყავს, ხმამაღლა მოუყევი საკუთარ თავს.")))}</p>
+<button class="btn ghost" data-a="rev" data-t="mpts">${r?T("Скрыть","დამალვა"):T("Посмотреть главные пункты","მთავარი აზრების ნახვა")}</button>
+${r?`<ul class="pts">${m.pts.map(x=>`<li>${esc(R(x))}</li>`).join("")}</ul>`:""}
+${short?"":`<div class="row"><button class="btn" data-a="done" data-k="${k}">${esc(T(P("Готово, я {объяснил|объяснила}"),"დავასრულე, ავუხსენი"))}</button></div>${p.seen[k]?`<p class="donemsg">${T("Браво! Задание отмечено как выполненное.","ბრავო! დავალება შესრულებულად მოინიშნა.")}</p>`:""}`}</section>`;}
+function vExplain(){return top(P(T("Объясни {жене|мужу}","აუხსენი მეუღლეს")),true)+`<main class="wrap">${explainBody(false,VL)}</main>`;}
+function vOral(){return top(T("Говорим вслух","ვლაპარაკობთ ხმამაღლა"),true)+`<main class="wrap">${oralBody(false,VL)}</main>`;}
 
 /* ---------- session screens ---------- */
 function runTop(){const r=run;let left,mid;
-if(r.kind==="session"){left=`<button class="back" data-a="pause">${PAUSE}<span>Пауза</span></button>`;
-mid=`<div class="path" aria-hidden="true">${STOPS.map((s,i)=>(i?`<b class="${i<=r.si?"done":""}"></b>`:"")+`<i class="${i<r.si?"done":i===r.si?"now":""}"></i>`).join("")}</div><div class="pname">Шаг ${r.si+1} из ${STOPS.length}: ${esc(STOPS[r.si].ru)}</div>`;}
-else{left=`<button class="back" data-a="quit">‹ Назад</button>`;mid=`<div class="ttl">${r.kind==="extra"?"Ещё 10 минут":"Упражнения"}</div>`;}
+if(r.kind==="session"||r.kind==="round"){const S=stopsOf(r);left=r.kind==="session"?`<button class="back" data-a="pause">${PAUSE}<span>${T("Пауза","პაუზა")}</span></button>`:`<button class="back" data-a="quit">${T("‹ Назад","‹ უკან")}</button>`;
+mid=`<div class="path" aria-hidden="true">${S.map((s,i)=>(i?`<b class="${i<=r.si?"done":""}"></b>`:"")+`<i class="${i<r.si?"done":i===r.si?"now":""}"></i>`).join("")}</div><div class="pname">${r.kind==="round"?T("Ещё круг","კიდევ ერთი წრე")+" · ":T(`Шаг ${r.si+1} из ${S.length}`,`ნაბიჯი ${r.si+1}/${S.length}`)+": "}${esc(R(S[r.si]))}</div>`;}
+else{left=`<button class="back" data-a="quit">${T("‹ Назад","‹ უკან")}</button>`;mid=`<div class="ttl">${r.kind==="test"?esc(testBtn()):r.kind==="fix"?T("Работа над ошибками","შეცდომებზე მუშაობა"):T("Упражнения","სავარჯიშოები")}</div>`;}
 /* The bar counts only the planned cards, so it never moves back after a mistake. */
 const base=r.q.filter(c=>!c.re).length,dn=r.q.slice(0,r.i).filter(c=>!c.re).length;
-return `<header class="top"><div class="in">${left}<div class="mid">${mid}</div>${syncBtn()}</div><div class="stopbar"><i style="width:${Math.round(dn/Math.max(1,base)*100)}%"></i></div></header>`;}
+return `<header class="top"><div class="in">${left}<div class="mid">${mid}</div>${syncBtn()}${lngBtn()}</div><div class="stopbar"><i style="width:${Math.round(dn/Math.max(1,base)*100)}%"></i></div></header>`;}
 function gapHtml(t,fill){const parts=esc(t).split("___");return parts[0]+(fill!=null?`<u class="gapf">${esc(fill)}</u>`:`<span class="gap"></span>`)+(parts[1]||"");}
-function exBody(e){let b=`<p class="q">${esc(e.q)}</p>`;
-if(e.type==="listen_fr"||e.type==="listen_ru")b+=`<button class="speak" data-a="say" data-i="${reg(e.audio)}" aria-label="Слушать">${ICON}</button><div class="slow">${sb(e.audio,"Медленно",true)}</div>`;
-if(e.type==="fr_ru")b+=`<div class="fr" lang="fr">${esc(e.show)}</div><div class="say">${sb(e.fr,"Слушать")}</div>`;
-if(e.type==="ru_fr"||e.type==="order"||e.type==="type")b+=`<div class="big">${esc(e.show)}</div>`;
-if(e.type==="type")b+=`<div class="say">${sb(e.audio,"Подсказка: послушать")}</div>`;
-if(e.type==="gap")b+=`<div class="fr" lang="fr">${gapHtml(e.gap,e.done?e.opts.find(o=>o.ok).t:null)}</div><div class="hintru">${esc(e.show)}</div>`;
-if(e.type==="situation")b+=`<div class="scen">${esc(e.scen)}</div>${e.line?`<div class="line">${sb(e.line,"",false,"mini")}<b class="frc" lang="fr">${esc(e.line)}</b></div>`:""}`;
-if(e.opts)b+=`<div class="opts">${e.opts.map((o,i)=>`<button class="opt ${e.done?(o.ok?"ok":(e.pick===i?"miss":"")):""}" data-a="opt" data-i="${i}"${e.done?" disabled":""}${/^(listen_fr|ru_fr|situation|gap)$/.test(e.type)?' lang="fr"':""}>${esc(o.t)}</button>`).join("")}</div>`;
-if(e.type==="order")b+=`<div class="slots" aria-label="Твоя фраза">${e.sel.length?e.sel.map((ti,k)=>`<button class="tile" data-a="untile" data-i="${k}"${e.done?" disabled":""}>${esc(e.tiles[ti])}</button>`).join(""):`<span class="ph0">Нажимай на слова по порядку</span>`}</div>
+function exBody(e){let b=`<p class="q">${esc(L(e.q))}</p>`;
+if(e.type==="listen_fr"||e.type==="listen_ru")b+=`<button class="speak" data-a="say" data-i="${reg(e.audio)}" aria-label="${T("Слушать","მოსმენა")}">${ICON}</button><div class="slow">${sb(e.audio,T("Медленно","ნელა"),true)}</div>`;
+if(e.full&&canHear())b+=`<button class="speak" data-a="say" data-i="${reg(e.audio)}" aria-label="${T("Слушать","მოსმენა")}">${ICON}</button>${e.test?"":`<div class="slow">${sb(e.audio,T("Медленно","ნელა"),true)}</div>`}`;
+if(e.type==="fr_ru")b+=`<div class="fr" lang="fr">${esc(e.show)}</div><div class="say">${sb(e.fr,T("Слушать","მოსმენა"))}</div>`;
+if(e.type==="ru_fr"||e.type==="order"||e.type==="type")b+=`<div class="big">${esc(L(e.show))}</div>`;
+const easyType=e.type==="type"&&!e.test&&!e.full&&sc(e.id)<=2;
+if(easyType)b+=`<div class="say">${sb(e.audio,T("Подсказка: послушать","მინიშნება: მოსმენა"))}</div>`;
+if(e.type==="gap")b+=`<div class="fr" lang="fr">${gapHtml(e.gap,e.done?e.opts.find(o=>o.ok).t:null)}</div><div class="hintru">${esc(L(e.show))}</div>`;
+if(e.type==="situation")b+=`<div class="scen">${esc(L(e.scen))}</div>${e.line?`<div class="line">${sb(e.line,"",false,"mini")}<b class="frc" lang="fr">${esc(e.line)}</b></div>`:""}`;
+if(e.opts)b+=`<div class="opts">${e.opts.map((o,i)=>`<button class="opt ${e.done?(o.ok?"ok":(e.pick===i?"miss":"")):""}" data-a="opt" data-i="${i}"${e.done?" disabled":""}${/^(listen_fr|ru_fr|situation|gap)$/.test(e.type)?' lang="fr"':""}>${esc(L(o.t))}</button>`).join("")}</div>`;
+if(e.type==="order")b+=`<div class="slots" aria-label="${T("Твоя фраза","შენი ფრაზა")}">${e.sel.length?e.sel.map((ti,k)=>`<button class="tile" data-a="untile" data-i="${k}"${e.done?" disabled":""}>${esc(e.tiles[ti])}</button>`).join(""):`<span class="ph0">${T("Нажимай на слова по порядку","დააჭირე სიტყვებს თანმიმდევრობით")}</span>`}</div>
 <div class="pool">${e.tiles.map((t,i)=>`<button class="tile ${e.sel.includes(i)?"used":""}" data-a="tile" data-i="${i}"${e.done?" disabled":""}>${esc(t)}</button>`).join("")}</div>
-${e.done?"":`<button class="btn go" data-a="check"${e.sel.length<e.tiles.length?" disabled":""}>Проверить</button>`}`;
-if(e.type==="type")b+=`<input class="ty" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Ответ по-французски"${e.done?" disabled":""} value="${esc(e.typed||"")}" placeholder="Пиши здесь…"><div class="hint" aria-hidden="true">${esc(hintOf(e.typeAns))}</div>${e.done?"":`<button class="btn go" data-a="check">Проверить</button><p class="tip">Если на клавиатуре русские буквы, переключи её на латиницу.</p>`}`;
-if(!e.done)b+=`<button class="lnk center" data-a="dunno">Не знаю — покажи ответ</button>`;
+${e.done?"":`<button class="btn go" data-a="check"${e.sel.length<e.tiles.length?" disabled":""}>${T("Проверить","შემოწმება")}</button>`}`;
+if(e.type==="type")b+=`<input class="ty" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${T("Ответ по-французски","პასუხი ფრანგულად")}"${e.done?" disabled":""} value="${esc(e.typed||"")}" placeholder="${T("Пиши здесь…","წერე აქ…")}">${easyType?`<div class="hint" aria-hidden="true">${esc(hintOf(e.typeAns))}</div>`:""}${e.kbd&&!e.done?`<p class="notice" role="status">${e.kbd==="ka"?T("Это грузинские буквы. Нажми 🌐 на клавиатуре или удерживай пробел. Выбери клавиатуру с буквами A, B, C и напиши ответ ещё раз.","ეს ქართული ასოებია. კლავიატურაზე დააჭირე 🌐-ს. თუ ამ ნიშანს ვერ ხედავ, გამოტოვების ღილაკს დიდხანს დააჭირე. აირჩიე კლავიატურა, რომელზეც A, B, C ჩანს, და თავიდან დაწერე."):T("Это русские буквы. Нажми 🌐 на клавиатуре или удерживай пробел. Выбери клавиатуру с буквами A, B, C и напиши ответ ещё раз.","ეს რუსული ასოებია. კლავიატურაზე დააჭირე 🌐-ს. თუ ამ ნიშანს ვერ ხედავ, გამოტოვების ღილაკს დიდხანს დააჭირე. აირჩიე კლავიატურა, რომელზეც A, B, C ჩანს, და თავიდან დაწერე.")}</p>`:""}${e.done?"":`<button class="btn go" data-a="check">${T("Проверить","შემოწმება")}</button>${e.kbd?"":`<p class="tip">${T("Если на клавиатуре русские или грузинские буквы, переключись на клавиатуру с A, B, C.","თუ კლავიატურაზე ქართული ან რუსული ასოებია, აირჩიე კლავიატურა, რომელზეც A, B, C ჩანს.")}</p>`}`}`;
+if(!e.done)b+=`<button class="lnk center" data-a="dunno">${e.test?T("Не знаю","არ ვიცი"):T("Не знаю — покажи ответ","არ ვიცი — მაჩვენე პასუხი")}</button>`;
 return b;}
 function sheet(e){const ok=e.right;
-const ans=e.type==="situation"?`<div class="fr" lang="fr">${esc(e.sayText)}</div><div class="ru">${esc(e.expl)}</div>`:`<div class="fr" lang="fr">${esc(e.fr)}</div>${e.ph?`<div class="ph">[${esc(e.ph)}]</div>`:""}<div class="ru">${esc(e.ru)}</div>`;
-const head=ok?e.praise:e.dunno?"Ничего страшного! Вот ответ:":"Почти! Правильно так:";
-const mine=e.dunno?"":e.opts?(e.pick>=0&&e.opts[e.pick]?e.opts[e.pick].t:""):e.type==="order"?e.sel.map(i=>e.tiles[i]).join(" "):e.type==="type"?(e.typed||""):"";
-const later=ok||e.g?"":e.again?`<p class="later">Эта фраза вернётся чуть позже.</p>`:`<p class="later">Мы ещё вернёмся к этой фразе в другой день.</p>`;
-return `<section class="sheet ${ok?"ok":"almost"}" id="fb" role="status"><div class="sheet-in"><div class="sheet-h">${face(ok?"smile":"soft","face sm")}<h3>${esc(head)}</h3></div>${ans}${!ok&&mine?`<p class="was">Твой ответ: <s>${esc(mine)}</s></p>`:""}
-<div class="say">${sb(e.sayText,"Слушать ещё")}${sb(e.sayText,"Медленно",true)}</div>${later}<button class="btn go" data-a="next">Дальше</button></div></section>`;}
-function helloCard(c){const p=ps();return `<section class="hero"><div class="herorow">${face("smile","face clip")}<div class="bubble"><span class="hw">Bonjour ${esc(me().fr)} !</span><span class="bru">Начнём! Сегодня: ${planText()}.</span></div></div></section>
+const ans=e.type==="situation"?`<div class="fr" lang="fr">${esc(e.sayText)}</div><div class="ru">${esc(L(e.expl))}</div>`:`<div class="fr" lang="fr">${esc(e.fr)}</div>${e.ph?`<div class="ph">[${esc(e.ph)}]</div>`:""}<div class="ru">${esc(L(e.ru))}</div>`;
+const sd=seedNow(),c=cname(sd),first=!ok&&!e.dunno&&run&&run.n-run.ok===1;
+const fx=ok?"smile":e.dunno||first?"kind":"neutral";
+const head=ok?`<span lang="fr" class="frp">${pickS(["Très bien !","Bravo !","Parfait !","Super !"],sd)}</span> `+pickS([T(`${kaw("ყოჩაღ"+(c?", "+c:""))}!`,`ყოჩაღ${cv(sd)}!`),T("Точно!","ზუსტად!"),T("Правильно! Так держать.","სწორია! ასე გააგრძელე."),T(`${kaw("ყოჩაღ, ყოჩაღ")}!`,"ყოჩაღ, ყოჩაღ!")],sd)
+:esc(e.dunno?T("Ничего страшного! Вот ответ:","არაუშავს! აი პასუხი:"):first?"":T("Почти! Правильно так:","თითქმის! სწორია ასე:"))+(first?T(`${kaw("დაიკიდე"+(c?", "+c:"")+", შემდეგზე უკეთესად გამოგივა.")} Правильно так:`,`დაიკიდე${cv(sd)}, შემდეგზე უკეთესად გამოგივა. სწორია ასე:`):"");
+const mine=e.dunno?"":e.opts?(e.pick>=0&&e.opts[e.pick]?L(e.opts[e.pick].t):""):e.type==="order"?e.sel.map(i=>e.tiles[i]).join(" "):e.type==="type"?(e.typed||""):"";
+const later=ok||e.g?"":e.again?`<p class="later">${T("Эта фраза вернётся чуть позже.","ეს ფრაზა ცოტა მოგვიანებით დაბრუნდება.")}</p>`:`<p class="later">${T("Мы ещё вернёмся к этой фразе в другой день.","ამ ფრაზას სხვა დღეს კიდევ დავუბრუნდებით.")}</p>`;
+return `<section class="sheet ${ok?"ok":"almost"}" id="fb" role="status"><div class="sheet-in"><div class="sheet-h">${face(fx,"face sm")}<h3>${head}</h3></div>${ans}${!ok&&mine?`<p class="was">${T("Твой ответ:","შენი პასუხი:")} <s>${esc(mine)}</s></p>`:""}
+${ok&&e.accent?`<p class="later">${T("Обрати внимание на знаки у букв:","ასოებთან ნიშნებს დააკვირდი:")} <b lang="fr">${esc(e.typeAns)}</b></p>`:""}<div class="say">${sb(e.sayText,T("Слушать ещё","ხელახლა მოსმენა"))}${sb(e.sayText,T("Медленно","ნელა"),true)}</div>${later}<button class="btn go" data-a="next">${T("Дальше","შემდეგი")}</button></div></section>`;}
+function helloCard(c){const p=ps();return `<section class="hero">${coach("soft",`<span class="hw" lang="fr">Bonjour ${esc(me().fr)} !</span><span class="gsl">${T(`Ну что${cv()}, начинаем! Сегодня:`,`აბა${cv()}, დავიწყოთ! დღეს:`)} ${planText()}.</span>`)}</section>
 ${podHtml()}
-${!p.seen.voice&&hasTTS?`<section class="card"><h2 class="h3">Проверим звук</h2><p>Нажми на кнопку. Ты слышишь французский голос?</p><div class="say">${sb("Bonjour ! Je m'appelle "+me().fr+".","Послушать")}</div><div class="row"><button class="btn ghost" data-a="voiceok">Да, слышу</button><button class="btn ghost" data-a="voiceno">Не слышу</button></div>${c.voice==="no"?`<p class="notice">Сделайте звук телефона громче. Если голос говорит не по-французски, откройте на телефоне: ${esc(VOICE_STEPS)} Пока голоса нет, упражнений на слух не будет.</p>`:""}</section>`:soundNote()}
-<button class="btn go dock" data-a="next">Поехали!</button>`;}
-function introCard(c){const it=item(c.id);return `<p class="q">Новая фраза. Послушай и повтори вслух 2 раза.</p><article class="card"><div class="fr xl" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(P(it.ru))}</div><div class="say">${sb(P(it.fr),"Слушать")}${sb(P(it.fr),"Медленно",true)}</div>${it.note?`<div class="note">${esc(P(it.note))}</div>`:""}</article><button class="btn go dock" data-a="next">Дальше</button>`;}
-function ruleCard(c){const r=RULES.find(x=>x.n===c.r);return `<p class="q">Почему так? Одно простое правило.</p><section class="card"><h2 class="h3"><span class="rn">${r.n}</span>${esc(r.ru)}</h2>${r.html()}</section><button class="btn go dock" data-a="next">Понятно</button>`;}
+${p.days.length?"":`<section class="card"><h2 class="h3">${T("Как заниматься","როგორ ვიმეცადინოთ")}</h2>${TIPS()}</section>`}
+${needCheck()?voiceCheckHtml():soundNote()}
+<button class="btn go dock" data-a="next">${T("Поехали!","წავედით!")}</button>`;}
+function introCard(c){const it=item(c.id);return `${coach("soft",c.again?T("Вернёмся к этой фразе. Послушай и повтори вслух 2 раза.","ამ ფრაზას დავუბრუნდეთ. მოუსმინე და ხმამაღლა ორჯერ გაიმეორე."):T("Новая фраза. Послушай и повтори вслух 2 раза.","ახალი ფრაზა. მოუსმინე და გაიმეორე ხმამაღლა 2‑ჯერ."))}<article class="card"><div class="fr xl" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(R(it))}</div><div class="say">${sb(P(it.fr),T("Слушать","მოსმენა"))}${sb(P(it.fr),T("Медленно","ნელა"),true)}</div>${it.note?`<div class="note">${esc(R(it,"note"))}</div>`:""}</article><button class="btn go dock" data-a="next">${T("Дальше","შემდეგი")}</button>`;}
+function ruleCard(c){const r=LES(c.l||1).rules.find(x=>x.n===c.r);return `${coach("soft",T("Почему так? Одно простое правило.","რატომ ვამბობთ ასე? ერთი მარტივი წესი."))}<section class="card"><h2 class="h3"><span class="rn">${r.n}</span>${esc(R(r))}</h2>${r.html()}</section><button class="btn go dock" data-a="next">${T("Понятно","გასაგებია")}</button>`;}
 function pairsCard(c){const done=c.matched.length===c.left.length,cls=(id,side)=>c.matched.includes(id)?"ok":(side==="l"?c.pl:c.pr)===id?"sel":c.miss&&c.miss[side==="l"?0:1]===id?"miss":"";
-return `<p class="q">Игра: найди пары. Нажми на французскую фразу, потом на её перевод.</p><div class="pairs">
+return `${coach("soft",T("Игра: найди пары. Нажми на французскую фразу, потом на её перевод.","თამაში: იპოვე წყვილები. დააჭირე ფრანგულ ფრაზას, მერე მის თარგმანს."))}<div class="pairs">
 <div class="pcol">${c.left.map(id=>`<button class="pbtn ${cls(id,"l")}" data-a="pair" data-s="l" data-id="${esc(id)}" lang="fr"${c.matched.includes(id)?" disabled":""}>${esc(P(item(id).fr))}</button>`).join("")}</div>
-<div class="pcol">${c.right.map(id=>`<button class="pbtn ${cls(id,"r")}" data-a="pair" data-s="r" data-id="${esc(id)}"${c.matched.includes(id)?" disabled":""}>${esc(P(item(id).ru))}</button>`).join("")}</div></div>
-${c.miss?`<p class="later" role="status">Это не пара. Попробуй ещё раз.</p>`:""}
-${done?`<p class="donemsg">Все пары найдены — браво!</p><button class="btn go dock" data-a="next">Дальше</button>`:""}`;}
-function taskCard(c){const skip=`<button class="lnk center" data-a="next">Пропустить задание</button>`;
-if(c.t==="dialog"){const all=Object.keys(dlg.ans).length===DQ.length;return `<p class="q">Задание: слушаем, как на экзамене.</p>${dialogBody()}${all?`<button class="btn go dock" data-a="taskdone">Дальше</button>`:skip}`;}
-if(c.t==="paper")return `<p class="q">Задание: пишем на бумаге, как на экзамене.</p>${paperBody(true)}<button class="btn go dock" data-a="taskdone">${esc(P("Готово, я {написал|написала}"))}</button>${skip}`;
-return `<p class="q">Задание: говорим вслух, как на экзамене.</p>${oralBody(true)}<button class="btn go dock" data-a="taskdone">${esc(P("Готово, я {ответил|ответила} вслух"))}</button>${skip}`;}
+<div class="pcol">${c.right.map(id=>`<button class="pbtn ${cls(id,"r")}" data-a="pair" data-s="r" data-id="${esc(id)}"${c.matched.includes(id)?" disabled":""}>${esc(R(item(id)))}</button>`).join("")}</div></div>
+${c.miss&&!done?`<div role="status">${coach("neutral",T("Это не пара. Попробуй ещё раз.","ეს წყვილი არ არის. სცადე კიდევ ერთხელ."))}</div>`:""}
+${done?`${coach("proud",T(`Все пары найдены — ${kaw("საღოლ")}!`,"ყველა წყვილი იპოვე — საღოლ!"))}<button class="btn go dock" data-a="next">${T("Дальше","შემდეგი")}</button>`:""}`;}
+/* the course author's own words, in Georgian, when the learner wants to stop during the task (2026-12-02).
+   How he calls each parent comes from the Sheet (Profiles, "call"); with no word there, no message. */
+function nudgeHtml(){const c=cname();return `<section class="card nudge" role="status"><div class="herorow">${face("soft","face sm")}<div class="bubble" lang="ka">${esc(c)}, ეს ყველაფერი შენთვის გავაკეთე. მთელი გულით მინდა, რომ ისწავლო. ცოტაც სცადე. მჯერა, რომ გამოგივა.</div></div>
+<button class="btn ghost go" data-a="nudgeok">${T("Делаю задание","ვაკეთებ დავალებას")}</button><button class="lnk center" data-a="pause" data-f="1">${T("Пауза, доделаю сегодня","პაუზა, დღესვე დავასრულებ")}</button></section>`;}
+function taskCard(c){const n=run.nudge?nudgeHtml():"";
+if(c.t==="dialog"){const all=Object.keys(dlg.ans).length===dlg.qs.length;return n+`${coach("soft",T("Задание: слушаем, как на экзамене.","დავალება: ვუსმენთ, როგორც გამოცდაზე."))}${dialogBody()}${all?`<button class="btn go dock" data-a="taskdone">${T("Дальше","შემდეგი")}</button>`:""}`;}
+if(c.t==="explain")return n+`${coach("soft",esc(P(T("Задание: объясни {жене|мужу}, что тут написано.","დავალება: მეუღლეს აუხსენი, რა წერია."))))}${explainBody(true,c.l||1)}<button class="btn go dock" data-a="taskdone">${esc(T(P("Готово, я {объяснил|объяснила}"),"დავასრულე, ავუხსენი"))}</button>`;
+if(c.t==="paper")return n+`${coach("soft",T("Задание: пишем на бумаге, как на экзамене.","დავალება: ვწერთ ქაღალდზე, როგორც გამოცდაზე."))}${paperBody(true,c.copy,c.l||1)}<button class="btn go dock" data-a="taskdone">${esc(T(P("Готово, я {написал|написала}"),"დავასრულე, დავწერე"))}</button>`;
+return n+`${coach("soft",T("Задание: говорим вслух, как на экзамене.","დავალება: ვლაპარაკობთ ხმამაღლა, როგორც გამოცდაზე."))}${oralBody(true,c.l||1)}<button class="btn go dock" data-a="taskdone">${esc(T(P("Готово, я {ответил|ответила} вслух"),"დავასრულე, ხმამაღლა ვუპასუხე"))}</button>`;}
 function vRun(){const c=run.cur;let b,sh="";
 if(c.k==="hello")b=helloCard(c);else if(c.k==="intro")b=introCard(c);else if(c.k==="rule")b=ruleCard(c);else if(c.k==="pairs")b=pairsCard(c);else if(c.k==="task")b=taskCard(c);
 else{b=exBody(c);if(c.done)sh=sheet(c);}
 return runTop()+`<main class="wrap${sh?" has-sheet":""}">${b}</main>${sh}`;}
 function confetti(){const cols=["var(--blue)","var(--red)","var(--ok)","var(--gold)"];let s="";for(let i=0;i<28;i++)s+=`<i style="left:${Math.round(Math.random()*100)}%;background:${cols[i%4]};animation-delay:${(Math.random()*.35).toFixed(2)}s"></i>`;return s;}
-function vDone(){const r=run||{kind:"session",sec:0,reviewed:[],newIds:[],ok:0,n:0},p=ps(),min=Math.max(1,Math.round(r.sec/60)),ses=r.kind==="session";
+function testDone(r){const n=r.l,left=testLeft(n).length,all=testKeys(n).length,nx=LESSONS.find(l=>l.n===n+1);
+if(r.passed)return top(T("Браво!","ბრავო!"),false)+`<main class="wrap"><div class="confetti" aria-hidden="true">${confetti()}</div>
+<section class="hero center">${face("proud","face")}<div class="stamp">100 %</div></section>
+<h1 class="h1">${T(`Урок ${n} сдан!`,`გაკვეთილი ${n} ჩაბარებულია!`)}</h1>
+${coach("proud",T(`${kaw("საღოლ"+(cname()?", "+cname():""))}! Тест сдан на 100 %.`,`საღოლ${cv()}! ტესტი 100 %-ით ჩააბარე.`))}
+<p class="lead">${esc(nx?T(`Открыт урок ${n+1}: «${nx.ru}». Новые фразы придут в следующем занятии.`,`გაიხსნა გაკვეთილი ${n+1}: „${nx.ka}“. ახალ ფრაზებს შემდეგ მეცადინეობაზე ისწავლი.`):T("Весь курс пройден. Теперь можешь повторять фразы из всех уроков.","მთელი კურსი გაიარე. ახლა შეგიძლია ყველა გაკვეთილის ფრაზები გაიმეორო."))}</p>
+<p class="tip">${esc(T("Ты будешь снова встречать знакомые фразы в упражнениях, чтобы их не забыть.","ძველ ფრაზებს ისევ გაიმეორებ, რომ არ დაგავიწყდეს."))}</p>
+<button class="btn go" data-a="home">${T("На главную","მთავარზე")}</button></main>`;
+const fix=r.kind==="fix";
+return top(testBtn(),false)+`<main class="wrap"><section class="hero center">${face("smile","face")}</section>
+<h1 class="h1">${fix?T("Ошибки разобраны!","შეცდომები გავარჩიეთ!"):T("Тест окончен","ტესტი დასრულდა")}</h1>
+${fix?"":coach("kind",T(`${kaw("დაიკიდე"+(cname()?", "+cname():"")+", შემდეგზე უკეთესად გამოგივა.")}`,`დაიკიდე${cv()}, შემდეგზე უკეთესად გამოგივა.`))}
+<div class="facts"><div class="fact"><b>${all-left}</b><span>${T(`из ${all} — правильно`,`სწორი პასუხები (${all}‑დან)`)}</span></div><div class="fact"><b>${left}</b><span>${T(plural(left,"вопрос остался","вопроса осталось","вопросов осталось"),"კითხვა დარჩა")}</span></div></div>
+<p class="lead">${esc(fix?T("Теперь ответь только на оставшиеся вопросы. Правильные ответы уже засчитаны.","ახლა მხოლოდ დარჩენილ კითხვებს უპასუხე. სწორი პასუხები უკვე ჩათვლილია."):T(P("Ошибки — это нормально. Сначала потренируем фразы, в которых ты {ошибся|ошиблась}. Потом вернёмся только к вопросам, на которые ты {ответил|ответила} неправильно."),"შეცდომის დაშვება ნორმალურია. ჯერ იმ ფრაზებზე ვივარჯიშებთ, რომლებშიც შეცდი. მერე მხოლოდ იმ კითხვებს დავუბრუნდებით, რომლებსაც არასწორად უპასუხე."))}</p>
+<button class="btn go" data-a="start" data-m="${fix?"test":"fix"}">${fix?T("Ответить на оставшиеся вопросы","უპასუხე დარჩენილ კითხვებს"):T("Потренировать эти фразы","ამ ფრაზებზე ვარჯიში")}</button>
+<button class="btn ghost go" data-a="home">${T("Позже","მოგვიანებით")}</button></main>`;}
+function vDone(){const r=run||{kind:"session",sec:0,reviewed:[],newIds:[],ok:0,n:0};if(r.kind==="test"||r.kind==="fix")return testDone(r);const p=ps(),min=Math.max(1,Math.round(r.sec/60)),ses=r.kind==="session"||r.kind==="round";
 const rev=ses&&r.reviewed.length>0,f2=rev?r.reviewed.length:r.n,f3=ses?r.newIds.length:r.ok;
-return top("Браво!",false)+`<main class="wrap"><div class="confetti" aria-hidden="true">${confetti()}</div>
+return top(T("Браво!","ბრავო!"),false)+`<main class="wrap"><div class="confetti" aria-hidden="true">${confetti()}</div>
 <section class="hero center">${face("proud","face")}<div class="stamp">Très<br>bien !</div></section>
-<h1 class="h1">${ses?"Занятие окончено!":"Серия окончена!"}</h1>
-<div class="facts"><div class="fact"><b>${min}</b><span>${plural(min,"минута","минуты","минут")}</span></div><div class="fact"><b>${f2}</b><span>${rev?plural(f2,"фраза повторена","фразы повторены","фраз повторено"):plural(f2,"ответ","ответа","ответов")}</span></div><div class="fact"><b>${f3}</b><span>${ses?plural(f3,"новая фраза","новые фразы","новых фраз"):plural(f3,"правильный","правильных","правильных")}</span></div></div>
+<h1 class="h1">${r.kind==="session"?T("Занятие окончено!","მეცადინეობა დასრულდა!"):r.kind==="round"?T("Круг окончен!","წრე დასრულდა!"):T("Серия окончена!","სერია დასრულდა!")}</h1>
+${coach("proud",r.kind==="session"?T(`${kaw("საღოლ"+(cname()?", "+cname():""))}! На сегодня всё. До завтра!`,`საღოლ${cv()}! დღეისთვის სულ ეს არის. ხვალამდე!`):T(`${kaw("ყოჩაღ"+(cname()?", "+cname():""))}!`,`ყოჩაღ${cv()}!`))}
+<div class="facts"><div class="fact"><b>${min}</b><span>${T(plural(min,"минута","минуты","минут"),"წუთი")}</span></div><div class="fact"><b>${f2}</b><span>${rev?T(plural(f2,"фраза повторена","фразы повторены","фраз повторено"),"გამეორებული ფრაზა"):T(plural(f2,"ответ","ответа","ответов"),"პასუხი")}</span></div><div class="fact"><b>${f3}</b><span>${ses?T(plural(f3,"новая фраза","новые фразы","новых фраз"),"ახალი ფრაზა"):T(plural(f3,"правильный","правильных","правильных"),"სწორი პასუხი")}</span></div></div>
 ${weekHtml(p)}
-${ses?`<p class="lead">Завтра — новое занятие. Фразы сами вернутся, когда придёт время их повторить.</p>`:""}
-${r.kind==="practice"?`<button class="btn go" data-a="practice" data-b="${r.blk||0}">Ещё 12 упражнений</button><button class="btn ghost go" data-a="quit">Назад к упражнениям</button>`:`<button class="btn go" data-a="home">Готово</button><button class="btn ghost go" data-a="start" data-m="extra">Ещё 10 минут</button>`}</main>`;}
+${ses?`<p class="lead">${esc(moreText())}</p>`:""}
+${r.kind==="practice"?`<button class="btn go" data-a="practice" data-b="${r.blk||0}">${T("Ещё 12 упражнений","კიდევ 12 სავარჯიშო")}</button><button class="btn ghost go" data-a="quit">${T("Назад к упражнениям","სავარჯიშოებზე დაბრუნება")}</button>`:testReady(p)?`<button class="btn go" data-a="start" data-m="test">${esc(testBtn())}</button>`:`<button class="btn go" data-a="start" data-m="round">${esc(moreBtn())}</button><button class="btn ghost go" data-a="home">${T("На сегодня хватит","დღეს აქ დავასრულებ")}</button>`}${ses&&testReady(p)?`<button class="btn ghost go" data-a="start" data-m="round">${esc(moreBtn())}</button>`:""}</main>`;}
 
 function render(){SAY=[];const app=$("#app");let h;
-if(view!=="who"&&!PROF[st.who])view="who";
+if(view!=="who"&&!hasLearner())view="who";
+document.documentElement.lang=view==="who"?"ru":lang();
 if(updateReady&&(view==="home"||view==="who")){updateReady=false;location.reload();return;}
 if(view==="run"&&!(run&&run.cur))view="home";
 switch(view){case"who":h=vWho();break;case"run":h=vRun();break;case"done":h=vDone();break;case"progress":h=vProgress();break;case"all":h=vAll();break;
 case"discover":h=vDiscover();break;case"rules":h=vRules();break;case"exmenu":h=vExMenu();break;case"words":h=vWords();break;
-case"dialog":dlg=dlg||newDlg();h=vDialog();break;case"paper":dict=dict||newDict();h=vPaper();break;case"oral":h=vOral();break;default:view="home";h=vHome();}
+case"dialog":dlg=dlg&&dlg.l===VL?dlg:newDlg(VL);h=vDialog();break;case"paper":dict=dict&&dict.l===VL?dict:newDict(5,VL);h=vPaper();break;case"oral":h=vOral();break;case"explain":h=vExplain();break;case"help":h=vHelp();break;default:view="home";h=vHome();}
 app.innerHTML=h;
+/* A new card, sheet or screen starts the double-tap clock (review #18). */
+const sig=view+":"+(view==="run"&&run?run.si+":"+run.i+":"+(run.cur&&run.cur.done?1:0)+":"+(run.nudge?1:0):"");if(sig!==drawnSig){drawnSig=sig;drawnAt=Date.now();}
+/* Keep one extra history entry on every screen but home, so Android's back gesture stays in the app (review #16). */
+if(!histArmed&&view!=="home"&&!(view==="who"&&!hasLearner())){try{history.pushState({g:1},"");histArmed=true;}catch(x){}}
 /* Keep the question scrollable above the feedback sheet, whatever its height. */
 const fb=document.getElementById("fb"),mn=app.querySelector("main");if(fb&&mn)mn.style.paddingBottom=(fb.offsetHeight+24)+"px";
 if(view==="run"&&run.fresh){run.fresh=false;const c=run.cur;
-if(c.type==="listen_fr"||c.type==="listen_ru")say(c.audio);else if(c.type==="situation"&&c.line)say(c.line);else if(c.k==="intro")say(P(item(c.id).fr));}}
+if(!canHear()){}else if(c.type==="listen_fr"||c.type==="listen_ru"||c.full)say(c.audio);else if(c.type==="situation"&&c.line)say(c.line);else if(c.k==="intro")say(P(item(c.id).fr));}}
 const hl=i=>document.querySelectorAll(".dline").forEach((el,k)=>el.classList.toggle("now",k===i));
-function toast(text){const el=$("#toast");if(!el)return;el.textContent=text;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),5000);}
+function toast(text){const el=$("#toast");if(!el)return;el.textContent=text;el.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("on"),Math.max(8000,text.length*70));}
 /* Starting a session or a series: when the saved progress is old, fetch the other phones'
    progress first (at most 3 s), and never score answers before the first successful pull. */
 function startGuarded(a,d){if(seriesWait)return;
-const go=()=>{if(a==="practice")startPractice(d.b);else if(d.m==="resume")resumeSession();else if(d.m==="extra")startExtra();else startSession();};
+const go=()=>{if(a==="practice")startPractice(d.b);else if(d.m==="test")startTest();else if(d.m==="fix")startFix();else if(d.m==="resume")resumeSession();else if(d.m==="round"||d.m==="extra")startRound();else startSession();};
 const linked=cfg.k&&!cfg.bad,online=navigator.onLine!==false;
-if(linked&&!st.synced&&!online){toast(NEED_SYNC);return;}
+if(linked&&!st.synced&&!online){toast(NEED_SYNC());return;}
 if(linked&&online&&(!st.synced||Date.now()-SY.lastPull>3e5)){const tok=seriesWait={v:view};
 document.querySelectorAll('[data-a="start"],[data-a="practice"]').forEach(el=>{el.classList.add("wait");el.disabled=true;});
-const fin=()=>{if(seriesWait!==tok)return;seriesWait=null;if(view!==tok.v)return;if(!st.synced){render();toast(NEED_SYNC);return;}go();render();window.scrollTo(0,0);};
+const fin=()=>{if(seriesWait!==tok)return;seriesWait=null;if(view!==tok.v)return;if(!st.synced){render();toast(NEED_SYNC());return;}go();render();window.scrollTo(0,0);};
 setTimeout(fin,3000);pull(true).then(fin,fin);return;}
 go();render();window.scrollTo(0,0);}
 function act(a,d){
-if(seriesWait&&!["start","practice","say","syncinfo"].includes(a))seriesWait=null;
+if(seriesWait&&!["start","practice","say","syncinfo","toastx"].includes(a))seriesWait=null;
+if(["next","go","home","back","who"].includes(a))vchk={open:false,st:""};
 /* Leaving a card or a screen stops any French audio still speaking. */
 if(["next","taskdone","pause","quit","home","back","go"].includes(a)){try{if(hasTTS)speechSynthesis.cancel();}catch(x){}}
 const e=run&&run.cur;
 switch(a){
-case"who":if(PROF[d.k]){bankTime();st.who=d.k;save();view="home";hist=[];dict=null;dlg=null;run=null;}break;
+case"who":if(!shown().includes(d.k))return;
+/* Changing the learner asks first: answers given under the wrong name cannot be undone. */
+if(hasLearner()&&d.k!==st.who&&!d.c){whoAsk=d.k;break;}
+whoAsk=null;bankTime();st.who=d.k;save();view="home";hist=[];dict=null;dlg=null;run=null;break;
+case"whono":whoAsk=null;view=hist.pop()||"home";break;
 case"home":run=null;view="home";hist=[];break;
-case"go":if(view!=="run")hist.push(view);if(hist.length>12)hist.shift();view=d.v;rv=new Set();if(d.v==="discover"||d.v==="rules")seeOnce(d.v);break;
-case"back":view=hist.pop()||"home";rv=new Set();break;
-case"tab":tab=+d.b||1;view="discover";seeOnce("discover");break;
+case"go":if(view!=="run")hist.push(view);if(hist.length>12)hist.shift();if(d.v==="all"&&view==="home")VL=openN();view=d.v;rv=new Set();if(d.v==="discover"||d.v==="rules")seeOnce(stepKey(d.v,VL));break;
+case"back":whoAsk=null;view=hist.pop()||"home";rv=new Set();break;
+case"tab":tab=+d.b||1;view="discover";seeOnce(stepKey("discover",VL));break;
+case"lessonwords":VL=+d.n||openN();hist.push(view);view="words";break;
+case"lesson":{const n=+d.n;if(n>=1&&n<=openN()&&n!==VL){VL=n;dict=null;dlg=null;tab=1;}break;}
 case"say":{const s=SAY[+d.i];if(s)say(s.text,{slow:s.slow});return;}
 case"start":case"practice":startGuarded(a,d);return;
 case"next":if(!run)return;run.i++;enterCard();saveRun();break;
@@ -984,36 +1204,48 @@ case"tile":{if(!e||!e.tiles||e.done)return;const i=+d.i;if(!e.sel.includes(i))e.
 case"untile":{if(!e||!e.tiles||e.done)return;e.sel.splice(+d.i,1);break;}
 case"check":{if(!e||!e.type||e.done)return;
 if(e.type==="order"){if(e.sel.length<e.tiles.length)return;answerEx(e.sel.map(i=>e.tiles[i]).join(" ")===e.answer.join(" "));}
-else if(e.type==="type"){const el=$("#ty");const v=el?el.value:"";if(!v.trim())return;e.typed=v;answerEx(norm(v)===norm(e.typeAns));}break;}
+else if(e.type==="type"){const el=$("#ty");const v=el?el.value:"";if(!v.trim()){if(el)el.focus();return;}e.typed=v;const r=typedAnswer(v,e.typeAns);
+if(r.kbd){e.kbd=r.kbd;break;}e.kbd=null;e.accent=r.accent;answerEx(r.right);}break;}
 case"dunno":{if(!e||!e.type||e.done)return;const el=$("#ty");if(el)e.typed=el.value;answerEx(false,-1,true);break;}
-case"pair":{if(!e||e.k!=="pairs"||e.matched.includes(d.id))return;if(d.s==="l"){e.pl=d.id;say(P(item(d.id).fr));}else e.pr=d.id;e.miss=null;
-if(e.pl&&e.pr){const right=e.pl===e.pr;if(right){e.matched.push(e.pl);say(P(item(e.pl).fr));if(e.matched.length===e.left.length)chime();}else e.miss=[e.pl,e.pr];e.pl=e.pr=null;logAnswer(right);}break;}
-case"pause":bankTime();saveRun();run=null;view="home";toast("Пауза. Все ответы сохранены. Продолжить занятие можно сегодня, когда будет удобно.");break;
+case"pair":{if(!e||e.k!=="pairs"||e.matched.includes(d.id))return;if(d.s==="l"){e.pl=d.id;if(canHear())say(P(item(d.id).fr));}else e.pr=d.id;e.miss=null;
+if(e.pl&&e.pr){const right=e.pl===e.pr;if(right){e.matched.push(e.pl);if(canHear())say(P(item(e.pl).fr));if(e.matched.length===e.left.length)chime();}else e.miss=[e.pl,e.pr];e.pl=e.pr=null;logAnswer(right);}break;}
+case"pause":if(!run)return;
+/* Wanting to stop during the task: first the course author's own words (no skip button any more). */
+if(!d.f&&e&&e.k==="task"&&!run.nudge&&me().call){run.nudge=true;break;}
+run.nudge=false;bankTime();saveRun();run=null;view="home";toast(T("Хорошо, отдохни. Все ответы сохранены — продолжишь сегодня, когда захочешь.","კარგი, დაისვენე. ყველა პასუხი შენახულია — დღესვე გააგრძელებ, როცა მოგინდება."));break;
 case"quit":{const b=run&&run.back;bankTime();run=null;view=b&&b!=="run"?b:"home";break;}
-case"voiceok":cfg.noVoice=false;saveCfg();seeOnce("voice");break;
-case"voiceno":cfg.noVoice=true;saveCfg();if(e&&e.k==="hello")e.voice="no";break;
-case"taskdone":{if(!e||e.k!=="task")return;fromDisk();const p=ps();p.seen[e.t]=true;markDay();touch();if(e.t==="paper")addCredit(600);run.i++;enterCard();saveRun();break;}
+case"nudgeok":if(run)run.nudge=false;break;
+case"voicecheck":vchk={open:true,st:""};break;
+case"voiceok":cfg.noVoice=false;cfg.voiceOk=true;saveCfg();seeOnce("voice");vchk={open:false,st:""};toast(T("Отлично, звук работает!","შესანიშნავია, ხმა მუშაობს!"));break;
+case"voicediff":cfg.noVoice=true;cfg.voiceOk=false;saveCfg();vchk={open:true,st:"no"};break;
+case"voicequiet":if(vchk.st==="quiet"||vchk.st==="no"){cfg.noVoice=true;cfg.voiceOk=false;saveCfg();vchk={open:true,st:"no"};}else vchk={open:true,st:"quiet"};break;
+case"taskdone":{if(!e||e.k!=="task")return;fromDisk();const p=ps(),k=stepKey(e.t,e.l||1);p.seen[k]=true;markDay();touch();taskDoneNow(k);if(e.t==="paper")addCredit(600);delete run.dlg;clearPend();run.i++;enterCard();saveRun();break;}
 case"rev":rv.has(d.t)?rv.delete(d.t):rv.add(d.t);break;
-case"newdict":dict=newDict();rv=new Set();break;
-case"done":fromDisk();ps().seen[d.k]=true;markDay();touch();if(d.k==="paper"&&!rv.has("credited")){rv.add("credited");addCredit(600);}break;
+case"newdict":dict=newDict(5,VL);rv=new Set();break;
+case"done":if(!okId(d.k))return;fromDisk();ps().seen[d.k]=true;markDay();touch();if(/^paper/.test(d.k)&&!rv.has("credited")){rv.add("credited");addCredit(600);}break;
 case"syncinfo":toast(syncText());if(SY.state==="off"||SY.state==="err"){SY.fails=0;pull(true);}return;
-case"paste":{const el=$("#lnk"),m=KEY_RE.exec(el?el.value.trim():"");if(!m){toast("Это не та ссылка. Скопируйте её целиком из сообщения.");return;}useKey(m[1]);boot();return;}
+case"paste":{const el=$("#lnk"),m=KEY_RE.exec(el?el.value.trim():"");if(m)cfg.tester=TEST_RE.test(el.value.trim());if(!m){toast(T("Не удалось открыть ссылку. Скопируй её из сообщения целиком.","ბმული ვერ გაიხსნა. შეტყობინებიდან ბმული მთლიანად დააკოპირე."));return;}useKey(m[1]);boot();return;}
 case"install":if(installEv){const ev=installEv;installEv=null;ev.prompt();Promise.resolve(ev.userChoice).catch(()=>{}).then(render);}return;
 case"retry":booting=true;render();pull().then(()=>{booting=false;render();});return;
-case"model":sayLines(ABOUT.map(t=>({text:P(t)})),false,null);return;
-case"dplay":case"dslow":sayLines(DIAL.map(l=>({text:l.fr,pitch:l.p})),a==="dslow",hl);return;
-case"dq":{const q=+d.q;if(!dlg||dlg.ans[q]!=null)return;dlg.ans[q]=+d.i;logAnswer(!!dlg.qs[q].opts[+d.i].ok);if(Object.keys(dlg.ans).length===DQ.length){fromDisk();ps().seen.dialog=true;touch();}break;}
+case"model":sayLines(aboutOf(VL).map(text=>({text})),false,null);return;
+case"dplay":case"dslow":sayLines(LES(dlg?dlg.l:VL).dial.map(l=>({text:l.fr,pitch:l.p})),a==="dslow",hl);return;
+case"dq":{const q=+d.q;if(!dlg||dlg.ans[q]!=null)return;dlg.ans[q]=+d.i;logAnswer(!!dlg.qs[q].opts[+d.i].ok);if(Object.keys(dlg.ans).length===dlg.qs.length){fromDisk();ps().seen[stepKey("dialog",dlg.l)]=true;touch();}break;}
 case"dreset":dlg=newDlg();break;
 case"dtext":dlg.text=!dlg.text;break;
 case"dru":dlg.ru=!dlg.ru;break;
+case"lang":setLang(KA()?"ru":"ka");break;
+case"toastx":{const el=$("#toast");if(el)el.classList.remove("on");clearTimeout(toastT);return;}
 default:return;}
 render();
-if(["go","back","home","next","who","tab","dreset","pause","quit","taskdone"].includes(a))window.scrollTo(0,0);}
-document.addEventListener("click",ev=>{tick();const b=ev.target.closest("[data-a]");if(!b||b.disabled)return;act(b.dataset.a,b.dataset);});
+if(["go","back","home","next","who","tab","dreset","pause","quit","taskdone","nudgeok"].includes(a))window.scrollTo(0,0);}
+/* A tap that lands within 400 ms of a new card or sheet is a double tap: it never answers or moves on. */
+const GUARD=["next","taskdone","opt","dunno","check","start","home","practice","nudgeok"];
+function tap(a,d){if(GUARD.includes(a)&&Date.now()-drawnAt<400)return false;act(a,d);return true;}
+document.addEventListener("click",ev=>{tick();const b=ev.target.closest("[data-a]");if(!b||b.disabled)return;tap(b.dataset.a,b.dataset);});
 document.addEventListener("keydown",ev=>{tick();if(ev.key==="Enter"&&ev.target&&ev.target.id==="ty"){ev.preventDefault();act("check",{});}});
 if(hasTTS){pickVoice();const onV=()=>{const was=!!frVoice,wl=voicesLoaded;pickVoice();if((was!==!!frVoice||wl!==voicesLoaded)&&(view==="home"))render();};try{speechSynthesis.addEventListener("voiceschanged",onV);}catch(e){speechSynthesis.onvoiceschanged=onV;}}
 /* Re-draw after a background sync only on screens without anything being typed or answered. */
-const softRender=()=>{if(["who","home","words","exmenu","progress","all"].includes(view))render();};
+const softRender=()=>{if(["who","home","words","exmenu","progress","all","help"].includes(view))render();};
 /* Back in the app: a session left open since yesterday is put aside, then fetch the other phones' progress. */
 const resume=()=>{fromDisk();if(run&&run.kind==="session"&&run.day!==today()){saveRun();run=null;if(view==="run"||view==="done"){view="home";render();}}pull(true).then(softRender);};
 window.addEventListener("online",()=>{SY.fails=0;resume();});
@@ -1038,12 +1270,11 @@ if(!cfg.k||cfg.bad){setSync("key");return;}
 await pull();booting=false;if(!had)render();else softRender();}
 window.addEventListener("hashchange",()=>{if(readKey())boot();});
 boot();
-/* Android's back gesture goes back inside the app (a session pauses) and only leaves it from home. */
-try{history.pushState({g:1},"");}catch(e){}
-window.addEventListener("popstate",()=>{
-if(view==="home"||view==="who"){history.back();return;}
-if(view==="run")act(run&&run.kind==="session"?"pause":"quit",{});else if(view==="done")act("home",{});else act("back",{});
-try{history.pushState({g:1},"");}catch(e){}});
+/* Android's back gesture goes back inside the app (a session pauses) and only leaves it from home.
+   render() keeps one extra history entry on every other screen; the gesture uses it up here. */
+window.addEventListener("popstate",()=>{histArmed=false;
+if(view==="home"||(view==="who"&&!hasLearner())){history.back();return;}
+if(view==="run")act(run&&run.kind==="session"?"pause":"quit",{});else if(view==="done")act(run&&run.kind==="practice"?"quit":"home",{});else act("back",{});});
 }
 </script>
 </body>

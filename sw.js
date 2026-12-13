@@ -8,14 +8,15 @@
    worker only ever creates or deletes caches whose name starts with "lecon-fr-".
    VERSION is replaced by tools/publish.sh on every publish, so each publish installs
    a new worker that precaches the new files. */
-const VERSION = "906da31";
+const VERSION = "0a89134";
 const PREFIX = "lecon-fr-";
 const APP = PREFIX + "app-" + VERSION;
-const FONTS = PREFIX + "fonts-v1";
+const FONTS = PREFIX + "fonts-v2";
 const INDEX = new URL("./", self.location).href;
-const SHELL = ["./", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
+// Every lesson file of index.html is listed here too, so a new lesson works offline from the first launch.
+const SHELL = ["./", "lessons/lesson-01.js", "lessons/lesson-02.js", "lessons/lesson-03.js", "lessons/lesson-04.js", "lessons/lesson-05.js", "lessons/lesson-06.js", "lessons/lesson-07.js", "lessons/lesson-08.js", "lessons/lesson-09.js", "lessons/lesson-10.js", "lessons/lesson-11.js", "lessons/lesson-12.js", "lessons/lesson-13.js", "lessons/lesson-14.js", "lessons/lesson-15.js", "lessons/lesson-16.js", "lessons/lesson-17.js", "lessons/lesson-18.js", "lessons/lesson-19.js", "lessons/lesson-20.js", "manifest.webmanifest", "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png"];
 // Must be exactly the stylesheet URL in index.html, so the first offline launch has the fonts too.
-const FONT_CSS = "https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Nunito:wght@400;600;700;800&family=Playwrite+FR+Moderne&display=swap";
+const FONT_CSS = "https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap";
 
 async function cacheFonts() {
   try {
