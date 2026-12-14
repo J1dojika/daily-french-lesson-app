@@ -94,6 +94,7 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .ph{font-size:1.125rem;color:var(--mut);margin-top:4px}
 .ru{font-size:1.1875rem;margin-top:4px}
 .note{font-size:1rem;color:var(--mut);margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.gl{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.glw{background:var(--panel);border-radius:10px;padding:6px 12px;font-size:1.0625rem;line-height:1.35}
 .tip{font-size:1rem;color:var(--mut);margin:10px 0 0}
 .foot{color:var(--mut);font-size:1rem;margin-top:18px}
 .mutetxt{color:var(--mut);font-weight:600;font-size:1.0625rem}
@@ -135,9 +136,6 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .wtxt{margin:8px 0 0;font-weight:700;text-align:center}
 .partner{display:flex;align-items:center;gap:8px;margin:10px 0 0;color:var(--ok);font-weight:700}
 .partner svg{width:22px;height:22px;flex:none}
-.month{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:12px}
-.month i{aspect-ratio:1;border-radius:8px;background:var(--minor);display:block}
-.month i.on{background:var(--blue)}
 
 /* cards */
 .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-top:12px}
@@ -191,10 +189,10 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .sheet.ok{--sbg:var(--okbg)}.sheet.almost{--sbg:var(--amberbg)}
 .sheet .say{gap:8px;margin-top:10px}.sheet .sbtn{padding:6px 12px}
 .was{margin:6px 0 0;font-size:1rem;color:var(--mut)}.was s{text-decoration-thickness:2px}
+.tlook{list-style:none;margin:8px 0 0;padding:0}.tlook li{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}.tlook .frc{font-size:1.375rem}.tlook .tag{justify-self:start;border-radius:999px;padding:4px 12px;font-weight:800;font-size:1rem}.tlook .tag.ok{background:var(--okbg);color:var(--ok)}.tlook .tag.almost{background:var(--amberbg);color:var(--ink)}
 .btn.dock{position:sticky;bottom:calc(12px + env(safe-area-inset-bottom));z-index:4;box-shadow:0 0 0 10px var(--bg)}
 .opt[lang=fr],.opt[lang=fr]:disabled{color:var(--blue)}
 .opt,.pbtn,.tab,.whob,.ty{border-color:var(--edge)}
-.month i.fut{background:none;border:2px dashed var(--line)}
 @keyframes up{from{transform:translateY(24px);opacity:.3}to{transform:none;opacity:1}}
 
 /* game: pairs */
@@ -233,6 +231,17 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--blue)}
 .dots i.on{background:var(--blue)}
 .wl{display:grid;gap:8px;margin-top:8px}
+.lpath{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.lpath li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border-radius:14px;padding:10px 14px}
+.lpath li>i{flex:none;width:2.25rem;height:2.25rem;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;border:2px solid var(--line);color:var(--mut)}
+.lpath li>i svg{width:1.25rem;height:1.25rem}
+.lpath li>span{display:grid;gap:2px;min-width:0;flex:1}.lpath b{font-size:1.125rem}.lpath small{font-size:1rem;color:var(--mut)}.lpath small[lang=fr]{color:var(--blue)}
+.lpath em{font-style:normal;font-weight:700;font-size:1rem}.lpath .bar{margin:6px 0 4px}
+.lpath .pdone>i{background:var(--okbg);border-color:var(--ok);color:var(--ok)}.lpath .pdone em{color:var(--ok)}
+.lpath .pcur{border:2px solid var(--blue)}.lpath .pcur>i{background:var(--blue);border-color:var(--blue);color:var(--onblue)}
+.lpath .pnext,.lpath .pmore{opacity:.75}.lpath .pmore{color:var(--mut)}.lpath .pexam>i{border-color:var(--blue);color:var(--blue);font-size:.875rem}
+.stt{flex:none;display:flex;align-items:center;gap:6px;font-size:1rem;font-weight:800;color:var(--mut);white-space:nowrap}.stt i{font-style:normal;font-size:1.125rem}
+.pst-mid .stt{color:var(--ink)}.pst-ok .stt{color:var(--ok)}
 .wrow,.repb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;min-height:60px;cursor:pointer}
 .wrow b,.repb b{display:block;color:var(--blue);font-size:1.125rem}
 .wrow small,.repb span{display:block;color:var(--mut);font-size:1rem}
@@ -616,7 +625,11 @@ const accents=s=>numWords(s).normalize("NFC").replace(/[^a-zà-ÿœæç]/g,"");
 /* A typed answer: "ru"/"ka" when it has only Russian or Georgian letters (not graded), else right or not. */
 function typedAnswer(v,ans){const cyr=/[\u0400-\u04FF]/.test(v),geo=/[\u10A0-\u10FF]/.test(v),lat=/[a-z]/i.test(v);
 if((cyr||geo)&&!lat)return {kbd:geo?"ka":"ru"};
-const f=lat&&cyr?v.replace(/[аеорсхуАЕОРСХУ]/g,c=>LOOK[c]):v,right=norm(f)===norm(ans);return {right,accent:right&&accents(f)!==accents(ans)};}
+const f=lat&&cyr?v.replace(/[аеорсхуАЕОРСХУ]/g,c=>LOOK[c]):v,right=norm(f)===norm(ans);return {right,accent:right&&accents(f)!==accents(ans),cap:right?capMiss(f,ans):[]};}
+/* Names, towns and countries written with a small first letter (Guga, 2026-12-14): still right, but shown. */
+function capMiss(v,ans){const fold=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,""),typed=fold(v).split(/[^A-Za-z]+/);
+return String(ans).split(/[\s'’-]+/).slice(1).map(w=>w.replace(/[^\p{L}]/gu,"")).filter(w=>/^\p{Lu}/u.test(w)&&!typed.includes(fold(w))&&typed.includes(fold(w).toLowerCase()));}
+const CAP_NOTE=()=>T("Имена, города и страны по-французски всегда пишутся с большой буквы, как по-русски:","სახელებს, ქალაქებსა და ქვეყნებს ფრანგულად ყოველთვის დიდი ასოთი წერენ, როგორც რუსულში:");
 const hintOf=w=>w.split("").map((c,i)=>c===" "?"  ":(i===0?c:"_")).join(" ");
 const mastered=l=>LES(l||VL).items.filter(x=>sc(x.id)>=LEARNED).length;
 function markDay(){const k=today(),p=ps();if(!p.days.includes(k)){p.days.push(k);p.days.sort();}}
@@ -830,7 +843,7 @@ run.cur=null;view="done";if(run.kind!=="test"||run.passed)chime(true);}
 const PRAISE=[tw("Très bien ! Отлично!","Très bien ! ძალიან კარგი!"),tw("Bravo ! Молодец!","Bravo ! ყოჩაღ!"),tw("Parfait ! Превосходно!","Parfait ! შესანიშნავია!"),tw("Super ! Здорово!","Super ! მშვენიერია!")];
 function answerEx(right,pick,dunno){const e=run&&run.cur;if(!e||!e.type||e.done)return;
 /* Lesson test: no feedback, straight to the next question; a right answer is kept on this phone. */
-if(e.test){e.done=true;run.n++;if(right)run.ok++;grade(e.id,right,true);if(right){const ok=testOk(run.l);if(!ok.includes(e.tq)){ok.push(e.tq);testKeep(run.l,ok);}}run.i++;enterCard();return;}
+if(e.test){e.done=true;run.n++;if(right)run.ok++;if(!right||e.accent||(e.cap&&e.cap.length))(run.look=run.look||[]).push({id:e.id,ok:!!right,mine:dunno?"":e.type==="type"?String(e.typed||"").slice(0,200):e.opts&&e.opts[pick]?L(e.opts[pick].t):"",acc:!!(right&&e.accent),cap:right&&e.cap||[]});grade(e.id,right,true);if(right){const ok=testOk(run.l);if(!ok.includes(e.tq)){ok.push(e.tq);testKeep(run.l,ok);}}run.i++;enterCard();return;}
 e.done=true;e.right=right;e.pick=pick;e.dunno=!!dunno;e.praise=rnd(PRAISE);run.n++;if(right)run.ok++;
 grade(e.id,right,e.g);
 if(!right&&!e.g){const r=run.retries[e.id]||0;if(r<2){run.retries[e.id]=r+1;e.again=true;const pos=Math.min(run.q.length,run.i+3);
@@ -931,7 +944,6 @@ const WD_RU=["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],WD_KA=["ორშ
 function weekHtml(p){const days=weekDays(),td=today(),n=days.filter(x=>p.days.includes(x)).length;
 return `<div class="week"><div class="wds">${days.map((x,i)=>`<span class="wd ${p.days.includes(x)?"on":""} ${x===td?"td":""}" aria-label="${WD(i)}${p.days.includes(x)?T(": занятие было",": იმეცადინე"):""}"><i>${p.days.includes(x)?TICK:""}</i><small>${WD(i)}</small></span>`).join("")}</div>
 <p class="wtxt">${n>=WEEK_GOAL?T(`Цель недели выполнена — ${kaw("საღოლ")}!`,"კვირის მიზანი შესრულებულია — საღოლ!"):n?T(`На этой неделе: ${n} ${plural(n,"день","дня","дней")} из ${WEEK_GOAL}`,`ამ კვირაში: ${n} დღე ${WEEK_GOAL}‑დან`):T(`Цель недели: ${WEEK_GOAL} дней из 7`,`კვირის მიზანი: ${WEEK_GOAL} დღე 7‑დან`)}</p></div>`;}
-function monthHtml(p){const d=new Date(now()),dow=(d.getDay()+6)%7,td=today(),out=[];for(let i=0;i<28;i++){const x=ymd(new Date(d.getFullYear(),d.getMonth(),d.getDate()-dow-21+i));out.push(`<i class="${p.days.includes(x)?"on":""}${x>td?" fut":""}"></i>`);}return `<div class="month" aria-label="${T("Последние 4 недели","ბოლო 4 კვირა")}">${out.join("")}</div>`;}
 /* A Georgian name as the subject of a past action («ნინომ იმეცადინა»): -ი becomes -მა, another vowel takes -მ,
    a consonant takes -მა (review, 2026-12-03). */
 const erg=n=>!n?"":/ი$/.test(n)?n.slice(0,-1)+"მა":/[აეოუ]$/.test(n)?n+"მ":n+"მა";
@@ -959,7 +971,7 @@ function vHome(){const p=ps(),m=me(),sv=loadRun(),done=doneToday();
 const b=mainBtn();
 const status=sv?T(P(`Ты {остановился|остановилась} на шаге «${STOPS[sv.si].ru}». Продолжим?`),`შეჩერდი ნაბიჯზე «${STOPS[sv.si].ka}». გავაგრძელოთ?`):done?moreText():T(`Сегодня около 25 минут: ${planText()}.`,`დღეს დაახლოებით 25 წუთი: ${planText()}.`)+(testReady(ps())?"":noNew()?" "+NO_NEW():"");
 return top("Leçon du jour",false)+`<main class="wrap">
-<section class="hero"><div class="date">${esc(dateFr())}</div>${coach(done?"proud":"soft",`<span class="hw" lang="fr">Bonjour ${esc(m.fr)} !</span><span class="gsl">${done?T(`${kaw("საღოლ"+(cname()?", "+cname():""))}! На сегодня всё сделано.`,`საღოლ${cv()}! დღევანდელი მეცადინეობა შესრულებულია.`):T(`Привет${cv()}!`,`გამარჯობა${cv()}!`)}</span>`)}</section>
+<section class="hero"><div class="date">${esc(dateFr())}</div>${coach(done?"proud":"soft",`<span class="hw" lang="fr">Bonjour ${esc(m.fr)} !</span><span class="gsl">${done?T(`${kaw("საღოლ"+(cname()?", "+cname():""))}! Занятие дня сделано. Хочешь ещё круг?`,`საღოლ${cv()}! დღის მეცადინეობა შესრულებულია. კიდევ ერთი წრე გინდა?`):T(`Привет${cv()}!`,`გამარჯობა${cv()}!`)}</span>`)}</section>
 ${syncBanner()}<p class="status">${esc(status)}</p>
 <button class="btn go" data-a="start" data-m="${b.m}">${esc(b.t)}</button>
 ${testCard()}${weekHtml(p)}${partnerLine()}
@@ -970,12 +982,23 @@ ${installEv?`<button class="btn ghost go" data-a="install">${T("Установи
 
 function weekSec(p){let t=0;for(const d of weekDays())if(p.log[d])for(const dev of Object.keys(p.log[d]))t+=p.log[d][dev].sec||0;return t;}
 const hm=sec=>{const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return T(`${h} ч ${m} мин`,`${h} სთ ${m} წთ`);};
-/* Three levels in words, so the first two weeks do not read «0 выучено» only (review #17). */
-function vProgress(){const p=ps(),cur=openN(p),cl=LES(cur).items,sec=studySec(p),lv=n=>cl.filter(x=>!isNew(p,x.id)&&n(p.s[x.id]||0)).length,learned=lv(s=>s>=LEARNED),mid=lv(s=>s>=2&&s<LEARNED),low=lv(s=>s<2),met=introduced(p).filter(x=>x.L===cur).length,pct=Math.min(100,sec/36/A2_HOURS),b=mainBtn();
+/* Progress (Guga, 2026-12-14): where am I on the way to the exam, and which phrases I already know, one by one. */
+const PSTAT=[["new","○",()=>T("новая","ახალი")],["mid","◐",()=>T("запоминаю","ვიმახსოვრებ")],["ok","●",()=>T("выучено","ნასწავლია")]];
+const pstat=(p,id)=>isNew(p,id)?0:(p.s[id]||0)>=LEARNED?2:1;
+function prow(p,it){const k=PSTAT[pstat(p,it.id)];return `<button class="wrow pst-${k[0]}" data-a="say" data-i="${reg(P(it.fr))}"><span><b lang="fr">${esc(P(it.fr))}</b><small>${esc(R(it))}</small></span><span class="stt"><i aria-hidden="true">${k[1]}</i>${k[2]()}</span></button>`;}
+function pathHtml(p,cur){const N=LESSONS.length,all=passed(p,cur),cl=LES(cur).items,met=cl.filter(x=>!isNew(p,x.id)).length,
+row=(l,c,mark,sub)=>`<li class="${c}"><i>${mark}</i><span><b>${l.n}. ${esc(R(l))}</b><small lang="fr">${esc(l.fr)}</small>${sub||""}</span></li>`,
+out=LESSONS.filter(l=>l.n<cur||(all&&l.n===cur)).map(l=>row(l,"pdone",TICK,`<em>${T("урок сдан","გაკვეთილი ჩაბარებულია")}</em>`));
+if(!all){const l=LES(cur);out.push(row(l,"pcur",l.n,`<em>${T(`Знакомых фраз: ${met} из ${cl.length}`,`ნაცნობი ფრაზები: ${met} ${cl.length}‑დან`)}</em><div class="bar"><i style="width:${(100*met/cl.length).toFixed(1)}%"></i></div><small>${testReady(p)?T(`Все фразы знакомы — тест урока готов.${cur<N?` После него откроется урок ${cur+1}.`:""}`,`ყველა ფრაზა ნაცნობია — გაკვეთილის ტესტი მზადაა.${cur<N?` მის შემდეგ გაიხსნება გაკვეთილი ${cur+1}.`:""}`):T("Когда все фразы станут знакомыми, откроется тест урока.","როცა ყველა ფრაზა ნაცნობი გახდება, გაკვეთილის ტესტი გაიხსნება.")}</small>`));
+LESSONS.filter(l=>l.n>cur&&l.n<=cur+2).forEach(l=>out.push(row(l,"pnext",l.n)));
+if(N-cur>2)out.push(`<li class="pmore"><i>…</i><span>${T(`ещё ${N-cur-2} ${plural(N-cur-2,"урок","урока","уроков")}`,`კიდევ ${N-cur-2} გაკვეთილი`)}</span></li>`);}
+out.push(`<li class="pexam"><i>A2</i><span><b>${T("Экзамен DELF A2","DELF A2 გამოცდა")}</b>${all?`<small>${T("Все уроки пройдены. Дальше — подготовка к экзамену!","ყველა გაკვეთილი გავლილია. ახლა — გამოცდისთვის მზადება!")}</small>`:""}</span></li>`);
+return `<ol class="lpath">${out.join("")}</ol>`;}
+function vProgress(){const p=ps(),cur=openN(p),cl=LES(cur).items,b=mainBtn(),n=[0,0,0];cl.forEach(x=>n[pstat(p,x.id)]++);
 return top(T("Мой прогресс","ჩემი პროგრესი"),true)+`<main class="wrap">
-<section class="card"><h2 class="h3">${T("Путь к экзамену A2","გზა A2 გამოცდამდე")}</h2><p class="big">${T("На этой неделе:","ამ კვირაში:")} ${hm(weekSec(p))}</p><p class="tip">${T(`Всего: ${hm(sec)} из ~${A2_HOURS} ч`,`სულ: ${hm(sec)} ~${A2_HOURS} სთ-დან`)}</p><div class="bar"><i style="width:${pct.toFixed(1)}%"></i></div><p class="tip">${T("Это примерное время на весь курс. Занимайся в своём темпе.","ეს მთელი კურსის სავარაუდო ხანგრძლივობაა. იმეცადინე შენს ტემპში.")}</p></section>
-<section class="card"><h2 class="h3">${T("Ритм","რიტმი")}</h2>${weekHtml(p)}${monthHtml(p)}</section>
-<section class="card"><h2 class="h3">${T(`Фразы урока ${cur}`,`გაკვეთილი ${cur}: ფრაზები`)}</h2><div class="levels"><div><b>${low}</b><span>${T("знакомлюсь","ვეცნობი")}</span></div><div><b>${mid}</b><span>${T("запоминаю","ვიმახსოვრებ")}</span></div><div><b>${learned}</b><span>${T("выучено","ნასწავლია")}</span></div></div><p class="tip">${LESSONS.filter(l=>passed(p,l.n)).map(l=>`<p class="tip">${TICK}${esc(T(`Урок ${l.n} сдан`,`გაკვეთილი ${l.n} ჩაბარებულია`))}</p>`).join("")}${T(`Знакомые фразы: ${met} из ${cl.length}. Фраза считается выученной, когда ты вспоминаешь её после недельного перерыва.`,`ნაცნობი ფრაზები: ${met} ${cl.length}‑დან. ფრაზა ნასწავლად ითვლება, თუ ერთი კვირის შემდეგაც გაიხსენებ.`)}</p>${met&&!learned?`<p class="tip">${T("Примерно через две недели здесь появятся первые фразы, которые ты хорошо помнишь.","დაახლოებით ორ კვირაში აქ გამოჩნდება პირველი ფრაზები, რომლებიც უკვე კარგად გახსოვს.")}</p>`:""}<button class="btn ghost" data-a="lessonwords" data-n="${cur}">${T("Мои фразы","ჩემი ფრაზები")}</button></section>
+<section class="card"><h2 class="h3">${T("Мой путь к экзамену A2","ჩემი გზა A2 გამოცდამდე")}</h2><p class="big">${T(`Урок ${cur} из ${LESSONS.length}`,`გაკვეთილი ${cur} ${LESSONS.length}‑დან`)}</p>${pathHtml(p,cur)}</section>
+<section class="card"><h2 class="h3">${T(`Фразы урока ${cur}`,`გაკვეთილი ${cur}: ფრაზები`)}</h2><p class="tip">${T(`Выучено: ${n[2]} · запоминаю: ${n[1]} · новых: ${n[0]}`,`ნასწავლია: ${n[2]} · ვიმახსოვრებ: ${n[1]} · ახალი: ${n[0]}`)}</p><p class="tip">${T("Фраза выучена, когда ты вспоминаешь её после недельного перерыва. Нажми на фразу, чтобы послушать.","ფრაზა ნასწავლად ითვლება, თუ ერთი კვირის შემდეგაც გაიხსენებ. დააჭირე ფრაზას, რომ მოისმინო.")}</p>${n[1]&&!n[2]?`<p class="tip">${T("Примерно через две недели здесь появятся первые выученные фразы.","დაახლოებით ორ კვირაში აქ გამოჩნდება პირველი ნასწავლი ფრაზები.")}</p>`:""}<div class="wl">${cl.map(x=>prow(p,x)).join("")}</div></section>
+<section class="card"><h2 class="h3">${T("Время занятий","მეცადინეობის დრო")}</h2>${weekHtml(p)}<p class="tip">${T(`На этой неделе: ${hm(weekSec(p))} · всего: ${hm(studySec(p))}`,`ამ კვირაში: ${hm(weekSec(p))} · სულ: ${hm(studySec(p))}`)}</p></section>
 <button class="btn go" data-a="start" data-m="${b.m}">${esc(b.t)}</button></main>`;}
 
 const STEPS=[
@@ -993,7 +1016,9 @@ function vAll(){const p=ps(),mast=mastered(),its=LES(VL).items;return top(T("В�
 ${lessonTabs()}<h2 class="h2">${T("Урок","გაკვეთილი")} ${VL}. ${esc(R(LES(VL)))} <span>· ${esc(LES(VL).fr)}</span></h2>
 <ol class="steps">${STEPS.map((s,i)=>{const task=/^(dialog|paper|oral|explain)$/.test(s.k||""),dn=task?!!p.seen[stepKey(s.k,VL)]:s.v==="exmenu"&&mast===its.length;const stt=task?(dn?T("Сделано","შესრულებულია"):""):s.v==="exmenu"?`${mast}/${its.length}`:"";return `<li><button class="step ${dn?"done":""}" data-a="go" data-v="${s.v}"><span class="num">${i+1}</span><span><b>${esc(stepName(s))}</b><small>${esc(s.fr)}</small></span><span class="st">${stt}</span></button></li>`;}).join("")}</ol>
 <button class="btn ghost" data-a="go" data-v="words">${T("Мои фразы и кружки","ჩემი ფრაზები და წრეები")}</button></main>`;}
-function card(it){return `<article class="card"><div class="fr" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(R(it))}</div><div class="say">${sb(P(it.fr),T("Слушать","მოსმენა"))}${sb(P(it.fr),T("Медленно","ნელა"),true)}</div>${it.note?`<div class="note">${esc(R(it,"note"))}</div>`:""}</article>`;}
+/* Word by word (Guga, 2026-12-14): it.gl = [[French piece, Russian, Georgian], …] under a new phrase. */
+const glHtml=it=>it.gl&&it.gl.length?`<div class="gl">${it.gl.map(g=>`<span class="glw"><b class="frc" lang="fr">${esc(P(g[0]))}</b> — ${esc(P(KA()?g[2]:g[1]))}</span>`).join("")}</div>`:"";
+function card(it){return `<article class="card"><div class="fr" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(R(it))}</div><div class="say">${sb(P(it.fr),T("Слушать","მოსმენა"))}${sb(P(it.fr),T("Медленно","ნელა"),true)}</div>${glHtml(it)}${it.note?`<div class="note">${esc(R(it,"note"))}</div>`:""}</article>`;}
 function vDiscover(){const BLOCKS=LES(VL).blocks,its=LES(VL).items.filter(x=>x.b===tab),blk=BLOCKS[tab-1]||BLOCKS[0];
 return top(T("Слушай и смотри","მოუსმინე და ნახე"),true)+`<main class="wrap"><p class="lead">${T("Нажми «Слушать» и повтори вслух. В квадратных скобках [ ] — подсказка русскими буквами, как произнести фразу.","დააჭირე ღილაკს «მოსმენა» და გაიმეორე ხმამაღლა. კვადრატულ ფრჩხილებში [ ] რუსული ასოებით წერია, როგორ წარმოთქვა ფრაზა.")}</p>
 <div class="tabs" role="group" aria-label="${T("Блоки","ბლოკები")}">${BLOCKS.map(b=>`<button class="tab" data-a="tab" data-b="${b.id}" aria-pressed="${b.id===tab}">${b.id}. ${esc(R(b))}</button>`).join("")}</div>
@@ -1101,7 +1126,7 @@ if(e.type==="type"&&e.voice&&!e.done)b=b.replace('<input class="ty"',coach("kind
 if(!e.done)b+=`<button class="lnk center" data-a="dunno">${e.test?T("Не знаю","არ ვიცი"):T("Не знаю — покажи ответ","არ ვიცი — მაჩვენე პასუხი")}</button>`;
 return b;}
 function sheet(e){const ok=e.right;
-const ans=e.type==="situation"?`<div class="fr" lang="fr">${esc(e.sayText)}</div><div class="ru">${esc(L(e.expl))}</div>`:`<div class="fr" lang="fr">${esc(e.fr)}</div>${e.ph?`<div class="ph">[${esc(e.ph)}]</div>`:""}<div class="ru">${esc(L(e.ru))}</div>`;
+const ans=e.type==="situation"?`<div class="fr" lang="fr">${esc(e.sayText)}</div><div class="ru">${esc(L(e.expl))}</div>`:`<div class="fr" lang="fr">${esc(e.fr)}</div>${e.ph?`<div class="ph">[${esc(e.ph)}]</div>`:""}<div class="ru">${esc(L(e.ru))}</div>${item(e.id)&&item(e.id).note?`<div class="note">${esc(R(item(e.id),"note"))}</div>`:""}`;
 const sd=seedNow(),c=cname(sd),first=!ok&&!e.dunno&&run&&run.n-run.ok===1;
 const fx=ok?"smile":e.dunno||first?"kind":"neutral";
 const head=ok?`<span lang="fr" class="frp">${pickS(["Très bien !","Bravo !","Parfait !","Super !"],sd)}</span> `+pickS([T(`${kaw("ყოჩაღ"+(c?", "+c:""))}!`,`ყოჩაღ${cv(sd)}!`),T("Точно!","ზუსტად!"),T("Правильно! Так держать.","სწორია! ასე გააგრძელე."),T(`${kaw("ყოჩაღ, ყოჩაღ")}!`,"ყოჩაღ, ყოჩაღ!")],sd)
@@ -1109,13 +1134,13 @@ const head=ok?`<span lang="fr" class="frp">${pickS(["Très bien !","Bravo !","Pa
 const mine=e.dunno?"":e.opts?(e.pick>=0&&e.opts[e.pick]?L(e.opts[e.pick].t):""):e.type==="order"?e.sel.map(i=>e.tiles[i]).join(" "):e.type==="type"?(e.typed||""):"";
 const later=ok||e.g?"":e.again?`<p class="later">${T("Эта фраза вернётся чуть позже.","ეს ფრაზა ცოტა მოგვიანებით დაბრუნდება.")}</p>`:`<p class="later">${T("Мы ещё вернёмся к этой фразе в другой день.","ამ ფრაზას სხვა დღეს კიდევ დავუბრუნდებით.")}</p>`;
 return `<section class="sheet ${ok?"ok":"almost"}" id="fb" role="status"><div class="sheet-in"><div class="sheet-h">${face(fx,"face sm")}<h3>${head}</h3></div>${ans}${!ok&&mine?`<p class="was">${T("Твой ответ:","შენი პასუხი:")} <s>${esc(mine)}</s></p>`:""}
-${ok&&e.accent?`<p class="later">${T("Обрати внимание на знаки у букв:","ასოებთან ნიშნებს დააკვირდი:")} <b lang="fr">${esc(e.typeAns)}</b></p>`:""}<div class="say">${sb(e.sayText,T("Слушать ещё","ხელახლა მოსმენა"))}${sb(e.sayText,T("Медленно","ნელა"),true)}</div>${later}<button class="btn go" data-a="next">${T("Дальше","შემდეგი")}</button></div></section>`;}
+${ok&&e.cap&&e.cap.length?`<p class="later">${CAP_NOTE()} <b lang="fr">${e.cap.map(esc).join(", ")}</b></p>`:""}${ok&&e.accent?`<p class="later">${T("Обрати внимание на знаки у букв:","ასოებთან ნიშნებს დააკვირდი:")} <b lang="fr">${esc(e.typeAns)}</b></p>`:""}<div class="say">${sb(e.sayText,T("Слушать ещё","ხელახლა მოსმენა"))}${sb(e.sayText,T("Медленно","ნელა"),true)}</div>${later}<button class="btn go" data-a="next">${T("Дальше","შემდეგი")}</button></div></section>`;}
 function helloCard(c){const p=ps();return `<section class="hero">${coach("soft",`<span class="hw" lang="fr">Bonjour ${esc(me().fr)} !</span><span class="gsl">${T(`Ну что${cv()}, начинаем! Сегодня:`,`აბა${cv()}, დავიწყოთ! დღეს:`)} ${planText()}.</span>`)}</section>
 ${podHtml()}
 ${p.days.length?"":`<section class="card"><h2 class="h3">${T("Как заниматься","როგორ ვიმეცადინოთ")}</h2>${TIPS()}</section>`}
 ${needCheck()?voiceCheckHtml():soundNote()}
 <button class="btn go dock" data-a="next">${T("Поехали!","წავედით!")}</button>`;}
-function introCard(c){const it=item(c.id);return `${coach("soft",c.again?T("Вернёмся к этой фразе. Послушай и повтори вслух 2 раза.","ამ ფრაზას დავუბრუნდეთ. მოუსმინე და ხმამაღლა ორჯერ გაიმეორე."):T("Новая фраза. Послушай и повтори вслух 2 раза.","ახალი ფრაზა. მოუსმინე და გაიმეორე ხმამაღლა 2‑ჯერ."))}<article class="card"><div class="fr xl" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(R(it))}</div><div class="say">${sb(P(it.fr),T("Слушать","მოსმენა"))}${sb(P(it.fr),T("Медленно","ნელა"),true)}</div>${it.note?`<div class="note">${esc(R(it,"note"))}</div>`:""}</article><button class="btn go dock" data-a="next">${T("Дальше","შემდეგი")}</button>`;}
+function introCard(c){const it=item(c.id);return `${coach("soft",c.again?T("Вернёмся к этой фразе. Послушай и повтори вслух 2 раза.","ამ ფრაზას დავუბრუნდეთ. მოუსმინე და ხმამაღლა ორჯერ გაიმეორე."):T("Новая фраза. Послушай и повтори вслух 2 раза.","ახალი ფრაზა. მოუსმინე და გაიმეორე ხმამაღლა 2‑ჯერ."))}<article class="card"><div class="fr xl" lang="fr">${esc(P(it.fr))}</div><div class="ph">[${esc(P(it.ph))}]</div><div class="ru">${esc(R(it))}</div><div class="say">${sb(P(it.fr),T("Слушать","მოსმენა"))}${sb(P(it.fr),T("Медленно","ნელა"),true)}</div>${glHtml(it)}${it.note?`<div class="note">${esc(R(it,"note"))}</div>`:""}</article><button class="btn go dock" data-a="next">${T("Дальше","შემდეგი")}</button>`;}
 function ruleCard(c){const r=LES(c.l||1).rules.find(x=>x.n===c.r);return `${coach("soft",T("Почему так? Одно простое правило.","რატომ ვამბობთ ასე? ერთი მარტივი წესი."))}<section class="card"><h2 class="h3"><span class="rn">${r.n}</span>${esc(R(r))}</h2>${r.html()}</section><button class="btn go dock" data-a="next">${T("Понятно","გასაგებია")}</button>`;}
 function pairsCard(c){const done=c.matched.length===c.left.length,cls=(id,side)=>c.matched.includes(id)?"ok":(side==="l"?c.pl:c.pr)===id?"sel":c.miss&&c.miss[side==="l"?0:1]===id?"miss":"";
 return `${coach("soft",T("Игра: найди пары. Нажми на французскую фразу, потом на её перевод.","თამაში: იპოვე წყვილები. დააჭირე ფრანგულ ფრაზას, მერე მის თარგმანს."))}<div class="pairs">
@@ -1137,19 +1162,25 @@ if(c.k==="hello")b=helloCard(c);else if(c.k==="intro")b=introCard(c);else if(c.k
 else{b=exBody(c);if(c.done)sh=sheet(c);}
 return runTop()+`<main class="wrap${sh?" has-sheet":""}">${b}</main>${sh}`;}
 function confetti(){const cols=["var(--blue)","var(--red)","var(--ok)","var(--gold)"];let s="";for(let i=0;i<28;i++)s+=`<i style="left:${Math.round(Math.random()*100)}%;background:${cols[i%4]};animation-delay:${(Math.random()*.35).toFixed(2)}s"></i>`;return s;}
+/* End of the lesson test (Guga, 2026-12-14): every mistake with the right phrase and the learner's answer, and the
+   right answers that still had an accent or a capital letter to look at. */
+function testLook(r){const xs=(r.look||[]).filter(x=>item(x.id));if(!xs.length)return "";const bad=xs.filter(x=>!x.ok).length;
+return `<section class="card"><h2 class="h3">${T("Посмотри свои ответы","შენი პასუხები ნახე")}</h2><p>${bad?T("Сверху — правильная фраза, под ней — твой ответ.","ზემოთ სწორი ფრაზაა, ქვემოთ — შენი პასუხი."):T("Всё правильно! Только посмотри на буквы.","ყველაფერი სწორია! მხოლოდ ასოებს დააკვირდი.")}</p><ul class="tlook">${xs.map(x=>{const it=item(x.id);return `<li><span class="tag ${x.ok?"ok":"almost"}">${x.ok?"✓ "+T("Засчитано","ჩაითვალა"):"✎ "+T("Ошибка","შეცდომა")}</span>
+<b class="frc" lang="fr">${esc(P(it.fr))}</b><span>${esc(R(it))}</span>${x.ok?"":`<p class="was">${T("Твой ответ:","შენი პასუხი:")} ${x.mine?`<s>${esc(x.mine)}</s>`:T("«Не знаю»","„არ ვიცი“")}</p>`}${x.cap&&x.cap.length?`<p class="later">${CAP_NOTE()} <b lang="fr">${x.cap.map(esc).join(", ")}</b></p>`:""}${x.acc?`<p class="later">${T("Обрати внимание на знаки у букв.","ასოებთან ნიშნებს დააკვირდი.")}</p>`:""}</li>`;}).join("")}</ul></section>`;}
 function testDone(r){const n=r.l,left=testLeft(n).length,all=testKeys(n).length,nx=LESSONS.find(l=>l.n===n+1);
 if(r.passed)return top(T("Браво!","ბრავო!"),false)+`<main class="wrap"><div class="confetti" aria-hidden="true">${confetti()}</div>
-<section class="hero center">${face("proud","face")}<div class="stamp">100 %</div></section>
+<section class="hero center">${face("proud","face")}<div class="stamp">100 %</div></section>${testLook(r)}
 <h1 class="h1">${T(`Урок ${n} сдан!`,`გაკვეთილი ${n} ჩაბარებულია!`)}</h1>
 ${coach("proud",T(`${kaw("საღოლ"+(cname()?", "+cname():""))}! Тест сдан на 100 %.`,`საღოლ${cv()}! ტესტი 100 %-ით ჩააბარე.`))}
 <p class="lead">${esc(nx?T(`Открыт урок ${n+1}: «${nx.ru}». Новые фразы придут в следующем занятии.`,`გაიხსნა გაკვეთილი ${n+1}: „${nx.ka}“. ახალ ფრაზებს შემდეგ მეცადინეობაზე ისწავლი.`):T("Весь курс пройден. Теперь можешь повторять фразы из всех уроков.","მთელი კურსი გაიარე. ახლა შეგიძლია ყველა გაკვეთილის ფრაზები გაიმეორო."))}</p>
 <p class="tip">${esc(T("Ты будешь снова встречать знакомые фразы в упражнениях, чтобы их не забыть.","ძველ ფრაზებს ისევ გაიმეორებ, რომ არ დაგავიწყდეს."))}</p>
 <button class="btn go" data-a="home">${T("На главную","მთავარზე")}</button></main>`;
 const fix=r.kind==="fix";
-return top(testBtn(),false)+`<main class="wrap"><section class="hero center">${face("smile","face")}</section>
+return top(testBtn(),false)+`<main class="wrap">
 <h1 class="h1">${fix?T("Ошибки разобраны!","შეცდომები გავარჩიეთ!"):T("Тест окончен","ტესტი დასრულდა")}</h1>
 ${fix?"":coach("kind",T(`${kaw("დაიკიდე"+(cname()?", "+cname():"")+", შემდეგზე უკეთესად გამოგივა.")}`,`დაიკიდე${cv()}, შემდეგზე უკეთესად გამოგივა.`))}
 <div class="facts"><div class="fact"><b>${all-left}</b><span>${T(`из ${all} — правильно`,`სწორი პასუხები (${all}‑დან)`)}</span></div><div class="fact"><b>${left}</b><span>${T(plural(left,"вопрос остался","вопроса осталось","вопросов осталось"),"კითხვა დარჩა")}</span></div></div>
+${fix?"":testLook(r)}
 <p class="lead">${esc(fix?T("Теперь ответь только на оставшиеся вопросы. Правильные ответы уже засчитаны.","ახლა მხოლოდ დარჩენილ კითხვებს უპასუხე. სწორი პასუხები უკვე ჩათვლილია."):T(P("Ошибки — это нормально. Сначала потренируем фразы, в которых ты {ошибся|ошиблась}. Потом вернёмся только к вопросам, на которые ты {ответил|ответила} неправильно."),"შეცდომის დაშვება ნორმალურია. ჯერ იმ ფრაზებზე ვივარჯიშებთ, რომლებშიც შეცდი. მერე მხოლოდ იმ კითხვებს დავუბრუნდებით, რომლებსაც არასწორად უპასუხე."))}</p>
 <button class="btn go" data-a="start" data-m="${fix?"test":"fix"}">${fix?T("Ответить на оставшиеся вопросы","უპასუხე დარჩენილ კითხვებს"):T("Потренировать эти фразы","ამ ფრაზებზე ვარჯიში")}</button>
 <button class="btn ghost go" data-a="home">${T("Позже","მოგვიანებით")}</button></main>`;}
@@ -1158,11 +1189,11 @@ const rev=ses&&r.reviewed.length>0,f2=rev?r.reviewed.length:r.n,f3=ses?r.newIds.
 return top(T("Браво!","ბრავო!"),false)+`<main class="wrap"><div class="confetti" aria-hidden="true">${confetti()}</div>
 <section class="hero center">${face("proud","face")}<div class="stamp">Très<br>bien !</div></section>
 <h1 class="h1">${r.kind==="session"?T("Занятие окончено!","მეცადინეობა დასრულდა!"):r.kind==="round"?T("Круг окончен!","წრე დასრულდა!"):T("Серия окончена!","სერია დასრულდა!")}</h1>
-${coach("proud",r.kind==="session"?T(`${kaw("საღოლ"+(cname()?", "+cname():""))}! На сегодня всё. До завтра!`,`საღოლ${cv()}! დღეისთვის სულ ეს არის. ხვალამდე!`):T(`${kaw("ყოჩაღ"+(cname()?", "+cname():""))}!`,`ყოჩაღ${cv()}!`))}
+${coach("proud",r.kind==="session"?T(`${kaw("საღოლ"+(cname()?", "+cname():""))}! Занятие дня сделано. Каждый новый круг — ещё шаг к экзамену.`,`საღოლ${cv()}! დღის მეცადინეობა შესრულებულია. ყოველი ახალი წრე გამოცდასთან კიდევ ერთი ნაბიჯით გაახლოებს.`):T(`${kaw("ყოჩაღ"+(cname()?", "+cname():""))}!`,`ყოჩაღ${cv()}!`))}
 <div class="facts"><div class="fact"><b>${min}</b><span>${T(plural(min,"минута","минуты","минут"),"წუთი")}</span></div><div class="fact"><b>${f2}</b><span>${rev?T(plural(f2,"фраза повторена","фразы повторены","фраз повторено"),"გამეორებული ფრაზა"):T(plural(f2,"ответ","ответа","ответов"),"პასუხი")}</span></div><div class="fact"><b>${f3}</b><span>${ses?T(plural(f3,"новая фраза","новые фразы","новых фраз"),"ახალი ფრაზა"):T(plural(f3,"правильный","правильных","правильных"),"სწორი პასუხი")}</span></div></div>
 ${weekHtml(p)}
 ${ses?`<p class="lead">${esc(moreText())}</p>`:""}
-${r.kind==="practice"?`<button class="btn go" data-a="practice" data-b="${r.blk||0}">${T("Ещё 12 упражнений","კიდევ 12 სავარჯიშო")}</button><button class="btn ghost go" data-a="quit">${T("Назад к упражнениям","სავარჯიშოებზე დაბრუნება")}</button>`:testReady(p)?`<button class="btn go" data-a="start" data-m="test">${esc(testBtn())}</button>`:`<button class="btn go" data-a="start" data-m="round">${esc(moreBtn())}</button><button class="btn ghost go" data-a="home">${T("На сегодня хватит","დღეს აქ დავასრულებ")}</button>`}${ses&&testReady(p)?`<button class="btn ghost go" data-a="start" data-m="round">${esc(moreBtn())}</button>`:""}</main>`;}
+${r.kind==="practice"?`<button class="btn go" data-a="practice" data-b="${r.blk||0}">${T("Ещё 12 упражнений","კიდევ 12 სავარჯიშო")}</button><button class="btn ghost go" data-a="quit">${T("Назад к упражнениям","სავარჯიშოებზე დაბრუნება")}</button>`:testReady(p)?`<button class="btn go" data-a="start" data-m="test">${esc(testBtn())}</button>`:`<button class="btn go" data-a="start" data-m="round">${esc(moreBtn())}</button><button class="btn ghost go" data-a="home">${T("На главную","მთავარ გვერდზე")}</button>`}${ses&&testReady(p)?`<button class="btn ghost go" data-a="start" data-m="round">${esc(moreBtn())}</button>`:""}</main>`;}
 
 function render(){SAY=[];const app=$("#app");let h;
 if(view!=="who"&&!hasLearner())view="who";
@@ -1221,7 +1252,7 @@ case"untile":{if(!e||!e.tiles||e.done)return;e.sel.splice(+d.i,1);break;}
 case"check":{if(!e||!e.type||e.done)return;
 if(e.type==="order"){if(e.sel.length<e.tiles.length)return;answerEx(e.sel.map(i=>e.tiles[i]).join(" ")===e.answer.join(" "));}
 else if(e.type==="type"){const el=$("#ty");const v=el?el.value:"";if(!v.trim()){if(el)el.focus();return;}e.typed=v;const r=typedAnswer(v,e.typeAns);
-if(r.kbd){e.kbd=r.kbd;break;}e.kbd=null;e.accent=r.accent;answerEx(r.right);}break;}
+if(r.kbd){e.kbd=r.kbd;break;}e.kbd=null;e.accent=r.accent;e.cap=r.cap;answerEx(r.right);}break;}
 case"dunno":{if(!e||!e.type||e.done)return;const el=$("#ty");if(el)e.typed=el.value;answerEx(false,-1,true);break;}
 case"pair":{if(!e||e.k!=="pairs"||e.matched.includes(d.id))return;if(d.s==="l"){e.pl=d.id;if(canHear())say(P(item(d.id).fr));}else e.pr=d.id;e.miss=null;
 if(e.pl&&e.pr){const right=e.pl===e.pr;if(right){e.matched.push(e.pl);if(canHear())say(P(item(e.pl).fr));if(e.matched.length===e.left.length)chime();}else e.miss=[e.pl,e.pr];e.pl=e.pr=null;logAnswer(right);}break;}
