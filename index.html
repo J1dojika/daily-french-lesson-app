@@ -877,7 +877,7 @@ const seedNow=()=>run?(run.si||0)*97+(run.i||0):Number(today().slice(-2));
 const cname=n=>{const f=callForms();return f.length?pickS(f,n==null?seedNow():n):"";};
 const cv=n=>{const c=cname(n);return c?", "+kaw(c):"";};
 /* Everything the app says to the learner comes from the coach: his face and a speech bubble. */
-/* .gsb is a grid: loose text and the Georgian-word spans would each become a line (2026-12-14),
+/* .gsb is a grid: loose text and the Georgian-word spans would each become a line (Guga, 2026-12-14),
    so a one-line message is wrapped in one span; the home greeting keeps its own lines (.hw, .gsl). */
 function coach(x,html){const lines=/class="(hw|gsl)"/.test(html);return `<div class="gs">${face(x,"face gsf")}<div class="gsb">${lines?html:`<span>${html}</span>`}</div></div>`;}
 /* A neutral face drawn in blue ink: the stand-in until the coach's portrait has reached this phone. */
@@ -1022,7 +1022,7 @@ ${n===dlg.qs.length?`<section class="card"><h3 class="h3">${T(`Правильн�
 <h2 class="h2">${T("Текст диалога","დიალოგის ტექსტი")}</h2>
 <div class="row"><button class="btn ghost" data-a="dtext">${dlg.text?T("Скрыть текст","ტექსტის დამალვა"):T("Показать текст","ტექსტის ჩვენება")}</button>${dlg.text?`<button class="btn ghost" data-a="dru">${dlg.ru?T("Скрыть перевод","თარგმანის დამალვა"):T("Показать перевод","თარგმანის ჩვენება")}</button>`:""}</div>
 ${dlg.text?`<div class="dl">${LES(dlg.l).dial.map(l=>`<div class="dline"><b>${esc(l.w)}</b><div><span class="frc" lang="fr">${esc(l.fr)}</span>${dlg.ru?`<span class="ruline">${esc(R(l))}</span>`:""}</div>${sb(l.fr,"",false,"mini")}</div>`).join("")}</div>`:""}`;}
-/* Honest try first (2026-12-14): before an answer, model or hint is shown, the avatar asks whether the learner
+/* Honest try first (Guga, 2026-12-14): before an answer, model or hint is shown, Guga asks whether the learner
    already said or wrote it, and reminds that it is for them, so no copying. Asked once per item per screen. */
 const ASKS={say:[()=>T("ты уже {ответил|ответила} вслух? Если нет — сначала скажи громко, как думаешь, а потом посмотри. Ошибиться не страшно, это только для тебя.","უკვე უპასუხე ხმამაღლა? თუ არა, ჯერ ხმამაღლა თქვი, როგორც ფიქრობ, და მერე ნახე. შეცდომა არაუშავს, ეს მხოლოდ შენთვისაა."),()=>T("Да, {сказал|сказала} — покажи","კი, ვთქვი — მაჩვენე")],
 hint:[()=>T("ты уже {попробовал|попробовала} сказать свои фразы вслух? Сначала скажи {сам|сама}, как получится, а подсказку посмотришь потом. Это только для тебя.","უკვე სცადე შენი ფრაზების ხმამაღლა თქმა? ჯერ თვითონ თქვი, როგორც გამოგივა, მინიშნებას მერე ნახავ. ეს მხოლოდ შენთვისაა."),()=>T("Да, {попробовал|попробовала} — покажи","კი, ვცადე — მაჩვენე")],
@@ -1258,9 +1258,9 @@ if(["go","back","home","next","who","tab","dreset","pause","quit","taskdone","nu
 const GUARD=["next","taskdone","opt","dunno","check","start","home","practice","nudgeok"];
 function tap(a,d){if(GUARD.includes(a)&&Date.now()-drawnAt<400)return false;act(a,d);return true;}
 document.addEventListener("click",ev=>{tick();const b=ev.target.closest("[data-a]");if(!b||b.disabled)return;tap(b.dataset.a,b.dataset);});
-/* No voice typing in written answers (2026-12-14): the keyboard's microphone sends several words at once
+/* No voice typing in written answers (Guga, 2026-12-14): the keyboard's microphone sends several words at once
    (one composition or one insert with a space inside), typing sends one word at a time. A paste counts too. The
-   field is emptied once the keyboard has finished, and the avatar's bubble asks to type by hand. */
+   field is emptied once the keyboard has finished, and Guga's bubble asks to type by hand. */
 let tyVoice=false;const manyWords=t=>/\S\s+\S/.test(t||"");
 function tyCheck(ev){const el=ev.target;if(!el||el.id!=="ty")return;const e=run&&run.cur;if(!e||e.type!=="type"||e.done)return;
 if(ev.type==="compositionupdate"||ev.type==="compositionend"){if(manyWords(ev.data))tyVoice=true;}
