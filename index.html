@@ -647,9 +647,14 @@ const dayNo=()=>Math.floor(Date.parse(today()+"T00:00:00Z")/DAY_MS);
    box 0-1, and no longer "learned". A mistake on a phrase that was not due (extra rounds,
    practice) changes nothing: it is checked again on its own day (2026-12-02).
    "Learned" (s >= 4) means: still remembered after a week. */
-/* Stamped by tools/publish.sh (publish date · hash of app/, the same as the service worker): shown in «Помощь»
-   so Guga can see on a phone that an update arrived. */
-const APP_VERSION="14.12.2026 · 3ba5241";
+/* Stamped by tools/publish.sh (publish date and time): shown in «Помощь» so Guga can see on a phone that an
+   update arrived. */
+const APP_VERSION="14.12.2026, 17:55";
+/* «Что нового» in «Помощь», newest first; the last two are shown. Add one before every publish: tools/publish.sh
+   refuses when the newest date is not today. Short, plain, «ты», no grammar words, Russian and Georgian. */
+const CHANGES=[
+{d:"14.12.2026",ru:"Новый экран «Мой прогресс»: путь из 20 уроков и все фразы урока с отметками. В конце теста урока видно твои ответы. После занятия можно сделать ещё круг.",ka:"ახალი ეკრანი „ჩემი პროგრესი“: 20 გაკვეთილის გზა და გაკვეთილის ყველა ფრაზა ნიშნებით. გაკვეთილის ტესტის ბოლოს შენს პასუხებს ნახავ. მეცადინეობის შემდეგ შეგიძლია კიდევ ერთი წრე გააკეთო."},
+];
 const DAY_MS=864e5,DAYS=[0,1,3,7,14,30],LEARNED=4,WEEK_GOAL=5,A2_HOURS=190;
 const isNew=(p,id)=>!own(p.s,id);
 const dueAt=(p,id)=>(p.t[id]||0)+DAYS[Math.min(5,p.s[id]||0)]*DAY_MS;
@@ -926,7 +931,7 @@ return top(T("Помощь","დახმარება"),true)+`<main class="w
 ${hasTTS?voiceCheckHtml():soundNote()}
 <section class="card"><h2 class="h3">${T("Приложение на телефоне","აპლიკაცია ტელეფონზე")}</h2>${standalone?`<p>${TICK} ${T("Приложение уже установлено на этом телефоне.","აპლიკაცია ამ ტელეფონზე უკვე დაყენებულია.")}</p>`:installEv?`<button class="btn" data-a="install">${T("Установить приложение на телефон","აპლიკაციის დაყენება ტელეფონზე")}</button>`:`<p>${T("В Chrome нажми ⋮ вверху справа, потом «Установить приложение» или «Добавить на главный экран».","Chrome-ში დააჭირე ⋮ ზემოთ მარჯვნივ, მერე «აპლიკაციის დაყენება» ან «მთავარ ეკრანზე დამატება».")}</p>`}</section>
 ${others?`<section class="card"><h2 class="h3">${T("Кто занимается","ვინ მეცადინეობს")}</h2><p>${T("Сейчас занимается:","ახლა მეცადინეობს:")} <b>${esc(nm(me()))}</b></p><button class="btn ghost" data-a="go" data-v="who">${T("Сменить ученика","მოსწავლის შეცვლა")}</button></section>`:""}
-<p class="tip">${T("Что-то не работает? ","რამე არ მუშაობს? ")}${esc(voiceAsk())}</p><p class="tip ver">${T("Версия","ვერსია")}: ${esc(APP_VERSION)}</p></main>`;}
+<p class="tip">${T("Что-то не работает? ","რამე არ მუშაობს? ")}${esc(voiceAsk())}</p><section class="card"><h2 class="h3">${T("Что нового","რა არის ახალი")}</h2>${CHANGES.slice(0,2).map(c=>`<p><b>${esc(c.d)}</b> — ${esc(R(c))}</p>`).join("")}<p class="tip ver">${T(`Версия от ${APP_VERSION}`,`ვერსია: ${APP_VERSION}`)}</p></section></main>`;}
 /* Installing a French voice is done by the helper on install day (ROADMAP), never by the learners. */
 const voiceAsk=()=>{const h=helper(),hk=helperKa();return T(h?`Напиши ${h}.`:"Скажи об этом кому-нибудь из семьи.",hk?`მისწერე ${hk}.`:"ეს ოჯახის წევრს უთხარი.");};
 const VOICE_HELP=()=>T("На телефоне нет французского голоса, поэтому упражнений на слух пока не будет. ","ტელეფონზე ფრანგული ხმა არ არის, ამიტომ მოსმენის სავარჯიშოები ჯერ არ იქნება. ")+voiceAsk();
