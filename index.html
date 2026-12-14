@@ -268,6 +268,7 @@ button{font:inherit;color:inherit;touch-action:manipulation}
 .pts{background:var(--okbg);border-radius:12px;padding:10px 14px 10px 34px;margin:10px 0;line-height:1.6}
 .pts li{margin:4px 0}
 .oq{padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.revask{flex-basis:100%;margin:8px 0 4px;padding:10px 12px 12px;border:2px solid var(--blue);border-radius:16px}.revask .gs{margin:0 0 10px}.revask .gsf{width:3.25rem;height:3.25rem}.revask .row{margin:0}
 .whos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
 .whob{border:2px solid var(--line);background:var(--panel);border-radius:18px;padding:20px 12px;display:grid;justify-items:center;gap:4px;cursor:pointer;min-height:180px}
 .ini{width:72px;height:72px;border-radius:50%;background:var(--blue);color:var(--onblue);display:grid;place-items:center;font-size:2.125rem;font-weight:800}
@@ -816,7 +817,7 @@ run.lastType=type;const e=makeEx(it,type);e.g=!!c.g;e.test=!!c.test;e.tq=c.tq;re
 if(c.k==="intro"){fromDisk();const p=ps();if(isNew(p,c.id)){p.s[c.id]=0;p.t[c.id]=stamp(p,c.id);markDay();touch();}return {k:"intro",id:c.id,again:!!c.again};}
 if(c.k==="rule"){const l=c.l||1;seeOnce(ruleKey(l,c.r));return {k:"rule",r:c.r,l};}
 if(c.k==="pairs")return {k:"pairs",left:shuffle(c.ids),right:shuffle(c.ids),pl:null,pr:null,matched:[],miss:null};
-if(c.k==="task"){const l=c.l||1,sd=run.dlg;if(c.t==="dialog")dlg=sd&&sd.l===l&&Array.isArray(sd.qs)&&sd.qs.length===LES(l).dq.length&&sd.ans&&typeof sd.ans==="object"?Object.assign(newDlg(l),{qs:sd.qs,ans:Object.assign({},sd.ans)}):newDlg(l);rv=new Set();const o={k:"task",t:c.t,l};
+if(c.k==="task"){const l=c.l||1,sd=run.dlg;if(c.t==="dialog")dlg=sd&&sd.l===l&&Array.isArray(sd.qs)&&sd.qs.length===LES(l).dq.length&&sd.ans&&typeof sd.ans==="object"?Object.assign(newDlg(l),{qs:sd.qs,ans:Object.assign({},sd.ans)}):newDlg(l);rv=new Set();revAsk=null;const o={k:"task",t:c.t,l};
 /* Paper: a dictation of 3 phrases already answered right; until then, or without a voice, copying (review #9, #13). */
 if(c.t==="paper"){const p=ps(),ok=introduced(p).filter(x=>(p.s[x.id]||0)>=1);if(canHear()&&ok.length>=3)dict=newDict(3,l);else o.copy=introduced(p).sort((a,b)=>(p.t[b.id]||0)-(p.t[a.id]||0)).slice(0,3).map(x=>x.id);}
 return o;}
@@ -838,7 +839,7 @@ saveRun();
 if(right){chime();setTimeout(()=>{if(run&&run.cur===e&&canHear())say(e.sayText);},350);}else if(canHear())say(e.sayText);}
 
 /* ---------- screens ---------- */
-let view=st.who?"home":"who",hist=[],tab=1,dict=null,dlg=null,rv=new Set(),booting=false,toastT=0,seriesWait=null,vchk={open:false,st:""},whoAsk=null,drawnAt=0,drawnSig="",histArmed=false;
+let view=st.who?"home":"who",hist=[],tab=1,dict=null,dlg=null,rv=new Set(),revAsk=null,booting=false,toastT=0,seriesWait=null,vchk={open:false,st:""},whoAsk=null,drawnAt=0,drawnSig="",histArmed=false;
 const seeOnce=k=>{const p=ps();if(!p.seen[k]){p.seen[k]=true;touch();}};
 const NEED_SYNC=()=>T("Сначала нужно загрузить твой прогресс из интернета. Проверь Wi‑Fi или мобильный интернет и попробуй ещё раз.","ჯერ შენი პროგრესი უნდა ჩაიტვირთოს ინტერნეტიდან. შეამოწმე Wi-Fi ან მობილური ინტერნეტი და თავიდან სცადე.");
 const CLOUD='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.75 4.75 0 0 0 7 18.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path class="i-ok" d="M9.2 13.6l2 2 3.8-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path class="i-sync" d="M9 14h.01M12 14h.01M15 14h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path class="i-off" d="M4 4l16 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
@@ -876,7 +877,9 @@ const seedNow=()=>run?(run.si||0)*97+(run.i||0):Number(today().slice(-2));
 const cname=n=>{const f=callForms();return f.length?pickS(f,n==null?seedNow():n):"";};
 const cv=n=>{const c=cname(n);return c?", "+kaw(c):"";};
 /* Everything the app says to the learner comes from the coach: his face and a speech bubble. */
-function coach(x,html){return `<div class="gs">${face(x,"face gsf")}<div class="gsb">${html}</div></div>`;}
+/* .gsb is a grid: loose text and the Georgian-word spans would each become a line (2026-12-14),
+   so a one-line message is wrapped in one span; the home greeting keeps its own lines (.hw, .gsl). */
+function coach(x,html){const lines=/class="(hw|gsl)"/.test(html);return `<div class="gs">${face(x,"face gsf")}<div class="gsb">${lines?html:`<span>${html}</span>`}</div></div>`;}
 /* A neutral face drawn in blue ink: the stand-in until the coach's portrait has reached this phone. */
 function face(x,cls){const u=PICURL[x]||PICURL.neutral;if(u)return `<img class="${cls||"face"} pic" src="${u}" alt="" aria-hidden="true">`;const brows=x==="soft"?"M44 57L55 54M65 54L76 57":x==="proud"?"M44 55L55 52M65 52L76 55":"M44 57L55 56M65 56L76 57";
 const eyes=x==="proud"?'<path d="M44 66Q49 60 54 66M66 66Q71 60 76 66"/>':'<circle cx="49" cy="65" r="3.5" fill="currentColor" stroke="none"/><circle cx="71" cy="65" r="3.5" fill="currentColor" stroke="none"/>';
@@ -1019,7 +1022,17 @@ ${n===dlg.qs.length?`<section class="card"><h3 class="h3">${T(`Правильн�
 <h2 class="h2">${T("Текст диалога","დიალოგის ტექსტი")}</h2>
 <div class="row"><button class="btn ghost" data-a="dtext">${dlg.text?T("Скрыть текст","ტექსტის დამალვა"):T("Показать текст","ტექსტის ჩვენება")}</button>${dlg.text?`<button class="btn ghost" data-a="dru">${dlg.ru?T("Скрыть перевод","თარგმანის დამალვა"):T("Показать перевод","თარგმანის ჩვენება")}</button>`:""}</div>
 ${dlg.text?`<div class="dl">${LES(dlg.l).dial.map(l=>`<div class="dline"><b>${esc(l.w)}</b><div><span class="frc" lang="fr">${esc(l.fr)}</span>${dlg.ru?`<span class="ruline">${esc(R(l))}</span>`:""}</div>${sb(l.fr,"",false,"mini")}</div>`).join("")}</div>`:""}`;}
-function dictHtml(){return dict.map((id,k)=>{const it=item(id),r=rv.has("d"+k);return `<div class="drow"><span class="dn">${k+1}</span>${sb(P(it.fr),T("Слушать","მოსმენა"))}${sb(P(it.fr),T("Медленно","ნელა"),true)}<button class="lnk" data-a="rev" data-t="d${k}">${r?T("Скрыть","დამალვა"):T("Проверить","შემოწმება")}</button>${r?`<div class="dans"><b lang="fr">${esc(P(it.fr))}</b><span>${esc(R(it))}</span></div>`:""}</div>`;}).join("");}
+/* Honest try first (2026-12-14): before an answer, model or hint is shown, the avatar asks whether the learner
+   already said or wrote it, and reminds that it is for them, so no copying. Asked once per item per screen. */
+const ASKS={say:[()=>T("ты уже {ответил|ответила} вслух? Если нет — сначала скажи громко, как думаешь, а потом посмотри. Ошибиться не страшно, это только для тебя.","უკვე უპასუხე ხმამაღლა? თუ არა, ჯერ ხმამაღლა თქვი, როგორც ფიქრობ, და მერე ნახე. შეცდომა არაუშავს, ეს მხოლოდ შენთვისაა."),()=>T("Да, {сказал|сказала} — покажи","კი, ვთქვი — მაჩვენე")],
+hint:[()=>T("ты уже {попробовал|попробовала} сказать свои фразы вслух? Сначала скажи {сам|сама}, как получится, а подсказку посмотришь потом. Это только для тебя.","უკვე სცადე შენი ფრაზების ხმამაღლა თქმა? ჯერ თვითონ თქვი, როგორც გამოგივა, მინიშნებას მერე ნახავ. ეს მხოლოდ შენთვისაა."),()=>T("Да, {попробовал|попробовала} — покажи","კი, ვცადე — მაჩვენე")],
+write:[()=>T("ты уже {записал|записала} фразу на бумаге? Не списывай: пиши, как слышишь и как думаешь, даже с ошибками. Это для тебя, не для оценки.","უკვე ჩაწერე ფრაზა ფურცელზე? არ გადაწერო: დაწერე ისე, როგორც გესმის და როგორც ფიქრობ, შეცდომებითაც. ეს შენთვისაა, ნიშნისთვის კი არა."),()=>T("Да, {записал|записала} — покажи","კი, ჩავწერე — მაჩვენე")],
+text:[()=>T("ты уже {написал|написала} свой текст? Не списывай: сначала напиши {сам|сама}, своими словами, как думаешь, даже с ошибками. Образец посмотришь потом. Это только для тебя.","უკვე დაწერე შენი ტექსტი? არ გადაწერო: ჯერ თვითონ დაწერე, შენი სიტყვებით, როგორც ფიქრობ, შეცდომებითაც. ნიმუშს მერე ნახავ. ეს მხოლოდ შენთვისაა."),()=>T("Да, {написал|написала} — покажи","კი, დავწერე — მაჩვენე")],
+explain:[()=>T("ты уже {объяснил|объяснила} вслух, о чём этот текст? Сначала расскажи {сам|сама}, как {понял|поняла}, а потом сравни. Это только для тебя.","უკვე ახსენი ხმამაღლა, რაზეა ეს ტექსტი? ჯერ თვითონ მოყევი, როგორც გაიგე, მერე შეადარე. ეს მხოლოდ შენთვისაა."),()=>T("Да, {объяснил|объяснила} — покажи","კი, ავხსენი — მაჩვენე")]};
+const askKind=t=>/^oq/.test(t)?"say":t==="ohint"?"hint":/^d\d/.test(t)?"write":t==="model"?"text":"explain";
+function revAskHtml(t){if(revAsk!==t)return "";const a=ASKS[askKind(t)],sd=seedNow(),c=cname(sd),q=esc(P(a[0]()));
+return `<div class="revask" role="status">${coach("kind",`<span>${c?kaw(c)+", ":""}${c?q:q.charAt(0).toUpperCase()+q.slice(1)}</span>`)}<div class="row"><button class="btn ghost" data-a="revno">${T("Ещё нет, сначала попробую","ჯერ არა, ახლა ვცდი")}</button><button class="btn ghost" data-a="revok" data-t="${t}">${esc(P(a[1]()))}</button></div></div>`;}
+function dictHtml(){return dict.map((id,k)=>{const it=item(id),r=rv.has("d"+k);return `<div class="drow"><span class="dn">${k+1}</span>${sb(P(it.fr),T("Слушать","მოსმენა"))}${sb(P(it.fr),T("Медленно","ნელა"),true)}<button class="lnk" data-a="rev" data-t="d${k}">${r?T("Скрыть","დამალვა"):T("Проверить","შემოწმება")}</button>${revAskHtml("d"+k)}${r?`<div class="dans"><b lang="fr">${esc(P(it.fr))}</b><span>${esc(R(it))}</span></div>`:""}</div>`;}).join("");}
 function photoTip(){const h=helper(),hk=helperKa();return `<p class="tip">${KA()?(hk?`გადაუღე ფოტო შენს ფურცელს და გაუგზავნე ${esc(hk)} შესამოწმებლად.`:"გადაუღე ფოტო შენს ფურცელს და გააგზავნე შესამოწმებლად."):(h?`Сфотографируй свой лист и отправь ${esc(h)} на проверку.`:"Сфотографируй свой лист и отправь его на проверку.")}</p>`;}
 const copyCard=ids=>`<section class="card"><h2 class="h3"><span class="rn">1</span>${T("Перепиши 3 раза","გადაწერე 3‑ჯერ")}</h2><p>${T("Переписывай фразы и читай их вслух. Так они лучше запоминаются.","გადაწერე ფრაზები და თან ხმამაღლა წაიკითხე. ასე უკეთ დაიმახსოვრებ.")}</p><ul class="copy">${ids.map(id=>`<li lang="fr">${esc(P(item(id).fr))}</li>`).join("")}</ul></section>`;
 function paperBody(short,copy,l){l=l||VL;const fr=LES(l).frame;if(short&&copy)return copyCard(copy)+photoTip();if(short)return `<section class="card"><h2 class="h3"><span class="rn">1</span>${T("Диктант","კარნახი")}</h2><p>${T("Возьми лист бумаги и ручку. Послушай фразу (сколько хочешь раз) и запиши её. Потом проверь себя.","აიღე კალამი და ფურცელი. მოუსმინე ფრაზას (რამდენჯერაც გინდა) და ჩაიწერე. მერე შენი ნაწერი სწორ პასუხს შეადარე.")}</p>${dictHtml()}</section>${photoTip()}`;
@@ -1029,17 +1042,17 @@ ${dictHtml()}<div class="row"><button class="btn ghost" data-a="newdict">${T("Н
 <section class="card"><h2 class="h3"><span class="rn">2</span>${T("Перепиши 3 раза","გადაწერე 3‑ჯერ")}</h2><p>${T("Переписывай фразы и читай их вслух. Так они лучше запоминаются.","გადაწერე ფრაზები და თან ხმამაღლა წაიკითხე. ასე უკეთ დაიმახსოვრებ.")}</p><ul class="copy">${aboutOf(l).map(t=>`<li lang="fr">${esc(t)}</li>`).join("")}</ul></section>
 <section class="card"><h2 class="h3"><span class="rn">3</span>${T("Мой маленький текст","ჩემი პატარა ტექსტი")}</h2><p>${T(`Напиши по теме ${fr.length} ${plural(fr.length,"предложение","предложения","предложений")}. Вместо точек — свои слова:`,`ამ თემაზე დაწერე ${fr.length} წინადადება. წერტილების ნაცვლად — შენი სიტყვები:`)}</p>
 <div class="tpl" lang="fr">${fr.map(esc).join("<br>")}</div>
-<button class="btn ghost" data-a="rev" data-t="model">${rv.has("model")?T("Скрыть образец","ნიმუშის დამალვა"):T("Показать образец","ნიმუშის ჩვენება")}</button>
+<button class="btn ghost" data-a="rev" data-t="model">${rv.has("model")?T("Скрыть образец","ნიმუშის დამალვა"):T("Показать образец","ნიმუშის ჩვენება")}</button>${revAskHtml("model")}
 ${rv.has("model")?`<div class="model" lang="fr">${aboutOf(l).map(esc).join("<br>")}</div>`:""}
 ${photoTip()}
 <div class="row"><button class="btn" data-a="done" data-k="${stepKey("paper",l)}">${esc(T(P("Готово, я {написал|написала}"),"დავასრულე, დავწერე"))}</button></div>${p.seen[stepKey("paper",l)]?`<p class="donemsg">${T("Отлично! Задание отмечено как выполненное.","შესანიშნავია! დავალება შესრულებულად მოინიშნა.")}</p>`:""}</section>`;}
-function oqHtml(list,l){const oq=LES(l||VL).oq;return (list||oq).map((q,k0)=>{const k=oq.indexOf(q);const r=rv.has("oq"+k);return `<div class="oq"><div class="line">${sb(P(q.q),"",false,"mini")}<b class="frc" lang="fr">${esc(P(q.q))}</b></div><button class="lnk" data-a="rev" data-t="oq${k}">${r?T("Скрыть ответ","პასუხის დამალვა"):T("Показать ответ","პასუხის ჩვენება")}</button>${r?`<div class="dans"><span>${esc(R(q))}</span><b lang="fr">${esc(P(q.a))}</b>${sb(P(q.a),"",false,"mini")}</div>`:""}</div>`;}).join("");}
+function oqHtml(list,l){const oq=LES(l||VL).oq;return (list||oq).map((q,k0)=>{const k=oq.indexOf(q);const r=rv.has("oq"+k);return `<div class="oq"><div class="line">${sb(P(q.q),"",false,"mini")}<b class="frc" lang="fr">${esc(P(q.q))}</b></div><button class="lnk" data-a="rev" data-t="oq${k}">${r?T("Скрыть ответ","პასუხის დამალვა"):T("Показать ответ","პასუხის ჩვენება")}</button>${revAskHtml("oq"+k)}${r?`<div class="dans"><span>${esc(R(q))}</span><b lang="fr">${esc(P(q.a))}</b>${sb(P(q.a),"",false,"mini")}</div>`:""}</div>`;}).join("");}
 function oralBody(short,l){l=l||VL;const imagine=R(LES(l),"place"),ab=aboutOf(l),qIntro=T("Послушай вопрос и ответь вслух. Потом проверь.","მოუსმინე კითხვას და უპასუხე ხმამაღლა. მერე შეამოწმე.");
 if(short)return `<section class="card"><h2 class="h3"><span class="rn">1</span>${T("Ответь на вопросы","უპასუხე კითხვებს")}</h2><p>${imagine} ${qIntro}</p>${oqHtml(oqMet(ps(),l),l)}</section>`;
 const p=ps();return `<section class="card"><h2 class="h3"><span class="rn">1</span>${T("Повторяй за голосом","მოუსმინე და გაიმეორე")}</h2><p>${T("Нажми на фразу, послушай и повтори вслух 3 раза. Громко — так лучше запоминается.","დააჭირე ფრაზას, მოუსმინე და გაიმეორე ხმამაღლა 3‑ჯერ. ხმამაღლა — ასე უკეთ გამახსოვრდება.")}</p>
 <div class="rep">${LES(l).items.map(it=>`<button class="repb" data-a="say" data-i="${reg(P(it.fr))}"><b lang="fr">${esc(P(it.fr))}</b><span>[${esc(P(it.ph))}] · ${esc(R(it))}</span></button>`).join("")}</div></section>
 <section class="card"><h2 class="h3"><span class="rn">2</span>${T("Скажи несколько фраз","თქვი რამდენიმე ფრაზა")}</h2><p>${imagine} ${T(`Скажи вслух ${ab.length} ${plural(ab.length,"фразу","фразы","фраз")} по теме. Сначала не смотри в образец, потом сравни с ним свой ответ.`,`ამ თემაზე ხმამაღლა თქვი ${ab.length} ფრაზა. ნიმუშს ჯერ ნუ შეხედავ. მერე შენი პასუხი ნიმუშს შეადარე.`)}</p>
-<div class="row"><button class="btn ghost" data-a="rev" data-t="ohint">${rv.has("ohint")?T("Скрыть подсказку","მინიშნების დამალვა"):T("Подсказка","მინიშნება")}</button><button class="btn ghost" data-a="model">${ICON}<span>${T("Образец","ნიმუში")}</span></button></div>
+<div class="row"><button class="btn ghost" data-a="rev" data-t="ohint">${rv.has("ohint")?T("Скрыть подсказку","მინიშნების დამალვა"):T("Подсказка","მინიშნება")}</button><button class="btn ghost" data-a="model">${ICON}<span>${T("Образец","ნიმუში")}</span></button></div>${revAskHtml("ohint")}
 ${rv.has("ohint")?`<div class="model" lang="fr">${aboutOf(l).map(esc).join("<br>")}</div>`:""}</section>
 <section class="card"><h2 class="h3"><span class="rn">3</span>${T("Ответь на вопросы","უპასუხე კითხვებს")}</h2><p>${qIntro}</p>${oqHtml(null,l)}
 <div class="row"><button class="btn" data-a="done" data-k="${stepKey("oral",l)}">${esc(T(P("Готово, я {сказал|сказала} всё вслух"),"დავასრულე, ყველაფერი ხმამაღლა ვთქვი"))}</button></div>${p.seen[stepKey("oral",l)]?`<p class="donemsg">${T("Браво! Задание отмечено как выполненное.","ბრავო! დავალება შესრულებულად მოინიშნა.")}</p>`:""}</section>`;}
@@ -1053,7 +1066,7 @@ return `<section class="card"><h2 class="h3">${esc(P(T("Объясни {жене
 <div class="tpl" lang="fr"><span class="mk">${esc(m.kind)}</span>${fr.map(esc).join("<br>")}</div>
 <div class="row">${sb(fr.join(" "),T("Слушать","მოსმენა"))}${sb(fr.join(" "),T("Медленно","ნელა"),true)}</div>
 <p class="tip">${esc(P(T("Если {жены|мужа} нет рядом, объясни вслух {сам|сама}.","თუ მეუღლე გვერდით არ გყავს, ხმამაღლა მოუყევი საკუთარ თავს.")))}</p>
-<button class="btn ghost" data-a="rev" data-t="mpts">${r?T("Скрыть","დამალვა"):T("Посмотреть главные пункты","მთავარი აზრების ნახვა")}</button>
+<button class="btn ghost" data-a="rev" data-t="mpts">${r?T("Скрыть","დამალვა"):T("Посмотреть главные пункты","მთავარი აზრების ნახვა")}</button>${revAskHtml("mpts")}
 ${r?`<ul class="pts">${m.pts.map(x=>`<li>${esc(R(x))}</li>`).join("")}</ul>`:""}
 ${short?"":`<div class="row"><button class="btn" data-a="done" data-k="${k}">${esc(T(P("Готово, я {объяснил|объяснила}"),"დავასრულე, ავუხსენი"))}</button></div>${p.seen[k]?`<p class="donemsg">${T("Браво! Задание отмечено как выполненное.","ბრავო! დავალება შესრულებულად მოინიშნა.")}</p>`:""}`}</section>`;}
 function vExplain(){return top(P(T("Объясни {жене|мужу}","აუხსენი მეუღლეს")),true)+`<main class="wrap">${explainBody(false,VL)}</main>`;}
@@ -1081,7 +1094,8 @@ if(e.opts)b+=`<div class="opts">${e.opts.map((o,i)=>`<button class="opt ${e.done
 if(e.type==="order")b+=`<div class="slots" aria-label="${T("Твоя фраза","შენი ფრაზა")}">${e.sel.length?e.sel.map((ti,k)=>`<button class="tile" data-a="untile" data-i="${k}"${e.done?" disabled":""}>${esc(e.tiles[ti])}</button>`).join(""):`<span class="ph0">${T("Нажимай на слова по порядку","დააჭირე სიტყვებს თანმიმდევრობით")}</span>`}</div>
 <div class="pool">${e.tiles.map((t,i)=>`<button class="tile ${e.sel.includes(i)?"used":""}" data-a="tile" data-i="${i}"${e.done?" disabled":""}>${esc(t)}</button>`).join("")}</div>
 ${e.done?"":`<button class="btn go" data-a="check"${e.sel.length<e.tiles.length?" disabled":""}>${T("Проверить","შემოწმება")}</button>`}`;
-if(e.type==="type")b+=`<input class="ty" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${T("Ответ по-французски","პასუხი ფრანგულად")}"${e.done?" disabled":""} value="${esc(e.typed||"")}" placeholder="${T("Пиши здесь…","წერე აქ…")}">${easyType?`<div class="hint" aria-hidden="true">${esc(hintOf(e.typeAns))}</div>`:""}${e.kbd&&!e.done?`<p class="notice" role="status">${e.kbd==="ka"?T("Это грузинские буквы. Нажми 🌐 на клавиатуре или удерживай пробел. Выбери клавиатуру с буквами A, B, C и напиши ответ ещё раз.","ეს ქართული ასოებია. კლავიატურაზე დააჭირე 🌐-ს. თუ ამ ნიშანს ვერ ხედავ, გამოტოვების ღილაკს დიდხანს დააჭირე. აირჩიე კლავიატურა, რომელზეც A, B, C ჩანს, და თავიდან დაწერე."):T("Это русские буквы. Нажми 🌐 на клавиатуре или удерживай пробел. Выбери клавиатуру с буквами A, B, C и напиши ответ ещё раз.","ეს რუსული ასოებია. კლავიატურაზე დააჭირე 🌐-ს. თუ ამ ნიშანს ვერ ხედავ, გამოტოვების ღილაკს დიდხანს დააჭირე. აირჩიე კლავიატურა, რომელზეც A, B, C ჩანს, და თავიდან დაწერე.")}</p>`:""}${e.done?"":`<button class="btn go" data-a="check">${T("Проверить","შემოწმება")}</button>${e.kbd?"":`<p class="tip">${T("Если на клавиатуре русские или грузинские буквы, переключись на клавиатуру с A, B, C.","თუ კლავიატურაზე ქართული ან რუსული ასოებია, აირჩიე კლავიატურა, რომელზეც A, B, C ჩანს.")}</p>`}`}`;
+if(e.type==="type")b+=`<input class="ty" id="ty" lang="fr" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${T("Ответ по-французски","პასუხი ფრანგულად")}"${e.done?" disabled":""} value="${esc(e.typed||"")}" placeholder="${T("Пиши здесь…","წერე აქ…")}">${easyType?`<div class="hint" aria-hidden="true">${esc(hintOf(e.typeAns))}</div>`:""}${e.kbd&&!e.done?`<p class="notice" role="status">${e.kbd==="ka"?T("Это грузинские буквы. Нажми 🌐 на клавиатуре или удерживай пробел. Выбери клавиатуру с буквами A, B, C и напиши ответ ещё раз.","ეს ქართული ასოებია. კლავიატურაზე დააჭირე 🌐-ს. თუ ამ ნიშანს ვერ ხედავ, გამოტოვების ღილაკს დიდხანს დააჭირე. აირჩიე კლავიატურა, რომელზეც A, B, C ჩანს, და თავიდან დაწერე."):T("Это русские буквы. Нажми 🌐 на клавиатуре или удерживай пробел. Выбери клавиатуру с буквами A, B, C и напиши ответ ещё раз.","ეს რუსული ასოებია. კლავიატურაზე დააჭირე 🌐-ს. თუ ამ ნიშანს ვერ ხედავ, გამოტოვების ღილაკს დიდხანს დააჭირე. აირჩიე კლავიატურა, რომელზეც A, B, C ჩანს, და თავიდან დაწერე.")}</p>`:""}${e.done?"":`<button class="btn go" data-a="check">${T("Проверить","შემოწმება")}</button>${e.kbd?"":`<p class="tip">${T("Если на клавиатуре русские или грузинские буквы, переключись на клавиатуру с A, B, C.","თუ კლავიატურაზე ქართული ან რუსული ასოებია, აირჩიე კლავიატურა, რომელზეც A, B, C ჩანს.")}</p>`}${e.test?`<p class="tip">${T("Это тест: правильно или нет, ты узнаешь в конце.","ეს ტესტია: სწორია თუ არა, ბოლოს გაიგებ.")}</p>`:""}`}`;
+if(e.type==="type"&&e.voice&&!e.done)b=b.replace('<input class="ty"',coach("kind",`${cname()?kaw(cname())+", ":""}${esc(P(T(cname()?"набери ответ {сам|сама}, пальцами, без микрофона. Пиши, как слышишь и как думаешь, даже с ошибками. Это для тебя.":"Набери ответ {сам|сама}, пальцами, без микрофона. Пиши, как слышишь и как думаешь, даже с ошибками. Это для тебя.",cname()?"პასუხი თვითონ აკრიფე, თითებით, მიკროფონის გარეშე. დაწერე ისე, როგორც გესმის და როგორც ფიქრობ, შეცდომებითაც. ეს შენთვისაა.":"პასუხი თვითონ აკრიფე, თითებით, მიკროფონის გარეშე. დაწერე ისე, როგორც გესმის და როგორც ფიქრობ, შეცდომებითაც. ეს შენთვისაა.")))}`)+'<input class="ty"');
 if(!e.done)b+=`<button class="lnk center" data-a="dunno">${e.test?T("Не знаю","არ ვიცი"):T("Не знаю — покажи ответ","არ ვიცი — მაჩვენე პასუხი")}</button>`;
 return b;}
 function sheet(e){const ok=e.right;
@@ -1191,8 +1205,8 @@ if(hasLearner()&&d.k!==st.who&&!d.c){whoAsk=d.k;break;}
 whoAsk=null;bankTime();st.who=d.k;save();view="home";hist=[];dict=null;dlg=null;run=null;break;
 case"whono":whoAsk=null;view=hist.pop()||"home";break;
 case"home":run=null;view="home";hist=[];break;
-case"go":if(view!=="run")hist.push(view);if(hist.length>12)hist.shift();if(d.v==="all"&&view==="home")VL=openN();view=d.v;rv=new Set();if(d.v==="discover"||d.v==="rules")seeOnce(stepKey(d.v,VL));break;
-case"back":whoAsk=null;view=hist.pop()||"home";rv=new Set();break;
+case"go":if(view!=="run")hist.push(view);if(hist.length>12)hist.shift();if(d.v==="all"&&view==="home")VL=openN();view=d.v;rv=new Set();revAsk=null;if(d.v==="discover"||d.v==="rules")seeOnce(stepKey(d.v,VL));break;
+case"back":whoAsk=null;view=hist.pop()||"home";rv=new Set();revAsk=null;break;
 case"tab":tab=+d.b||1;view="discover";seeOnce(stepKey("discover",VL));break;
 case"lessonwords":VL=+d.n||openN();hist.push(view);view="words";break;
 case"lesson":{const n=+d.n;if(n>=1&&n<=openN()&&n!==VL){VL=n;dict=null;dlg=null;tab=1;}break;}
@@ -1220,8 +1234,10 @@ case"voiceok":cfg.noVoice=false;cfg.voiceOk=true;saveCfg();seeOnce("voice");vchk
 case"voicediff":cfg.noVoice=true;cfg.voiceOk=false;saveCfg();vchk={open:true,st:"no"};break;
 case"voicequiet":if(vchk.st==="quiet"||vchk.st==="no"){cfg.noVoice=true;cfg.voiceOk=false;saveCfg();vchk={open:true,st:"no"};}else vchk={open:true,st:"quiet"};break;
 case"taskdone":{if(!e||e.k!=="task")return;fromDisk();const p=ps(),k=stepKey(e.t,e.l||1);p.seen[k]=true;markDay();touch();taskDoneNow(k);if(e.t==="paper")addCredit(600);delete run.dlg;clearPend();run.i++;enterCard();saveRun();break;}
-case"rev":rv.has(d.t)?rv.delete(d.t):rv.add(d.t);break;
-case"newdict":dict=newDict(5,VL);rv=new Set();break;
+case"rev":if(rv.has(d.t))rv.delete(d.t);else if(rv.has("ok:"+d.t))rv.add(d.t);else revAsk=revAsk===d.t?null:d.t;break;
+case"revok":revAsk=null;rv.add("ok:"+d.t);rv.add(d.t);break;
+case"revno":revAsk=null;break;
+case"newdict":dict=newDict(5,VL);rv=new Set();revAsk=null;break;
 case"done":if(!okId(d.k))return;fromDisk();ps().seen[d.k]=true;markDay();touch();if(/^paper/.test(d.k)&&!rv.has("credited")){rv.add("credited");addCredit(600);}break;
 case"syncinfo":toast(syncText());if(SY.state==="off"||SY.state==="err"){SY.fails=0;pull(true);}return;
 case"paste":{const el=$("#lnk"),m=KEY_RE.exec(el?el.value.trim():"");if(m)cfg.tester=TEST_RE.test(el.value.trim());if(!m){toast(T("Не удалось открыть ссылку. Скопируй её из сообщения целиком.","ბმული ვერ გაიხსნა. შეტყობინებიდან ბმული მთლიანად დააკოპირე."));return;}useKey(m[1]);boot();return;}
@@ -1242,6 +1258,15 @@ if(["go","back","home","next","who","tab","dreset","pause","quit","taskdone","nu
 const GUARD=["next","taskdone","opt","dunno","check","start","home","practice","nudgeok"];
 function tap(a,d){if(GUARD.includes(a)&&Date.now()-drawnAt<400)return false;act(a,d);return true;}
 document.addEventListener("click",ev=>{tick();const b=ev.target.closest("[data-a]");if(!b||b.disabled)return;tap(b.dataset.a,b.dataset);});
+/* No voice typing in written answers (2026-12-14): the keyboard's microphone sends several words at once
+   (one composition or one insert with a space inside), typing sends one word at a time. A paste counts too. The
+   field is emptied once the keyboard has finished, and the avatar's bubble asks to type by hand. */
+let tyVoice=false;const manyWords=t=>/\S\s+\S/.test(t||"");
+function tyCheck(ev){const el=ev.target;if(!el||el.id!=="ty")return;const e=run&&run.cur;if(!e||e.type!=="type"||e.done)return;
+if(ev.type==="compositionupdate"||ev.type==="compositionend"){if(manyWords(ev.data))tyVoice=true;}
+else if(ev.type==="input"){if(/^insertFromPaste|^insertFromDrop|^insertReplacementText/.test(ev.inputType||"")||(!ev.isComposing&&manyWords(ev.data)))tyVoice=true;}
+if(tyVoice&&!ev.isComposing&&ev.type!=="compositionupdate"){tyVoice=false;setTimeout(()=>{el.value="";el.blur();e.typed="";e.voice=true;render();},0);}}
+["input","compositionupdate","compositionend"].forEach(t=>document.addEventListener(t,tyCheck,true));
 document.addEventListener("keydown",ev=>{tick();if(ev.key==="Enter"&&ev.target&&ev.target.id==="ty"){ev.preventDefault();act("check",{});}});
 if(hasTTS){pickVoice();const onV=()=>{const was=!!frVoice,wl=voicesLoaded;pickVoice();if((was!==!!frVoice||wl!==voicesLoaded)&&(view==="home"))render();};try{speechSynthesis.addEventListener("voiceschanged",onV);}catch(e){speechSynthesis.onvoiceschanged=onV;}}
 /* Re-draw after a background sync only on screens without anything being typed or answered. */

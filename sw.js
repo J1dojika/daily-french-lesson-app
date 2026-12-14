@@ -8,7 +8,7 @@
    worker only ever creates or deletes caches whose name starts with "lecon-fr-".
    VERSION is replaced by tools/publish.sh on every publish, so each publish installs
    a new worker that precaches the new files. */
-const VERSION = "0a89134";
+const VERSION = "29aafde";
 const PREFIX = "lecon-fr-";
 const APP = PREFIX + "app-" + VERSION;
 const FONTS = PREFIX + "fonts-v2";
